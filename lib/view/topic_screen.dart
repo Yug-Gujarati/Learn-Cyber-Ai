@@ -1,15 +1,23 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:learning_cyber_security/utils/app_colors.dart';
+import 'package:learning_cyber_security/utils/app_constants.dart';
 import 'package:learning_cyber_security/utils/custom_appbar.dart';
 import 'package:learning_cyber_security/utils/custom_text.dart';
+import 'package:learning_cyber_security/utils/custome_buttom.dart';
 import 'package:learning_cyber_security/utils/navigation.dart';
 import 'package:learning_cyber_security/view/subTopic_screen.dart' hide vSpace;
+import 'package:lottie/lottie.dart';
 import 'package:provider/provider.dart';
 
+import '../ads/ads_init_utils.dart';
+import '../ads/analytics_service.dart';
+import '../l10n/app_localizations.dart';
 import '../model/topic_data.dart';
+import '../utils/progress_widgets.dart';
 import '../view_model/fetch_data_provider.dart';
+import '../view_model/progress_provider.dart';
 
 class TopicScreen extends StatefulWidget {
   const TopicScreen({super.key});
@@ -19,41 +27,48 @@ class TopicScreen extends StatefulWidget {
 }
 
 class _TopicScreenState extends State<TopicScreen> {
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    FirebaseAnalyticsService.logEvent(eventName: "CS_TOPIC_SCREEN");
+    super.initState();
+  }
+
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Column(
+      body: Stack(
         children: [
-          vSpace(100.h),
-          CustomAppbar(
-              onTap: () {
-                 Navigator.pop(context);
-              },
-              name: "Topics"
-          ),
-          Expanded(
+          Padding(
+            padding: EdgeInsets.only(
+              top: 210.h,
+              bottom: 50.h,
+              left: 50.w,
+              right: 50.w,
+            ),
             child: Consumer<FetchDataProvider>(
               builder: (context, value, child) {
-                // Loading state
                 if (value.isLoading) {
                   return Center(
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        CupertinoActivityIndicator(
-                          color: Colors.white,
-                          radius: 20,
+                        Lottie.asset(
+                          "assets/home/lodder2.json",
+                          height: 300.h,
                         ),
                         SizedBox(height: 16),
                         CustomText(
-                            text: 'Loading topics...',
-                            fontSize: 40,
-                            textColor: AppColors.primaryText,
-                            fontFamily: 'oregular',
-                            width: 500,
-                            maxline: 1
+                          text: AppLocalizations.of(context)?.loadingTopic  ??  'Loading topics...',
+                          fontSize: 40,
+                          textColor: AppColors.primaryText,
+                          fontFamily: 'oregular',
+                          width: 900,
+                          align: TextAlign.center,
+                          maxline: 1,
                         ),
-
                       ],
                     ),
                   );
@@ -74,12 +89,12 @@ class _TopicScreenState extends State<TopicScreen> {
                           ),
                           const SizedBox(height: 16),
                           CustomText(
-                              text: 'Error Loading Data',
-                              fontSize: 40,
-                              textColor: AppColors.primaryText,
-                              fontFamily: 'oregular',
-                              width: 500,
-                              maxline: 1
+                            text: 'Error Loading Data',
+                            fontSize: 40,
+                            textColor: AppColors.primaryText,
+                            fontFamily: 'oregular',
+                            width: 500,
+                            maxline: 1,
                           ),
 
                           const SizedBox(height: 12),
@@ -92,14 +107,14 @@ class _TopicScreenState extends State<TopicScreen> {
                                 color: Colors.red.withOpacity(0.3),
                               ),
                             ),
-                            child: Text(
-                              value.error,
-                              style: const TextStyle(
-                                color: Colors.white70,
-                                fontSize: 14,
-                              ),
-                              textAlign: TextAlign.center,
-                            ),
+                            child:  CustomText(
+                                text: AppLocalizations.of(context)?. somthingwentwrong ?? "Something went wrong",
+                                fontSize: 45,
+                                textColor: AppColors.primaryText,
+                                fontFamily: 'osemibold',
+                                width: 900,
+                                align: TextAlign.center,
+                                maxline: 5)
                           ),
                           const SizedBox(height: 24),
 
@@ -137,12 +152,12 @@ class _TopicScreenState extends State<TopicScreen> {
                           ),
                           const SizedBox(height: 16),
                           CustomText(
-                              text: 'No Topics Found',
-                              fontSize: 40,
-                              textColor: AppColors.primaryText,
-                              fontFamily: 'oregular',
-                              width: 500,
-                              maxline: 1
+                            text: 'No Topics Found',
+                            fontSize: 40,
+                            textColor: AppColors.primaryText,
+                            fontFamily: 'oregular',
+                            width: 500,
+                            maxline: 1,
                           ),
 
                           const SizedBox(height: 12),
@@ -153,12 +168,14 @@ class _TopicScreenState extends State<TopicScreen> {
                               borderRadius: BorderRadius.circular(8),
                             ),
                             child: CustomText(
-                                text: "Something went wrong, please check your internet connection",
-                                fontSize: 50.sp,
-                                textColor: AppColors.primaryText,
-                                fontFamily: 'omedium',
-                                width: 600,
-                                maxline: 2),
+                              text:
+                                  "Something went wrong, please check your internet connection",
+                              fontSize: 50.sp,
+                              textColor: AppColors.primaryText,
+                              fontFamily: 'omedium',
+                              width: 600,
+                              maxline: 2,
+                            ),
                           ),
                           const SizedBox(height: 24),
                           ElevatedButton.icon(
@@ -181,16 +198,40 @@ class _TopicScreenState extends State<TopicScreen> {
                   onRefresh: () => value.fetchAllCollections(),
                   color: Colors.blue,
                   child: ListView.builder(
-                    padding: EdgeInsets.all(30.w),
-                    itemCount: value.topics.length,
+                    padding: EdgeInsets.zero,
+                    itemCount: value.topics.length + 1,
                     itemBuilder: (context, index) {
+                      if (index == value.topics.length) {
+                        return Center(
+                          child: CustomText(
+                            text:  "New topics will be uploaded tomorrow!",
+                            fontSize: 35,
+                            textColor: AppColors.primaryText,
+                            fontFamily: 'oregular',
+                            width: 800,
+                            align: TextAlign.center,
+                            maxline: 2,
+                          ),
+                        );
+                      }
                       final topic = value.topics[index];
+
                       return TopicCard(topic: topic);
                     },
                   ),
                 );
               },
             ),
+          ),
+
+          CustomAppbar(
+            onTap: () {
+              showLog("this is back button");
+              AdsSplashUtils.onShowAds(context, () {
+                Navigator.pop(context);
+              });
+            },
+            name: AppLocalizations.of(context)?.topic ??"Topics",
           ),
         ],
       ),
@@ -202,78 +243,101 @@ class _TopicScreenState extends State<TopicScreen> {
 class TopicCard extends StatelessWidget {
   final TopicData topic;
 
-  const TopicCard({Key? key, required this.topic}) : super(key: key);
+  const TopicCard({super.key, required this.topic});
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: () {
-        AppNavigation.NavigationPush(
-          context,
-          SubtopicScreen(
-            collectionName: topic.collectionName,
-            subtopics: topic.documents,
-          ),
-        );
-      },
-      child: Container(
-        decoration: BoxDecoration(
-          border: Border.all(color: AppColors.borderColor),
-          borderRadius: BorderRadius.circular(12),
-        ),
-        margin: EdgeInsets.only(bottom: 20.h),
-        padding: EdgeInsets.all(30.h),
-        child: Row(
-          children: [
-            // Icon
-            Container(
-              width: 60.w,
-              height: 60.w,
-              decoration: BoxDecoration(
-                color: Colors.blue.withOpacity(0.2),
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Icon(
-                Icons.folder,
-                color: Colors.blue,
-                size: 35.w,
-              ),
-            ),
-            SizedBox(width: 25.w),
+    final summary = context.watch<ProgressProvider>().computeTopicSummary(topic);
+    final pct = (summary.progress * 100).round();
+    final barColors = summary.isCompleted
+        ? const [Color(0xFF16A34A), Color(0xFF4ADE80)]
+        : const [Color(0xFF2563EB), Color(0xFF00E5FF)];
 
-            // Text content
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  CustomText(
-                    text: topic.collectionName,
-                    fontSize: 42,
-                    textColor: AppColors.primaryText,
-                    fontFamily: 'omedium',
-                    width: 750,
-                    maxline: 2,
-                  ),
-                  SizedBox(height: 8.h),
-                  CustomText(
-                    text: '${topic.documents.length} subtopic${topic.documents.length != 1 ? 's' : ''}',
-                    fontSize: 35,
-                    textColor: AppColors.primaryText.withOpacity(0.6),
-                    fontFamily: 'oregular',
-                    width: 750,
-                    maxline: 1,
-                  ),
-                ],
+    return CustomeButtomTrasperant(
+      height: 235.h,
+      width: 1080.w,
+      padding: EdgeInsets.all(22.w),
+      margin: EdgeInsets.only(bottom: 20.h),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Row(
+            children: [
+              CustomeButtomTrasperant(
+                height: 110.w,
+                width: 110.w,
+                padding: EdgeInsets.all(15.w),
+                child: Icon(
+                  summary.isCompleted
+                      ? Icons.check_circle_rounded
+                      : Icons.folder,
+                  color: summary.isCompleted
+                      ? Colors.greenAccent
+                      : AppColors.lightPrimary,
+                ),
+                onTap: () {},
               ),
-            ),
-            Icon(
-              Icons.arrow_forward_ios,
-              color: Colors.blue,
-              size: 50.w,
-            ),
-          ],
-        ),
+
+              SizedBox(width: 24.w),
+
+              // Text content
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    CustomText(
+                      text: topic.collectionName,
+                      fontSize: 42,
+                      textColor: AppColors.primaryText,
+                      fontFamily: 'omedium',
+                      width: 750,
+                      maxline: 2,
+                    ),
+                    SizedBox(height: 6.h),
+                    Text(
+                      '${summary.passedSubtopics}/${topic.documents.length} quiz${topic.documents.length != 1 ? 'zes' : ''} passed • $pct%',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 35.sp,
+                        color: summary.isCompleted
+                            ? Colors.greenAccent
+                            : AppColors.primaryText.withOpacity(0.62),
+                        fontFamily: 'sregular',
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Icon(
+                Icons.arrow_forward_ios,
+                color: summary.isCompleted
+                    ? Colors.greenAccent
+                    : AppColors.lightPrimary,
+                size: 50.w,
+              ),
+            ],
+          ),
+          SizedBox(height: 16.h),
+          GradientProgressBar(
+            progress: summary.progress,
+            height: 10.h,
+            gradientColors: barColors,
+          ),
+        ],
       ),
+      onTap: () {
+        AdsSplashUtils.onShowAds(context, () {
+          AppNavigation.NavigationPush(
+            context,
+            SubtopicScreen(
+              collectionName: topic.collectionName,
+              subtopics: topic.documents,
+            ),
+          );
+        });
+      },
     );
   }
 }

@@ -1,0 +1,332 @@
+{
+  "title": "Kali Linux File System & Terminal Basics",
+  "image": "",
+  "key": "kaliLinuxFilesystemAndTerminal",
+  "order": 2,
+  "content": [
+    {
+      "type": "paragraph",
+      "text": "Understanding the Linux file system and mastering the terminal are foundational skills for every Kali Linux user. Unlike Windows, Linux uses a hierarchical file system and relies heavily on the command-line interface (CLI) for system administration and security tasks."
+    },
+    {
+      "type": "image",
+      "path": "introduction/136.png"
+    },
+    {
+      "type": "heading",
+      "text": "The Linux File System Hierarchy"
+    },
+    {
+      "type": "paragraph",
+      "text": "Linux follows the Filesystem Hierarchy Standard (FHS), which defines a standard layout of directories. All files and directories originate from the root directory, denoted by /."
+    },
+    {
+      "type": "subheading",
+      "text": "Important Directories in Kali Linux"
+    },
+    {
+      "type": "point",
+      "text": "/ (Root): The top-level directory. Everything in Linux starts here."
+    },
+    {
+      "type": "point",
+      "text": "/home: Contains home directories for all regular users. Example: /home/kali"
+    },
+    {
+      "type": "point",
+      "text": "/root: Home directory for the root (super) user."
+    },
+    {
+      "type": "point",
+      "text": "/etc: Configuration files for the system and installed applications."
+    },
+    {
+      "type": "point",
+      "text": "/bin: Essential user command binaries like ls, cp, mv, cat."
+    },
+    {
+      "type": "point",
+      "text": "/sbin: System administration binaries like ifconfig, iptables."
+    },
+    {
+      "type": "point",
+      "text": "/usr: User programs and utilities. /usr/bin contains most user applications."
+    },
+    {
+      "type": "point",
+      "text": "/var: Variable data like logs (/var/log), mail, and spool files."
+    },
+    {
+      "type": "point",
+      "text": "/tmp: Temporary files cleared on reboot."
+    },
+    {
+      "type": "point",
+      "text": "/dev: Device files representing hardware components (disks, USB, etc.)."
+    },
+    {
+      "type": "point",
+      "text": "/proc: Virtual filesystem with running process and kernel information."
+    },
+    {
+      "type": "point",
+      "text": "/opt: Optional third-party software installed manually."
+    },
+    {
+      "type": "point",
+      "text": "/boot: Bootloader files including the Linux kernel."
+    },
+    {
+      "type": "point",
+      "text": "/mnt and /media: Mount points for external drives, USB sticks, and CDs."
+    },
+    {
+      "type": "heading",
+      "text": "Opening the Terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "The terminal is the primary way to interact with Kali Linux. You can open it by right-clicking the desktop and selecting 'Open Terminal Here', clicking the terminal icon in the taskbar, or pressing the keyboard shortcut Ctrl + Alt + T."
+    },
+    {
+      "type": "image",
+      "path": "introduction/137.png"
+    },
+    {
+      "type": "heading",
+      "text": "Essential Linux Commands"
+    },
+    {
+      "type": "subheading",
+      "text": "Navigation Commands"
+    },
+    {
+      "type": "point",
+      "text": "pwd — Print Working Directory: Shows the current directory path. Example: /home/kali"
+    },
+    {
+      "type": "point",
+      "text": "ls — List: Lists files and folders in the current directory. Use 'ls -la' for detailed listing including hidden files."
+    },
+    {
+      "type": "point",
+      "text": "cd — Change Directory: Navigate to a folder. Example: cd /etc  |  cd ..  (go up one level)  |  cd ~  (go to home)"
+    },
+    {
+      "type": "subheading",
+      "text": "File and Directory Management"
+    },
+    {
+      "type": "point",
+      "text": "mkdir foldername — Make Directory: Creates a new folder."
+    },
+    {
+      "type": "point",
+      "text": "touch filename.txt — Create File: Creates a new empty file."
+    },
+    {
+      "type": "point",
+      "text": "cp source destination — Copy: Copies files or directories. Use -r flag for directories."
+    },
+    {
+      "type": "point",
+      "text": "mv source destination — Move/Rename: Moves or renames files and directories."
+    },
+    {
+      "type": "point",
+      "text": "rm filename — Remove: Deletes a file. Use 'rm -rf foldername' to delete a directory (use with caution!)."
+    },
+    {
+      "type": "point",
+      "text": "find / -name filename — Find: Searches for files across the system."
+    },
+    {
+      "type": "subheading",
+      "text": "Viewing File Contents"
+    },
+    {
+      "type": "point",
+      "text": "cat filename — Concatenate: Displays file contents in the terminal."
+    },
+    {
+      "type": "point",
+      "text": "less filename — Scroll through file contents one screen at a time. Press q to quit."
+    },
+    {
+      "type": "point",
+      "text": "head -n 10 filename — Shows the first 10 lines of a file."
+    },
+    {
+      "type": "point",
+      "text": "tail -n 10 filename — Shows the last 10 lines. Use 'tail -f filename' to follow live log updates."
+    },
+    {
+      "type": "point",
+      "text": "nano filename — Opens file in the nano text editor for editing."
+    },
+    {
+      "type": "point",
+      "text": "vi filename — Opens file in the vi editor (press i to insert, Esc then :wq to save and quit)."
+    },
+    {
+      "type": "subheading",
+      "text": "System Information Commands"
+    },
+    {
+      "type": "point",
+      "text": "uname -a — Displays system and kernel information."
+    },
+    {
+      "type": "point",
+      "text": "whoami — Shows the currently logged-in user."
+    },
+    {
+      "type": "point",
+      "text": "id — Shows user ID, group ID, and groups the user belongs to."
+    },
+    {
+      "type": "point",
+      "text": "hostname — Shows the system's hostname."
+    },
+    {
+      "type": "point",
+      "text": "uptime — Shows how long the system has been running."
+    },
+    {
+      "type": "point",
+      "text": "df -h — Disk Free: Shows available disk space on all mounted filesystems."
+    },
+    {
+      "type": "point",
+      "text": "free -h — Shows available and used RAM and swap memory."
+    },
+    {
+      "type": "point",
+      "text": "top — Shows real-time system processes and resource usage. Press q to exit."
+    },
+    {
+      "type": "subheading",
+      "text": "User and Permission Commands"
+    },
+    {
+      "type": "point",
+      "text": "sudo command — Run a command with superuser (root) privileges."
+    },
+    {
+      "type": "point",
+      "text": "sudo su — Switch to the root user session."
+    },
+    {
+      "type": "point",
+      "text": "chmod 755 filename — Change file permissions (read/write/execute for owner, read/execute for others)."
+    },
+    {
+      "type": "point",
+      "text": "chown user:group filename — Change file ownership."
+    },
+    {
+      "type": "point",
+      "text": "passwd — Change your user password."
+    },
+    {
+      "type": "subheading",
+      "text": "Package Management"
+    },
+    {
+      "type": "point",
+      "text": "sudo apt update — Refreshes the list of available packages."
+    },
+    {
+      "type": "point",
+      "text": "sudo apt install packagename — Installs a new package/tool."
+    },
+    {
+      "type": "point",
+      "text": "sudo apt remove packagename — Removes an installed package."
+    },
+    {
+      "type": "point",
+      "text": "sudo apt upgrade — Upgrades all installed packages to their latest versions."
+    },
+    {
+      "type": "point",
+      "text": "apt search toolname — Searches for a tool in the package repository."
+    },
+    {
+      "type": "heading",
+      "text": "File Permissions Explained"
+    },
+    {
+      "type": "paragraph",
+      "text": "Linux uses a permission system to control who can read, write, or execute files. When you run 'ls -l', you see permissions like: -rwxr-xr-- which means: file type (-), owner permissions (rwx = read, write, execute), group permissions (r-x = read, execute), others permissions (r-- = read only)."
+    },
+    {
+      "type": "point",
+      "text": "r = Read (value: 4)"
+    },
+    {
+      "type": "point",
+      "text": "w = Write (value: 2)"
+    },
+    {
+      "type": "point",
+      "text": "x = Execute (value: 1)"
+    },
+    {
+      "type": "point",
+      "text": "- = No permission (value: 0)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Example: chmod 755 script.sh sets permissions to rwxr-xr-x (owner: 7=rwx, group: 5=r-x, others: 5=r-x)"
+    },
+    {
+      "type": "heading",
+      "text": "Useful Terminal Shortcuts"
+    },
+    {
+      "type": "point",
+      "text": "Tab — Auto-complete file names and commands."
+    },
+    {
+      "type": "point",
+      "text": "Up/Down Arrow — Scroll through command history."
+    },
+    {
+      "type": "point",
+      "text": "Ctrl + C — Cancel a running command."
+    },
+    {
+      "type": "point",
+      "text": "Ctrl + Z — Suspend a running process (resume with fg)."
+    },
+    {
+      "type": "point",
+      "text": "Ctrl + L — Clear the terminal screen (same as typing 'clear')."
+    },
+    {
+      "type": "point",
+      "text": "Ctrl + A — Move cursor to the beginning of the line."
+    },
+    {
+      "type": "point",
+      "text": "Ctrl + E — Move cursor to the end of the line."
+    },
+    {
+      "type": "point",
+      "text": "!! — Repeat the last command."
+    },
+    {
+      "type": "point",
+      "text": "history — Shows command history. Use !number to repeat a specific command."
+    },
+    {
+      "type": "heading",
+      "text": "Conclusion"
+    },
+    {
+      "type": "paragraph",
+      "text": "Mastering the Linux file system structure and terminal commands is essential for effective use of Kali Linux. The command line gives you full control over the system and is required for running most security tools. Practice these commands daily until they become second nature."
+    }
+  ]
+}

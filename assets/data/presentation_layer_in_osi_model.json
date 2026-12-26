@@ -1,0 +1,165 @@
+{
+  "title": "Presentation Layer in OSI Model",
+  "content": [
+    {
+      "type": "heading",
+      "text": "Presentation Layer in OSI Model"
+    },
+    {
+      "type": "paragraph",
+      "text": "The Presentation Layer is the sixth layer of the OSI (Open Systems Interconnection) model. It acts as a translator for the network, ensuring that data exchanged between devices is in a format that both systems can understand. Due to this responsibility, it is also known as the Translation Layer or Syntax Layer."
+    },
+    {
+      "type": "image",
+      "path": "introduction/41.png"
+    },
+    {
+      "type": "subheading",
+      "text": "Role of the Presentation Layer"
+    },
+    {
+      "type": "paragraph",
+      "text": "When the Application Layer generates data, the Presentation Layer converts it into a standard format suitable for network transmission. Similarly, when data is received, it translates the data into a format that the receiving system can process."
+    },
+    {
+      "type": "point",
+      "text": "Maintains proper syntax and semantics of data."
+    },
+    {
+      "type": "point",
+      "text": "Provides encryption and decryption to ensure secure communication."
+    },
+    {
+      "type": "point",
+      "text": "Applies data compression techniques to optimize bandwidth usage."
+    },
+    {
+      "type": "point",
+      "text": "Ensures compatibility between different systems and devices."
+    },
+    {
+      "type": "subheading",
+      "text": "Functions of the Presentation Layer"
+    },
+    {
+      "type": "point",
+      "text": "Data Translation"
+    },
+    {
+      "type": "point",
+      "text": "Data Compression"
+    },
+    {
+      "type": "point",
+      "text": "Data Encryption and Decryption"
+    },
+    {
+      "type": "point",
+      "text": "Syntax and Semantics Management"
+    },
+    {
+      "type": "point",
+      "text": "Transfer Syntax Negotiation"
+    },
+    {
+      "type": "point",
+      "text": "Interoperability"
+    },
+    {
+      "type": "subheading",
+      "text": "Services Provided by the Presentation Layer"
+    },
+    {
+      "type": "paragraph",
+      "text": "The Presentation Layer ensures smooth and secure data exchange by offering various services that support efficient and compatible communication."
+    },
+    {
+      "type": "point",
+      "text": "Compression: Reduces the size of data for faster transmission."
+    },
+    {
+      "type": "point",
+      "text": "Encryption and Decryption: Protects data from unauthorized access."
+    },
+    {
+      "type": "point",
+      "text": "Format Translation: Converts application-specific data into a standard format."
+    },
+    {
+      "type": "point",
+      "text": "Compatibility: Enables communication between different operating systems and platforms."
+    },
+    {
+      "type": "subheading",
+      "text": "Working of the Presentation Layer"
+    },
+    {
+      "type": "paragraph",
+      "text": "The Presentation Layer acts as an intermediary between the Application Layer (Layer 7) and the Session Layer (Layer 5), handling data formatting and security-related tasks."
+    },
+    {
+      "type": "point",
+      "text": "At the sender side, it formats, encrypts, and compresses data received from the Application Layer before passing it to the Session Layer."
+    },
+    {
+      "type": "point",
+      "text": "At the receiver side, it decrypts, decompresses, and translates the data into a readable format before delivering it to the Application Layer."
+    },
+    {
+      "type": "subheading",
+      "text": "Presentation Layer Protocols"
+    },
+    {
+      "type": "point",
+      "text": "Apple Filing Protocol (AFP): Provides file services for macOS systems."
+    },
+    {
+      "type": "point",
+      "text": "Lightweight Presentation Protocol (LPP): Delivers ISO presentation services over TCP/IP."
+    },
+    {
+      "type": "point",
+      "text": "NetWare Core Protocol (NCP): Used in Novell NetWare for file and print services."
+    },
+    {
+      "type": "point",
+      "text": "Network Data Representation (NDR): Defines standard data types and representations."
+    },
+    {
+      "type": "point",
+      "text": "External Data Representation (XDR): Standard for encoding data across different architectures."
+    },
+    {
+      "type": "point",
+      "text": "Secure Socket Layer (SSL): Provides encrypted and secure communication between browsers and servers."
+    },
+    {
+      "type": "point",
+      "text": "Transport Layer Security (TLS): A more secure and modern successor to SSL."
+    },
+    {
+      "type": "subheading",
+      "text": "Presentation Layer Attacks"
+    },
+    {
+      "type": "paragraph",
+      "text": "Since the Presentation Layer handles encryption, compression, and data formatting, it is a common target for cyberattacks."
+    },
+    {
+      "type": "point",
+      "text": "Man-in-the-Middle (MITM) Attacks: Interception of communication to steal sensitive data."
+    },
+    {
+      "type": "point",
+      "text": "SSL/TLS Downgrade Attacks: Forcing systems to use weaker encryption protocols."
+    },
+    {
+      "type": "point",
+      "text": "Certificate Spoofing: Using fake digital certificates to impersonate trusted entities."
+    },
+    {
+      "type": "point",
+      "text": "Code Injection: Exploiting vulnerabilities in data parsing or formatting mechanisms."
+    }
+  ]
+}

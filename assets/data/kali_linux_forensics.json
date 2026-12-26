@@ -1,0 +1,272 @@
+{
+  "title": "Digital Forensics & Reverse Engineering",
+  "image": "",
+  "key": "kaliLinuxForensics",
+  "order": 10,
+  "content": [
+    {
+      "type": "paragraph",
+      "text": "Digital forensics involves the collection, preservation, and analysis of digital evidence from computers, networks, and storage devices. Reverse engineering involves analyzing software or systems to understand how they work. Kali Linux includes powerful tools for both disciplines."
+    },
+    {
+      "type": "image",
+      "path": "introduction/152.png"
+    },
+    {
+      "type": "heading",
+      "text": "Digital Forensics Fundamentals"
+    },
+    {
+      "type": "subheading",
+      "text": "Principles of Digital Forensics"
+    },
+    {
+      "type": "point",
+      "text": "Identification: Recognize potential evidence and its sources."
+    },
+    {
+      "type": "point",
+      "text": "Preservation: Protect evidence from modification or destruction. Use write blockers."
+    },
+    {
+      "type": "point",
+      "text": "Collection: Properly acquire digital evidence (bit-for-bit copies / disk images)."
+    },
+    {
+      "type": "point",
+      "text": "Analysis: Examine collected data for relevant information."
+    },
+    {
+      "type": "point",
+      "text": "Reporting: Document findings clearly for legal proceedings."
+    },
+    {
+      "type": "subheading",
+      "text": "Kali Forensics Mode"
+    },
+    {
+      "type": "paragraph",
+      "text": "Kali Linux has a special 'Forensics Mode' that can be selected from the boot menu when running from a live USB. In forensics mode, Kali does NOT auto-mount drives and does NOT use swap, ensuring no evidence contamination."
+    },
+    {
+      "type": "heading",
+      "text": "Disk Imaging Tools"
+    },
+    {
+      "type": "subheading",
+      "text": "dd — Disk Duplicator"
+    },
+    {
+      "type": "paragraph",
+      "text": "dd is a classic Linux command for creating exact bit-by-bit copies of disks and partitions."
+    },
+    {
+      "type": "point",
+      "text": "sudo dd if=/dev/sdb of=disk_image.img bs=4M status=progress — Create a disk image from /dev/sdb."
+    },
+    {
+      "type": "point",
+      "text": "sudo dd if=disk_image.img of=/dev/sdc — Restore an image to a disk."
+    },
+    {
+      "type": "point",
+      "text": "md5sum disk_image.img — Generate MD5 hash to verify image integrity."
+    },
+    {
+      "type": "subheading",
+      "text": "dcfldd — Enhanced dd for Forensics"
+    },
+    {
+      "type": "point",
+      "text": "sudo dcfldd if=/dev/sdb of=image.img hash=md5,sha256 hashlog=hash.txt — Creates image with automatic hashing."
+    },
+    {
+      "type": "subheading",
+      "text": "Autopsy — Forensic Analysis Platform"
+    },
+    {
+      "type": "paragraph",
+      "text": "Autopsy is a graphical digital forensics platform built on The Sleuth Kit. It is used by law enforcement and corporate investigators worldwide."
+    },
+    {
+      "type": "point",
+      "text": "sudo autopsy — Launch Autopsy (opens in browser at localhost:9999)."
+    },
+    {
+      "type": "point",
+      "text": "Create a new case and add a disk image as a data source."
+    },
+    {
+      "type": "point",
+      "text": "Autopsy automatically extracts: web history, emails, documents, deleted files, and more."
+    },
+    {
+      "type": "point",
+      "text": "Use keyword search to find specific terms across all files."
+    },
+    {
+      "type": "image",
+      "path": "introduction/153.png"
+    },
+    {
+      "type": "heading",
+      "text": "File Analysis Tools"
+    },
+    {
+      "type": "subheading",
+      "text": "Volatility — Memory Forensics"
+    },
+    {
+      "type": "paragraph",
+      "text": "Volatility is a leading open-source memory forensics framework. It analyzes RAM dumps to extract running processes, network connections, registry hives, and more."
+    },
+    {
+      "type": "point",
+      "text": "volatility -f memory.dmp imageinfo — Identify the OS profile of the memory dump."
+    },
+    {
+      "type": "point",
+      "text": "volatility -f memory.dmp --profile=Win7SP1x64 pslist — List running processes."
+    },
+    {
+      "type": "point",
+      "text": "volatility -f memory.dmp --profile=Win7SP1x64 netscan — Show network connections."
+    },
+    {
+      "type": "point",
+      "text": "volatility -f memory.dmp --profile=Win7SP1x64 hashdump — Extract password hashes from memory."
+    },
+    {
+      "type": "point",
+      "text": "volatility -f memory.dmp --profile=Win7SP1x64 malfind — Find injected/malicious code in memory."
+    },
+    {
+      "type": "subheading",
+      "text": "Foremost — File Carving Tool"
+    },
+    {
+      "type": "paragraph",
+      "text": "Foremost recovers deleted files from disk images by looking for file signatures (magic bytes)."
+    },
+    {
+      "type": "point",
+      "text": "foremost -i disk_image.img -o recovered/ — Recover files from a disk image."
+    },
+    {
+      "type": "point",
+      "text": "foremost -t jpeg,pdf -i disk_image.img -o recovered/ — Recover only JPEG and PDF files."
+    },
+    {
+      "type": "subheading",
+      "text": "Binwalk — Firmware Analysis"
+    },
+    {
+      "type": "paragraph",
+      "text": "Binwalk analyzes binary files and firmware images to identify and extract embedded files and executable code."
+    },
+    {
+      "type": "point",
+      "text": "binwalk firmware.bin — Scan and identify embedded files in firmware."
+    },
+    {
+      "type": "point",
+      "text": "binwalk -e firmware.bin — Extract all identified files from firmware."
+    },
+    {
+      "type": "heading",
+      "text": "Reverse Engineering Tools"
+    },
+    {
+      "type": "subheading",
+      "text": "Ghidra — NSA's Reverse Engineering Framework"
+    },
+    {
+      "type": "paragraph",
+      "text": "Ghidra is a free and open-source software reverse engineering tool developed by the NSA. It disassembles and decompiles binary code back into C-like source code."
+    },
+    {
+      "type": "point",
+      "text": "sudo apt install ghidra — Install Ghidra."
+    },
+    {
+      "type": "point",
+      "text": "ghidra — Launch Ghidra's graphical interface."
+    },
+    {
+      "type": "point",
+      "text": "Create a new project, import the binary, and run auto-analysis."
+    },
+    {
+      "type": "point",
+      "text": "Use the decompiler view to see C-like pseudocode of functions."
+    },
+    {
+      "type": "subheading",
+      "text": "Radare2 — Command-Line Reverse Engineering"
+    },
+    {
+      "type": "point",
+      "text": "r2 binary — Open a binary in Radare2."
+    },
+    {
+      "type": "point",
+      "text": "aaa — Analyze all functions and strings."
+    },
+    {
+      "type": "point",
+      "text": "afl — List all functions found."
+    },
+    {
+      "type": "point",
+      "text": "pdf @ main — Disassemble the main function."
+    },
+    {
+      "type": "point",
+      "text": "iz — List all strings in the binary."
+    },
+    {
+      "type": "subheading",
+      "text": "strings Command"
+    },
+    {
+      "type": "point",
+      "text": "strings binary | grep -i password — Extract all printable strings and filter for passwords."
+    },
+    {
+      "type": "point",
+      "text": "strings binary | grep -i http — Find embedded URLs in a binary."
+    },
+    {
+      "type": "heading",
+      "text": "Steganography Tools"
+    },
+    {
+      "type": "paragraph",
+      "text": "Steganography hides secret data inside ordinary files like images or audio. Kali Linux includes tools to detect and extract hidden data."
+    },
+    {
+      "type": "point",
+      "text": "steghide extract -sf image.jpg — Extract hidden data from an image (requires password)."
+    },
+    {
+      "type": "point",
+      "text": "steghide info image.jpg — Check if an image contains hidden data."
+    },
+    {
+      "type": "point",
+      "text": "zsteg image.png — Detect hidden data in PNG and BMP files."
+    },
+    {
+      "type": "point",
+      "text": "exiftool file.jpg — Extract metadata from files (can reveal hidden information)."
+    },
+    {
+      "type": "heading",
+      "text": "Conclusion"
+    },
+    {
+      "type": "paragraph",
+      "text": "Digital forensics and reverse engineering are advanced disciplines that require patience, practice, and deep technical knowledge. Tools like Autopsy, Volatility, and Ghidra are industry standards used by professional investigators. Practice on CTF (Capture The Flag) challenges and legal forensics labs to build your skills in these areas."
+    }
+  ]
+}

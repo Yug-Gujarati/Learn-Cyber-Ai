@@ -1,0 +1,174 @@
+{
+  "title": "Physical Layer in OSI Model",
+  "image": "",
+  "key": "physicalLayerOSI",
+  "content": [
+    {
+      "type": "heading",
+      "text": "Physical Layer in OSI Model"
+    },
+    {
+      "type": "paragraph",
+      "text": "The Physical Layer is the bottom-most layer in the OSI (Open Systems Interconnection) Model, responsible for the physical and electrical transmission of data. It includes components such as power plugs, connectors, receivers, and cable types. This layer sends raw data bits from one device to another."
+    },
+
+    {
+      "type": "image",
+      "path": "introduction/15.png"
+    },
+
+    {
+      "type": "heading",
+      "text": "Functions of Physical Layer"
+    },
+    {
+      "type": "point",
+      "text": "Responsible for sending raw data as bits over a physical medium."
+    },
+    {
+      "type": "point",
+      "text": "Converts data into signals for wired, wireless, or fiber-based transmission (encoding) and converts signals back to data at the receiver (decoding)."
+    },
+    {
+      "type": "point",
+      "text": "Uses modulation and demodulation to prepare and retrieve data for transmission."
+    },
+    {
+      "type": "point",
+      "text": "Manages transmission modes (simplex, half-duplex, full-duplex) and controls data flow speed and timing."
+    },
+    {
+      "type": "image",
+      "path": "introduction/16.png"
+    },
+    {
+      "type": "image",
+      "path": "introduction/17.png"
+    },
+    {
+      "type": "image",
+      "path": "introduction/18.png"
+    },
+    {
+      "type": "image",
+      "path": "introduction/19.png"
+    },
+    {
+      "type": "image",
+      "path": "introduction/20.png"
+    },
+    {
+      "type": "image",
+      "path": "introduction/21.png"
+    },
+    {
+      "type": "image",
+      "path": "introduction/22.png"
+    },
+
+    {
+      "type": "heading",
+      "text": "Physical Topologies"
+    },
+    {
+      "type": "paragraph",
+      "text": "Physical topologies represent the physical arrangement of devices and cables in a network."
+    },
+    {
+      "type": "point",
+      "text": "Point-to-Point Configuration: A dedicated link connects two devices for direct communication."
+    },
+    {
+      "type": "point",
+      "text": "Multi-Point Configuration: A single link is shared by multiple devices."
+    },
+
+    {
+      "type": "heading",
+      "text": "Protocols in Physical Layer"
+    },
+    {
+      "type": "paragraph",
+      "text": "The physical layer uses a mix of hardware and software-based protocols to control data transmission across networks."
+    },
+    {
+      "type": "point",
+      "text": "Ethernet (IEEE 802.3): Standard protocol for wired networking."
+    },
+    {
+      "type": "point",
+      "text": "Wi-Fi (IEEE 802.11): Wireless communication standard."
+    },
+    {
+      "type": "point",
+      "text": "Bluetooth (IEEE 802.15.1): Short-range wireless communication technology."
+    },
+    {
+      "type": "point",
+      "text": "USB (Universal Serial Bus): Standard for short-distance device connectivity."
+    },
+
+    {
+      "type": "heading",
+      "text": "Need of Physical Layer in Security"
+    },
+    {
+      "type": "paragraph",
+      "text": "Security at the physical layer is crucial because many attacks exploit direct hardware access or weaknesses in transmission mediums before software-level protections can act."
+    },
+    {
+      "type": "point",
+      "text": "Cable Tapping: Attackers intercept data by connecting to network cables."
+    },
+    {
+      "type": "point",
+      "text": "Physical Access: Unauthorized access to server rooms can lead to equipment theft or damage."
+    },
+    {
+      "type": "point",
+      "text": "Wireless Signal Interception: Attackers capture Wi-Fi signals using specialized tools."
+    },
+    {
+      "type": "point",
+      "text": "Signal Jamming: Devices disrupt wireless communication by blocking signals."
+    },
+    {
+      "type": "point",
+      "text": "Hardware Manipulation: Attackers tamper with routers, USB ports, or devices to install malicious tools."
+    },
+
+    {
+      "type": "heading",
+      "text": "Pros of the Physical Layer"
+    },
+    {
+      "type": "point",
+      "text": "Enables devices to transmit and receive raw data over various physical mediums."
+    },
+    {
+      "type": "point",
+      "text": "Provides universal standards for cables, connectors, and signaling."
+    },
+    {
+      "type": "point",
+      "text": "Supports wired (Ethernet) and wireless (Wi-Fi) communication technologies."
+    },
+
+    {
+      "type": "heading",
+      "text": "Limitations of the Physical Layer"
+    },
+    {
+      "type": "point",
+      "text": "No Error Handling: Cannot detect or correct transmission errors."
+    },
+    {
+      "type": "point",
+      "text": "Highly Susceptible to Physical Damage: Cable or hardware failures can interrupt communication."
+    },
+    {
+      "type": "point",
+      "text": "Cannot Interpret Data: Only transmits raw bits without understanding their meaning."
+    }
+  ]
+}

@@ -1,0 +1,236 @@
+{
+  "title": "Information Gathering & Reconnaissance",
+  "image": "",
+  "key": "kaliLinuxInformationGathering",
+  "order": 4,
+  "content": [
+    {
+      "type": "paragraph",
+      "text": "Information gathering, also known as reconnaissance, is the first and most critical phase of any penetration test. The goal is to collect as much information as possible about the target before attempting any active attacks. Good reconnaissance significantly increases the success rate of subsequent attack phases."
+    },
+    {
+      "type": "image",
+      "path": "introduction/140.png"
+    },
+    {
+      "type": "heading",
+      "text": "Types of Reconnaissance"
+    },
+    {
+      "type": "subheading",
+      "text": "Passive Reconnaissance (OSINT)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Passive reconnaissance involves gathering information without directly interacting with the target system. This includes searching public records, social media, company websites, and other publicly available sources. It is completely legal and undetectable by the target."
+    },
+    {
+      "type": "subheading",
+      "text": "Active Reconnaissance"
+    },
+    {
+      "type": "paragraph",
+      "text": "Active reconnaissance involves directly interacting with the target — sending packets, making requests, or probing systems. This can be detected by firewalls, IDS/IPS systems, and security monitoring tools. Always ensure you have explicit authorization before performing active recon."
+    },
+    {
+      "type": "heading",
+      "text": "OSINT (Open Source Intelligence) Tools"
+    },
+    {
+      "type": "subheading",
+      "text": "theHarvester"
+    },
+    {
+      "type": "paragraph",
+      "text": "theHarvester is a powerful OSINT tool for gathering email addresses, subdomains, hostnames, employee names, open ports, and banners from public sources like Google, Bing, LinkedIn, and Shodan."
+    },
+    {
+      "type": "point",
+      "text": "theHarvester -d example.com -b google — Searches Google for info about example.com."
+    },
+    {
+      "type": "point",
+      "text": "theHarvester -d example.com -b all — Searches all available sources."
+    },
+    {
+      "type": "point",
+      "text": "theHarvester -d example.com -b linkedin — Finds employees and emails from LinkedIn."
+    },
+    {
+      "type": "subheading",
+      "text": "Maltego"
+    },
+    {
+      "type": "paragraph",
+      "text": "Maltego is a visual intelligence and forensics application that maps relationships between people, domains, networks, and organizations. It transforms raw data from public sources into a visual graph."
+    },
+    {
+      "type": "point",
+      "text": "Launch Maltego from Applications → Information Gathering → Maltego."
+    },
+    {
+      "type": "point",
+      "text": "Create a 'New Graph' and add a Domain entity with your target domain."
+    },
+    {
+      "type": "point",
+      "text": "Run transforms to discover subdomains, email addresses, IP addresses, and related infrastructure."
+    },
+    {
+      "type": "subheading",
+      "text": "Recon-ng"
+    },
+    {
+      "type": "paragraph",
+      "text": "Recon-ng is a full-featured web reconnaissance framework written in Python. It has a modular structure similar to Metasploit and automates OSINT gathering from dozens of sources."
+    },
+    {
+      "type": "point",
+      "text": "recon-ng — Launch the Recon-ng framework."
+    },
+    {
+      "type": "point",
+      "text": "marketplace install all — Install all available modules."
+    },
+    {
+      "type": "point",
+      "text": "modules load recon/domains-hosts/hackertarget — Load a specific recon module."
+    },
+    {
+      "type": "point",
+      "text": "options set SOURCE example.com — Set the target domain."
+    },
+    {
+      "type": "point",
+      "text": "run — Execute the module to gather information."
+    },
+    {
+      "type": "image",
+      "path": "introduction/141.png"
+    },
+    {
+      "type": "heading",
+      "text": "DNS Reconnaissance"
+    },
+    {
+      "type": "subheading",
+      "text": "dnsenum"
+    },
+    {
+      "type": "paragraph",
+      "text": "dnsenum is a DNS enumeration tool that gathers all DNS records including MX, NS, A, AAAA records, and also attempts zone transfers."
+    },
+    {
+      "type": "point",
+      "text": "dnsenum example.com — Enumerate all DNS records for a domain."
+    },
+    {
+      "type": "point",
+      "text": "dnsenum --dnsserver 8.8.8.8 example.com — Use a specific DNS server."
+    },
+    {
+      "type": "subheading",
+      "text": "dnsrecon"
+    },
+    {
+      "type": "point",
+      "text": "dnsrecon -d example.com — General DNS reconnaissance."
+    },
+    {
+      "type": "point",
+      "text": "dnsrecon -d example.com -t axfr — Attempt a DNS zone transfer."
+    },
+    {
+      "type": "point",
+      "text": "dnsrecon -d example.com -t brt -D /usr/share/wordlists/dnsmap.txt — Brute-force subdomains."
+    },
+    {
+      "type": "subheading",
+      "text": "Fierce"
+    },
+    {
+      "type": "paragraph",
+      "text": "Fierce is a DNS reconnaissance tool for locating non-contiguous IP space and hostnames against specified domains."
+    },
+    {
+      "type": "point",
+      "text": "fierce --domain example.com — Discovers subdomains and IP ranges."
+    },
+    {
+      "type": "heading",
+      "text": "Web Reconnaissance"
+    },
+    {
+      "type": "subheading",
+      "text": "Gobuster — Directory and File Brute Forcing"
+    },
+    {
+      "type": "point",
+      "text": "gobuster dir -u http://example.com -w /usr/share/wordlists/dirb/common.txt — Discovers hidden directories."
+    },
+    {
+      "type": "point",
+      "text": "gobuster dns -d example.com -w /usr/share/wordlists/subdomains.txt — Finds subdomains."
+    },
+    {
+      "type": "subheading",
+      "text": "WhatWeb — Web Technology Fingerprinting"
+    },
+    {
+      "type": "point",
+      "text": "whatweb example.com — Identifies web technologies (CMS, frameworks, server software)."
+    },
+    {
+      "type": "point",
+      "text": "whatweb -a 3 example.com — Aggressive mode for more detailed fingerprinting."
+    },
+    {
+      "type": "subheading",
+      "text": "Shodan — IoT and Service Search Engine"
+    },
+    {
+      "type": "paragraph",
+      "text": "Shodan is a search engine for internet-connected devices. It indexes server banners, exposed services, and device information. Access via: https://www.shodan.io or using the Kali CLI tool."
+    },
+    {
+      "type": "point",
+      "text": "shodan search 'apache' — Search for Apache servers on the internet."
+    },
+    {
+      "type": "point",
+      "text": "shodan host 192.168.1.1 — Get detailed info about a specific IP address."
+    },
+    {
+      "type": "heading",
+      "text": "Social Engineering Information Gathering"
+    },
+    {
+      "type": "point",
+      "text": "Social media: LinkedIn for employee names, job titles, technologies used."
+    },
+    {
+      "type": "point",
+      "text": "Google Dorks: Advanced Google searches to find exposed files, login pages, and databases. Example: site:example.com filetype:pdf"
+    },
+    {
+      "type": "point",
+      "text": "WHOIS lookup: whois example.com — Find domain registrant details."
+    },
+    {
+      "type": "point",
+      "text": "Website source code: Inspect page source for comments, hidden fields, API keys."
+    },
+    {
+      "type": "point",
+      "text": "Job postings: Reveal technologies and infrastructure used by the company."
+    },
+    {
+      "type": "heading",
+      "text": "Conclusion"
+    },
+    {
+      "type": "paragraph",
+      "text": "Information gathering is the foundation of a successful penetration test. The more you know about your target, the more precisely you can plan your attack strategy. Always document every finding during this phase — it feeds directly into the next phases of vulnerability scanning and exploitation. Never perform active reconnaissance without written authorization."
+    }
+  ]
+}

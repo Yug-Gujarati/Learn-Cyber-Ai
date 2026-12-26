@@ -1,0 +1,249 @@
+{
+  "title": "Understanding SSL/TLS and Digital Security",
+  "content": [
+    {
+      "type": "heading",
+      "text": "Understanding SSL/TLS and Digital Security"
+    },
+    {
+      "type": "paragraph",
+      "text": "SSL/TLS certificates are digital files that verify a website’s identity and enable encrypted communication over the internet. They work using Public Key Infrastructure (PKI) to provide security through authentication, encryption, and data integrity."
+    },
+    {
+      "type": "point",
+      "text": "Ensure the website is genuine (authentication)"
+    },
+    {
+      "type": "point",
+      "text": "Encrypt sensitive information like passwords and payment data"
+    },
+    {
+      "type": "point",
+      "text": "Prevent attackers from altering data in transit (integrity)"
+    },
+    {
+      "type": "point",
+      "text": "Enable secure HTTPS connections with the padlock icon"
+    },
+    {
+      "type": "point",
+      "text": "Use public–private key pairs to establish secure session keys"
+    },
+    {
+      "type": "subheading",
+      "text": "Secure Socket Layer (SSL)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Secure Sockets Layer (SSL) is an Internet security protocol that encrypts data to keep it safe. It was created by Netscape in 1995 to ensure privacy, authentication, and data integrity in online communications. SSL is the older version of what we now call TLS (Transport Layer Security)."
+    },
+    {
+      "type": "subheading",
+      "text": "Secure Socket Layer (SSL) Certificate"
+    },
+    {
+      "type": "paragraph",
+      "text": "An SSL certificate is a digital certificate used to authenticate a website and create a secure connection between the client and the web server. When installed, it enables the website to move from HTTP to HTTPS."
+    },
+    {
+      "type": "subheading",
+      "text": "Contents of an SSL Certificate"
+    },
+    {
+      "type": "paragraph",
+      "text": "An SSL certificate is a file hosted on the website’s server that contains essential identity and security information."
+    },
+    {
+      "type": "point",
+      "text": "Domain name for which the certificate was issued"
+    },
+    {
+      "type": "point",
+      "text": "Person, organization, or device the certificate was issued to"
+    },
+    {
+      "type": "point",
+      "text": "Certificate Authority (CA) that issued the certificate"
+    },
+    {
+      "type": "point",
+      "text": "Digital signature of the Certificate Authority"
+    },
+    {
+      "type": "point",
+      "text": "Associated subdomains"
+    },
+    {
+      "type": "point",
+      "text": "Issue and expiration date of the certificate"
+    },
+    {
+      "type": "point",
+      "text": "Public key associated with the certificate"
+    },
+    {
+      "type": "subheading",
+      "text": "Transport Layer Security (TLS)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Transport Layer Security (TLS) is designed to provide security at the transport layer. TLS was derived from Secure Socket Layer (SSL) and ensures that no third party can tamper with messages exchanged between systems."
+    },
+    {
+      "type": "paragraph",
+      "text": "TLS protects against eavesdropping, data tampering, and impersonation attacks."
+    },
+    {
+      "type": "subheading",
+      "text": "How SSL/TLS Works"
+    },
+    {
+      "type": "paragraph",
+      "text": "The SSL/TLS process follows a structured handshake that establishes a secure and encrypted communication channel between a browser and a server."
+    },
+    {
+      "type": "subheading",
+      "text": "Step 1: ClientHello"
+    },
+    {
+      "type": "paragraph",
+      "text": "When a user enters a secure URL such as https://www.geeksforgeeks.org, the browser sends a ClientHello message to the server containing supported encryption methods and a random number."
+    },
+    {
+      "type": "subheading",
+      "text": "Step 2: ServerHello and Certificate"
+    },
+    {
+      "type": "paragraph",
+      "text": "The server responds with a ServerHello message and sends its digital certificate containing the server’s public key and identity information, along with another random number."
+    },
+    {
+      "type": "subheading",
+      "text": "Step 3: Session Key Agreement"
+    },
+    {
+      "type": "paragraph",
+      "text": "The browser verifies the certificate and creates a pre-master secret. This secret is encrypted using the server’s public key and decrypted by the server using its private key. Both parties then generate a shared session key."
+    },
+    {
+      "type": "subheading",
+      "text": "Step 4: Encrypted Communication"
+    },
+    {
+      "type": "paragraph",
+      "text": "After the handshake, all communication is encrypted using symmetric encryption with the shared session key. Integrity checks ensure data cannot be altered unnoticed."
+    },
+    {
+      "type": "subheading",
+      "text": "Digital Certificates"
+    },
+    {
+      "type": "image",
+      "path": "introduction/93.png"
+    },
+    {
+      "type": "paragraph",
+      "text": "A digital certificate is an electronic file that uses cryptography and PKI to verify the legitimacy of a server, device, or user. They are commonly used to verify website authenticity through SSL/TLS certificates."
+    },
+    {
+      "type": "subheading",
+      "text": "How SSL/TLS Certificates Secure Your Online Activities"
+    },
+    {
+      "type": "subheading",
+      "text": "Authentication"
+    },
+    {
+      "type": "paragraph",
+      "text": "Browsers verify the certificate’s digital signature, validate expiry and revocation status, and ensure the domain name matches the certificate to confirm website authenticity."
+    },
+    {
+      "type": "subheading",
+      "text": "Data Encryption"
+    },
+    {
+      "type": "paragraph",
+      "text": "After verification, a secure session key encrypts sensitive data such as passwords, payment details, personal information, chats, and form submissions."
+    },
+    {
+      "type": "subheading",
+      "text": "Data Integrity"
+    },
+    {
+      "type": "paragraph",
+      "text": "SSL/TLS ensures transmitted data is not altered using cryptographic hash functions and Message Authentication Codes (MACs)."
+    },
+    {
+      "type": "subheading",
+      "text": "Building User Trust"
+    },
+    {
+      "type": "paragraph",
+      "text": "A valid SSL/TLS certificate displays a padlock icon in the browser, indicating a secure connection. This is essential for e-commerce sites, online banking, and login portals."
+    },
+    {
+      "type": "subheading",
+      "text": "Table Representation"
+    },
+    {
+      "type": "point",
+      "text": "Authentication: Verifies the website’s identity"
+    },
+    {
+      "type": "point",
+      "text": "Encryption: Hides user data from attackers"
+    },
+    {
+      "type": "point",
+      "text": "Data Integrity: Ensures data is not modified"
+    },
+    {
+      "type": "point",
+      "text": "Trust and Confidence: Shows users the connection is secure"
+    },
+    {
+      "type": "subheading",
+      "text": "Best Practices for Protecting SSL/TLS Certificates and Keys"
+    },
+    {
+      "type": "subheading",
+      "text": "Protect Private Keys"
+    },
+    {
+      "type": "paragraph",
+      "text": "Private keys should be securely stored using Hardware Security Modules, strict file permissions, and never shared or exposed in public repositories."
+    },
+    {
+      "type": "subheading",
+      "text": "Use Strong Cryptography"
+    },
+    {
+      "type": "paragraph",
+      "text": "Use RSA 2048-bit or ECC keys, disable weak algorithms like MD5 and SHA-1, and always use TLS 1.2 or TLS 1.3."
+    },
+    {
+      "type": "subheading",
+      "text": "Certificate Lifecycle Management"
+    },
+    {
+      "type": "paragraph",
+      "text": "Track certificate expiration, automate renewals using tools like Certbot, and revoke certificates immediately if compromised."
+    },
+    {
+      "type": "subheading",
+      "text": "Restrict Access"
+    },
+    {
+      "type": "paragraph",
+      "text": "Limit access to certificates and keys to only necessary users and processes, separate roles, and monitor access logs."
+    },
+    {
+      "type": "subheading",
+      "text": "Regular Key Rotation"
+    },
+    {
+      "type": "paragraph",
+      "text": "Rotate cryptographic keys periodically and immediately after suspected compromise to maintain security."
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "title": "What is Data Encryption?",
+  "image": "",
+  "key": "dataEncryption",
+  "order": 0,
+  "content": [
+    {
+      "type": "paragraph",
+      "text": "In today’s interconnected world, vast amounts of personal and professional information travel across the internet every second. Protecting this data from unauthorized access is crucial — and this is where data encryption plays a key role. Encryption transforms readable data (known as plaintext) into a scrambled, unreadable form (ciphertext) using a secret encryption key, ensuring that only authorized users can decode and view it."
+    },
+
+    {
+      "type": "heading",
+      "text": "Understanding Data Encryption"
+    },
+    {
+      "type": "paragraph",
+      "text": "Encryption works by applying mathematical algorithms to data, converting it into a format that appears random to anyone who doesn’t have the proper key. When the encrypted data reaches the intended recipient, it can be decrypted — turned back into its original readable form — using the matching decryption key. This ensures that even if hackers intercept the data, they won’t be able to read or misuse it without the correct key."
+    },
+    {
+      "type": "paragraph",
+      "text": "In simple terms, encryption acts like a lock and key system for digital information. You can think of it as sending a secret message inside a locked box that only the intended receiver can open."
+    },
+
+    {
+      "type": "heading",
+      "text": "Core Objectives of Data Encryption"
+    },
+    {
+      "type": "point",
+      "text": "Confidentiality: Encryption ensures that sensitive information remains private and can only be accessed by authorized individuals."
+    },
+    {
+      "type": "point",
+      "text": "Data Integrity: It helps verify that data hasn’t been altered or tampered with during transmission or storage."
+    },
+    {
+      "type": "point",
+      "text": "Authentication: Encryption is often used in authentication systems to verify the identity of users and devices."
+    },
+    {
+      "type": "point",
+      "text": "Non-Repudiation: It prevents individuals from denying that they sent or created a specific piece of data, ensuring accountability."
+    },
+
+    {
+      "type": "heading",
+      "text": "Types of Data Encryption"
+    },
+    {
+      "type": "subheading",
+      "text": "1. Symmetric Encryption"
+    },
+    {
+      "type": "paragraph",
+      "text": "Symmetric encryption uses the same key for both encryption and decryption. It’s fast and efficient, making it ideal for encrypting large amounts of data, such as stored files or databases. However, sharing the secret key securely between parties can be a challenge."
+    },
+
+    {
+      "type": "subheading",
+      "text": "2. Asymmetric Encryption"
+    },
+    {
+      "type": "paragraph",
+      "text": "Asymmetric encryption uses two separate but related keys — a public key and a private key. The public key encrypts the data, while only the private key can decrypt it. This approach is widely used for securing communications like emails and digital signatures."
+    },
+
+    {
+      "type": "heading",
+      "text": "Why is Data Encryption Important?"
+    },
+    {
+      "type": "paragraph",
+      "text": "Encryption is vital for maintaining privacy and protecting digital assets in a world where cyberattacks are increasingly common. Even if hackers manage to steal encrypted files, the data remains useless to them without the correct key. It provides an additional security layer beyond passwords and firewalls."
+    },
+    {
+      "type": "paragraph",
+      "text": "Imagine transferring confidential work files or storing sensitive customer information on a laptop. Without encryption, anyone who gains access to the device could read the data. But if the files are encrypted, the information stays unreadable and secure even if the device is lost or stolen."
+    },
+
+    {
+      "type": "heading",
+      "text": "Real-Life Example"
+    },
+    {
+      "type": "paragraph",
+      "text": "Suppose a student saves personal project data on a USB drive. If that drive is misplaced, anyone could potentially view or copy the files. However, if the student had encrypted the drive, the data would remain protected — unreadable to anyone without the decryption key. This demonstrates how encryption safeguards valuable information in everyday scenarios."
+    },
+
+    {
+      "type": "heading",
+      "text": "Conclusion"
+    },
+    {
+      "type": "paragraph",
+      "text": "Data encryption is one of the most effective tools for protecting digital information. Whether it’s a password, a message, or a financial record, encryption ensures privacy, authenticity, and trust in the digital space. By understanding and using encryption, individuals and organizations can greatly reduce the risk of data breaches and keep sensitive information secure from prying eyes."
+    }
+  ]
+}

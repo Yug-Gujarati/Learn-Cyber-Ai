@@ -1,19 +1,24 @@
 // level_quiz_screen.dart
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:provider/provider.dart';
 import 'package:learning_cyber_security/utils/app_colors.dart';
 import 'package:learning_cyber_security/utils/custom_appbar.dart';
 import 'package:learning_cyber_security/utils/navigation.dart';
+import 'package:learning_cyber_security/utils/quiz_ui_components.dart';
+import 'package:learning_cyber_security/view/progress_screen.dart';
 import 'package:learning_cyber_security/view_model/level_quiz_provider.dart';
+import 'package:learning_cyber_security/view_model/progress_provider.dart';
+
+import '../l10n/app_localizations.dart';
 
 class LevelQuizScreen extends StatelessWidget {
   final int levelIndex;
 
   const LevelQuizScreen({
-    Key? key,
+    super.key,
     required this.levelIndex,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -21,11 +26,7 @@ class LevelQuizScreen extends StatelessWidget {
       builder: (context, provider, child) {
         final level = provider.currentLevel;
 
-        print("🔍 Current Level Index: ${provider.currentQuestionIndex}");
-        print("📝 Current Level: ${level?.title}");
-        print("❓ Questions count: ${level?.questions.length}");
-
-        if (level == null) {
+        if (level == null || level.questions.isEmpty) {
           return Scaffold(
             backgroundColor: AppColors.backgroundColor,
             body: Center(
@@ -41,6 +42,8 @@ class LevelQuizScreen extends StatelessWidget {
           );
         }
 
+        final loc = AppLocalizations.of(context);
+
         return WillPopScope(
           onWillPop: () async {
             if (provider.showResults || !provider.hasProgress()) {
@@ -51,21 +54,78 @@ class LevelQuizScreen extends StatelessWidget {
           },
           child: Scaffold(
             backgroundColor: AppColors.backgroundColor,
-            body: Column(
+            body: Stack(
               children: [
-                vSpace(100.h),
-                CustomAppbar(
-                  onTap: () {
-                    if (provider.showResults || !provider.hasProgress()) {
-                      AppNavigation.NavigationBack(context);
-                    } else {
-                      _showExitConfirmation(context);
-                    }
-                  },
-                  name: level.title,
-                ),
-                Expanded(
-                  child: provider.showResults ? _ResultsScreen() : _QuizScreen(),
+                if (provider.showResults)
+                  QuizResultView(
+                    correctAnswers: provider.correctAnswers,
+                    totalQuestions: provider.totalQuestions,
+                    scorePercentage: provider.scorePercentage,
+                    hasPassed: provider.hasPassed,
+                    isNewBest: provider.isNewBest,
+                    questions: level.questions
+                        .map(
+                          (q) => QuizDisplayQuestion(
+                            question: q.question,
+                            options: q.options,
+                            answer: q.answer,
+                          ),
+                        )
+                        .toList(),
+                    getUserAnswer: provider.getUserAnswer,
+                    isAnswerCorrect: provider.isAnswerCorrect,
+                    retakeLabel: loc?.retakequiz ?? 'Retake Quiz',
+                    finishLabel: loc?.finish ?? 'Finish',
+                    congratulationsLabel:
+                        loc?.congratulations ?? 'Congratulations!',
+                    keepLearningLabel: loc?.keeplearning ?? 'Keep Learning!',
+                    reviewAnswersLabel: loc?.reviewanswers ?? 'Review Answers',
+                    onRetake: provider.retakeQuiz,
+                    onFinish: () => AppNavigation.NavigationBack(context),
+                    onViewProgress: () {
+                      AppNavigation.NavigationPush(
+                        context,
+                        const ProgressScreen(),
+                      );
+                    },
+                  )
+                else
+                  Padding(
+                    padding: EdgeInsets.only(top: 210.h),
+                    child: _QuizScreen(
+                      onSubmitQuiz: () {
+                        final progressProvider =
+                            context.read<ProgressProvider>();
+                        provider.submitQuiz(
+                          onCompleted: (completedLevel, score, total) async {
+                            final isNewBest =
+                                await progressProvider.recordLevelQuizResult(
+                              level: completedLevel,
+                              score: score,
+                              totalQuestions: total,
+                            );
+                            if (isNewBest) {
+                              provider.setNewBest(true);
+                            }
+                          },
+                        );
+                      },
+                    ),
+                  ),
+                Positioned(
+                  top: 0,
+                  left: 0,
+                  right: 0,
+                  child: CustomAppbar(
+                    onTap: () {
+                      if (provider.showResults || !provider.hasProgress()) {
+                        AppNavigation.NavigationBack(context);
+                      } else {
+                        _showExitConfirmation(context);
+                      }
+                    },
+                    name: level.title,
+                  ),
                 ),
               ],
             ),
@@ -80,7 +140,7 @@ class LevelQuizScreen extends StatelessWidget {
       context: context,
       builder: (context) => AlertDialog(
         backgroundColor: Colors.grey[900],
-        title: Text(
+        title: const Text(
           'Exit Quiz?',
           style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
         ),
@@ -91,14 +151,14 @@ class LevelQuizScreen extends StatelessWidget {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: Text('Cancel', style: TextStyle(color: Colors.grey)),
+            child: const Text('Cancel', style: TextStyle(color: Colors.grey)),
           ),
           TextButton(
             onPressed: () {
               Navigator.pop(context);
               AppNavigation.NavigationBack(context);
             },
-            child: Text('Exit', style: TextStyle(color: Colors.red)),
+            child: const Text('Exit', style: TextStyle(color: Colors.red)),
           ),
         ],
       ),
@@ -106,8 +166,12 @@ class LevelQuizScreen extends StatelessWidget {
   }
 }
 
-// Quiz Screen Widget
+// Original Quiz Screen Widget
 class _QuizScreen extends StatelessWidget {
+  final VoidCallback onSubmitQuiz;
+
+  const _QuizScreen({required this.onSubmitQuiz});
+
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -119,13 +183,13 @@ class _QuizScreen extends StatelessWidget {
             child: _QuestionContent(),
           ),
         ),
-        _NavigationButtons(),
+        _NavigationButtons(onSubmitQuiz: onSubmitQuiz),
       ],
     );
   }
 }
 
-// Progress Bar Widget
+// Original Progress Bar Widget
 class _ProgressBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
@@ -142,7 +206,7 @@ class _ProgressBar extends StatelessWidget {
                 '${provider.currentQuestionIndex + 1}/${provider.totalQuestions}',
                 style: TextStyle(
                   color: Colors.white,
-                  fontSize: 35.sp,
+                  fontSize: 42.sp,
                   fontWeight: FontWeight.bold,
                 ),
               ),
@@ -150,7 +214,7 @@ class _ProgressBar extends StatelessWidget {
                 '${provider.answeredCount}/${provider.totalQuestions} answered',
                 style: TextStyle(
                   color: Colors.grey[400],
-                  fontSize: 30.sp,
+                  fontSize: 38.sp,
                 ),
               ),
             ],
@@ -161,7 +225,7 @@ class _ProgressBar extends StatelessWidget {
             child: LinearProgressIndicator(
               value: provider.progressPercentage,
               backgroundColor: Colors.grey[800],
-              valueColor: AlwaysStoppedAnimation<Color>(Colors.blue),
+              valueColor: const AlwaysStoppedAnimation<Color>(Colors.blue),
               minHeight: 8,
             ),
           ),
@@ -171,15 +235,14 @@ class _ProgressBar extends StatelessWidget {
   }
 }
 
-// Question Content Widget
+// Original Question Content Widget
 class _QuestionContent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final provider = context.watch<LevelQuizProvider>();
     final question = provider.currentQuestion;
 
-    if (question == null) return SizedBox.shrink();
-    print("❓ Current Question: ${question.question}");
+    if (question == null) return const SizedBox.shrink();
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -188,12 +251,13 @@ class _QuestionContent extends StatelessWidget {
           'Question ${provider.currentQuestionIndex + 1} of ${provider.totalQuestions}',
           style: TextStyle(
             color: Colors.blue,
-            fontSize: 35.sp,
+            fontSize: 40.sp,
             fontWeight: FontWeight.w600,
           ),
         ),
         SizedBox(height: 20.h),
         Container(
+          width: double.infinity,
           padding: EdgeInsets.all(25.h),
           decoration: BoxDecoration(
             color: Colors.blue.withOpacity(0.1),
@@ -204,7 +268,7 @@ class _QuestionContent extends StatelessWidget {
             question.question,
             style: TextStyle(
               color: Colors.white,
-              fontSize: 42.sp,
+              fontSize: 45.sp,
               fontWeight: FontWeight.w500,
               height: 1.5,
             ),
@@ -216,13 +280,13 @@ class _QuestionContent extends StatelessWidget {
             option: entry.value,
             index: entry.key,
           );
-        }).toList(),
+        }),
       ],
     );
   }
 }
 
-// Option Card Widget
+// Original Option Card Widget (circle/icon properly sized to match rest of app)
 class _OptionCard extends StatelessWidget {
   final String option;
   final int index;
@@ -235,7 +299,8 @@ class _OptionCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final provider = context.watch<LevelQuizProvider>();
-    final isSelected = provider.getUserAnswer(provider.currentQuestionIndex) == option;
+    final isSelected =
+        provider.getUserAnswer(provider.currentQuestionIndex) == option;
 
     return GestureDetector(
       onTap: () => provider.selectAnswer(option),
@@ -253,8 +318,8 @@ class _OptionCard extends StatelessWidget {
         child: Row(
           children: [
             Container(
-              width: 40.w,
-              height: 40.w,
+              width: 80.w,
+              height: 80.w,
               decoration: BoxDecoration(
                 color: isSelected ? Colors.blue : Colors.transparent,
                 shape: BoxShape.circle,
@@ -268,19 +333,19 @@ class _OptionCard extends StatelessWidget {
                   String.fromCharCode(65 + index),
                   style: TextStyle(
                     color: isSelected ? Colors.white : Colors.grey[400],
-                    fontSize: 35.sp,
+                    fontSize: 38.sp,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
               ),
             ),
-            SizedBox(width: 20.w),
+            SizedBox(width: 24.w),
             Expanded(
               child: Text(
                 option,
                 style: TextStyle(
                   color: isSelected ? Colors.white : Colors.grey[300],
-                  fontSize: 38.sp,
+                  fontSize: 42.sp,
                   fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
                   height: 1.4,
                 ),
@@ -290,7 +355,7 @@ class _OptionCard extends StatelessWidget {
               Icon(
                 Icons.check_circle,
                 color: Colors.blue,
-                size: 25.w,
+                size: 52.sp,
               ),
           ],
         ),
@@ -299,8 +364,12 @@ class _OptionCard extends StatelessWidget {
   }
 }
 
-// Navigation Buttons Widget
+// Original Navigation Buttons Widget
 class _NavigationButtons extends StatelessWidget {
+  final VoidCallback onSubmitQuiz;
+
+  const _NavigationButtons({required this.onSubmitQuiz});
+
   @override
   Widget build(BuildContext context) {
     final provider = context.watch<LevelQuizProvider>();
@@ -322,7 +391,7 @@ class _NavigationButtons extends StatelessWidget {
             SizedBox(width: 20.w),
           ],
           Expanded(
-            child: _NextSubmitButton(),
+            child: _NextSubmitButton(onSubmitQuiz: onSubmitQuiz),
           ),
         ],
       ),
@@ -330,7 +399,7 @@ class _NavigationButtons extends StatelessWidget {
   }
 }
 
-// Previous Button Widget
+// Original Previous Button Widget
 class _PreviousButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
@@ -339,7 +408,7 @@ class _PreviousButton extends StatelessWidget {
     return GestureDetector(
       onTap: provider.previousQuestion,
       child: Container(
-        padding: EdgeInsets.symmetric(vertical: 20.h),
+        padding: EdgeInsets.symmetric(vertical: 22.h),
         decoration: BoxDecoration(
           color: Colors.grey[800],
           borderRadius: BorderRadius.circular(12),
@@ -348,13 +417,13 @@ class _PreviousButton extends StatelessWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(Icons.arrow_back, color: Colors.white, size: 20),
+            const Icon(Icons.arrow_back, color: Colors.white, size: 22),
             SizedBox(width: 10.w),
             Text(
               'Previous',
               style: TextStyle(
                 color: Colors.white,
-                fontSize: 38.sp,
+                fontSize: 42.sp,
                 fontWeight: FontWeight.w600,
               ),
             ),
@@ -365,8 +434,12 @@ class _PreviousButton extends StatelessWidget {
   }
 }
 
-// Next/Submit Button Widget
+// Original Next/Submit Button Widget
 class _NextSubmitButton extends StatelessWidget {
+  final VoidCallback onSubmitQuiz;
+
+  const _NextSubmitButton({required this.onSubmitQuiz});
+
   @override
   Widget build(BuildContext context) {
     final provider = context.watch<LevelQuizProvider>();
@@ -374,13 +447,13 @@ class _NextSubmitButton extends StatelessWidget {
     return GestureDetector(
       onTap: () {
         if (provider.isLastQuestion && provider.canSubmit) {
-          provider.submitQuiz();
+          onSubmitQuiz();
         } else if (!provider.isLastQuestion) {
           provider.nextQuestion();
         }
       },
       child: Container(
-        padding: EdgeInsets.symmetric(vertical: 20.h),
+        padding: EdgeInsets.symmetric(vertical: 22.h),
         decoration: BoxDecoration(
           gradient: LinearGradient(
             colors: (provider.isLastQuestion && provider.canSubmit)
@@ -396,7 +469,7 @@ class _NextSubmitButton extends StatelessWidget {
                   ? Colors.green.withOpacity(0.3)
                   : Colors.blue.withOpacity(0.3),
               blurRadius: 10,
-              offset: Offset(0, 4),
+              offset: const Offset(0, 4),
             ),
           ],
         ),
@@ -409,7 +482,7 @@ class _NextSubmitButton extends StatelessWidget {
                   : 'Next',
               style: TextStyle(
                 color: Colors.white,
-                fontSize: 38.sp,
+                fontSize: 42.sp,
                 fontWeight: FontWeight.bold,
               ),
             ),
@@ -417,294 +490,11 @@ class _NextSubmitButton extends StatelessWidget {
             Icon(
               provider.isLastQuestion ? Icons.check : Icons.arrow_forward,
               color: Colors.white,
-              size: 20,
+              size: 22,
             ),
           ],
         ),
       ),
-    );
-  }
-}
-
-// Results Screen Widget
-class _ResultsScreen extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    final provider = context.watch<LevelQuizProvider>();
-
-    return SingleChildScrollView(
-      padding: EdgeInsets.all(30.w),
-      child: Column(
-        children: [
-          _ScoreCard(),
-          SizedBox(height: 40.h),
-          Text(
-            'Review Answers',
-            style: TextStyle(
-              color: Colors.white,
-              fontSize: 48.sp,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-          SizedBox(height: 20.h),
-          ...provider.currentLevel!.questions.asMap().entries.map((entry) {
-            return _ReviewCard(questionIndex: entry.key);
-          }).toList(),
-          SizedBox(height: 30.h),
-          _ActionButtons(),
-        ],
-      ),
-    );
-  }
-}
-
-// Score Card Widget
-class _ScoreCard extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    final provider = context.watch<LevelQuizProvider>();
-
-    return Container(
-      padding: EdgeInsets.all(40.h),
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          colors: provider.hasPassed
-              ? [Colors.green.withOpacity(0.2), Colors.green.withOpacity(0.05)]
-              : [Colors.orange.withOpacity(0.2), Colors.orange.withOpacity(0.05)],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(
-          color: provider.hasPassed ? Colors.green : Colors.orange,
-          width: 2,
-        ),
-      ),
-      child: Column(
-        children: [
-          Icon(
-            provider.hasPassed ? Icons.emoji_events : Icons.refresh,
-            color: provider.hasPassed ? Colors.green : Colors.orange,
-            size: 80,
-          ),
-          SizedBox(height: 20.h),
-          Text(
-            provider.hasPassed ? 'Congratulations!' : 'Keep Learning!',
-            style: TextStyle(
-              color: Colors.white,
-              fontSize: 55.sp,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-          SizedBox(height: 15.h),
-          Text(
-            'Your Score',
-            style: TextStyle(
-              color: Colors.grey[400],
-              fontSize: 35.sp,
-            ),
-          ),
-          SizedBox(height: 10.h),
-          Text(
-            '${provider.scorePercentage.toStringAsFixed(0)}%',
-            style: TextStyle(
-              color: provider.hasPassed ? Colors.green : Colors.orange,
-              fontSize: 80.sp,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-          SizedBox(height: 10.h),
-          Text(
-            '${provider.correctAnswers} out of ${provider.totalQuestions} correct',
-            style: TextStyle(
-              color: Colors.grey[300],
-              fontSize: 38.sp,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-// Review Card Widget
-class _ReviewCard extends StatelessWidget {
-  final int questionIndex;
-
-  const _ReviewCard({required this.questionIndex});
-
-  @override
-  Widget build(BuildContext context) {
-    final provider = context.watch<LevelQuizProvider>();
-    final question = provider.currentLevel!.questions[questionIndex];
-    final userAnswer = provider.getUserAnswer(questionIndex);
-    final isCorrect = provider.isAnswerCorrect(questionIndex);
-
-    return Container(
-      margin: EdgeInsets.only(bottom: 20.h),
-      padding: EdgeInsets.all(25.h),
-      decoration: BoxDecoration(
-        color: Colors.grey[900],
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(
-          color: isCorrect ? Colors.green : Colors.red,
-          width: 2,
-        ),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Container(
-                padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                decoration: BoxDecoration(
-                  color: isCorrect
-                      ? Colors.green.withOpacity(0.2)
-                      : Colors.red.withOpacity(0.2),
-                  borderRadius: BorderRadius.circular(20),
-                ),
-                child: Text(
-                  isCorrect ? 'Correct' : 'Incorrect',
-                  style: TextStyle(
-                    color: isCorrect ? Colors.green : Colors.red,
-                    fontSize: 30.sp,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              ),
-              Spacer(),
-              Text(
-                'Q${questionIndex + 1}',
-                style: TextStyle(
-                  color: Colors.grey[500],
-                  fontSize: 32.sp,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-            ],
-          ),
-          SizedBox(height: 15.h),
-          Text(
-            question.question,
-            style: TextStyle(
-              color: Colors.white,
-              fontSize: 38.sp,
-              fontWeight: FontWeight.w500,
-              height: 1.4,
-            ),
-          ),
-          SizedBox(height: 15.h),
-          if (userAnswer != null) ...[
-            Text(
-              'Your answer:',
-              style: TextStyle(
-                color: Colors.grey[400],
-                fontSize: 32.sp,
-              ),
-            ),
-            SizedBox(height: 5.h),
-            Text(
-              userAnswer,
-              style: TextStyle(
-                color: isCorrect ? Colors.green : Colors.red,
-                fontSize: 35.sp,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          ],
-          if (!isCorrect) ...[
-            SizedBox(height: 10.h),
-            Text(
-              'Correct answer:',
-              style: TextStyle(
-                color: Colors.grey[400],
-                fontSize: 32.sp,
-              ),
-            ),
-            SizedBox(height: 5.h),
-            Text(
-              question.answer,
-              style: TextStyle(
-                color: Colors.green,
-                fontSize: 35.sp,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          ],
-        ],
-      ),
-    );
-  }
-}
-
-// Action Buttons Widget
-class _ActionButtons extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    final provider = context.read<LevelQuizProvider>();
-
-    return Row(
-      children: [
-        Expanded(
-          child: GestureDetector(
-            onTap: provider.retakeQuiz,
-            child: Container(
-              padding: EdgeInsets.symmetric(vertical: 20.h),
-              decoration: BoxDecoration(
-                color: Colors.grey[800],
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: Colors.grey[700]!),
-              ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(Icons.refresh, color: Colors.white, size: 20),
-                  SizedBox(width: 10.w),
-                  Text(
-                    'Retake Quiz',
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 38.sp,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
-        SizedBox(width: 20.w),
-        Expanded(
-          child: GestureDetector(
-            onTap: () => AppNavigation.NavigationBack(context),
-            child: Container(
-              padding: EdgeInsets.symmetric(vertical: 20.h),
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  colors: [Colors.blue, Colors.blue[700]!],
-                ),
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(Icons.home, color: Colors.white, size: 20),
-                  SizedBox(width: 10.w),
-                  Text(
-                    'Finish',
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 38.sp,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ],
     );
   }
 }

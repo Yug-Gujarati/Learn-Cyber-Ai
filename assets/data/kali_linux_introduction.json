@@ -1,0 +1,184 @@
+{
+  "title": "Introduction to Kali Linux",
+  "image": "",
+  "key": "kaliLinuxIntroduction",
+  "order": 0,
+  "content": [
+    {
+      "type": "paragraph",
+      "text": "Kali Linux is a powerful, open-source, Debian-based Linux distribution specifically designed for digital forensics, penetration testing, and ethical hacking. It was developed and is maintained by Offensive Security, a leading information security training company."
+    },
+    {
+      "type": "image",
+      "path": "introduction/132.png"
+    },
+    {
+      "type": "heading",
+      "text": "What is Kali Linux?"
+    },
+    {
+      "type": "paragraph",
+      "text": "Kali Linux is not a general-purpose operating system like Ubuntu or Windows. It is a specialized security-focused distribution that comes pre-loaded with over 600 penetration testing tools and utilities. Security professionals, ethical hackers, and cybersecurity researchers use Kali Linux to identify vulnerabilities in systems and networks before malicious hackers can exploit them."
+    },
+    {
+      "type": "paragraph",
+      "text": "Originally developed from BackTrack Linux, Kali Linux was first released in March 2013. It supports a wide range of hardware platforms including desktops, laptops, ARM devices (like Raspberry Pi), and cloud environments."
+    },
+    {
+      "type": "image",
+      "path": "introduction/133.png"
+    },
+    {
+      "type": "heading",
+      "text": "History of Kali Linux"
+    },
+    {
+      "type": "subheading",
+      "text": "BackTrack — The Predecessor"
+    },
+    {
+      "type": "paragraph",
+      "text": "Before Kali Linux, there was BackTrack Linux — a popular security-focused distribution. BackTrack was used widely by security professionals but had limitations in terms of architecture support, package management, and updates. Offensive Security rebuilt it from scratch as Kali Linux to address these issues."
+    },
+    {
+      "type": "subheading",
+      "text": "Kali Linux 1.0 (2013)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Kali Linux 1.0 was released on March 13, 2013. It was based on Debian Wheezy and introduced a Debian-compliant file system hierarchy, support for multiple desktop environments, and ARM architecture support."
+    },
+    {
+      "type": "subheading",
+      "text": "Kali Linux 2016 — Rolling Release"
+    },
+    {
+      "type": "paragraph",
+      "text": "In 2016, Kali Linux adopted a rolling release model, which means it continuously receives the latest updates without requiring a full system upgrade. This keeps all security tools up to date at all times."
+    },
+    {
+      "type": "subheading",
+      "text": "Kali Linux 2019.4 — Undercover Mode"
+    },
+    {
+      "type": "paragraph",
+      "text": "Kali introduced 'Undercover Mode' which makes the desktop look like a Windows 10 system, allowing security professionals to work in public without attracting attention."
+    },
+    {
+      "type": "subheading",
+      "text": "Kali Linux 2020+ — Default Non-Root User"
+    },
+    {
+      "type": "paragraph",
+      "text": "Starting from Kali 2020.1, the default user was changed from root to a standard user (kali) for security best practices. Users must use sudo to perform administrative tasks."
+    },
+    {
+      "type": "heading",
+      "text": "Key Features of Kali Linux"
+    },
+    {
+      "type": "point",
+      "text": "600+ Pre-installed Security Tools: Includes tools like Nmap, Metasploit, Wireshark, Aircrack-ng, Burp Suite, John the Ripper, and many more."
+    },
+    {
+      "type": "point",
+      "text": "Free and Open Source: Kali Linux is completely free to download and use, and its source code is available on GitLab."
+    },
+    {
+      "type": "point",
+      "text": "Wide Hardware Support: Supports x86, x86-64, ARM, and even mobile platforms like Android (via NetHunter)."
+    },
+    {
+      "type": "point",
+      "text": "Rolling Release Model: Continuously updated packages ensure the latest tools and security patches are always available."
+    },
+    {
+      "type": "point",
+      "text": "Multiple Desktop Environments: Supports XFCE (default), GNOME, KDE Plasma, MATE, LXDE, and more."
+    },
+    {
+      "type": "point",
+      "text": "Live Boot Support: Can be run directly from a USB drive or DVD without installation."
+    },
+    {
+      "type": "point",
+      "text": "Custom Kernel: Uses a custom-patched kernel that supports wireless injection — critical for wireless security testing."
+    },
+    {
+      "type": "point",
+      "text": "Forensics Mode: A special boot mode that does not auto-mount drives, ensuring forensic integrity of evidence."
+    },
+    {
+      "type": "heading",
+      "text": "Who Uses Kali Linux?"
+    },
+    {
+      "type": "subheading",
+      "text": "Ethical Hackers and Penetration Testers"
+    },
+    {
+      "type": "paragraph",
+      "text": "Professionals hired to test the security of systems, networks, and applications use Kali Linux to simulate real-world attacks and identify weaknesses before malicious actors do."
+    },
+    {
+      "type": "subheading",
+      "text": "Security Researchers"
+    },
+    {
+      "type": "paragraph",
+      "text": "Researchers studying new vulnerabilities, malware behavior, or defense techniques rely on Kali Linux's comprehensive toolset and isolated environment."
+    },
+    {
+      "type": "subheading",
+      "text": "CTF (Capture The Flag) Participants"
+    },
+    {
+      "type": "paragraph",
+      "text": "Competitive hackers use Kali Linux in CTF competitions, which are cybersecurity challenges designed to test hacking skills."
+    },
+    {
+      "type": "subheading",
+      "text": "Network and System Administrators"
+    },
+    {
+      "type": "paragraph",
+      "text": "IT administrators use Kali Linux to audit their own network infrastructure and identify misconfigurations or vulnerabilities."
+    },
+    {
+      "type": "heading",
+      "text": "Kali Linux vs Other Linux Distributions"
+    },
+    {
+      "type": "point",
+      "text": "Ubuntu: General-purpose OS for everyday use. Kali is specialized for security testing."
+    },
+    {
+      "type": "point",
+      "text": "Parrot OS: Another security-focused distro, but lighter and more privacy-oriented than Kali."
+    },
+    {
+      "type": "point",
+      "text": "BackBox: Security-focused but with fewer pre-installed tools compared to Kali."
+    },
+    {
+      "type": "point",
+      "text": "BlackArch: Arch-based security distro with more tools than Kali but harder to configure."
+    },
+    {
+      "type": "heading",
+      "text": "Important Disclaimer"
+    },
+    {
+      "type": "paragraph",
+      "text": "Kali Linux is a tool for authorized, legal security testing only. Using Kali Linux or its tools to attack systems without explicit written permission is illegal and punishable by law under various cybercrime acts around the world. Always use Kali Linux ethically and responsibly — only test systems you own or have written authorization to test."
+    },
+    {
+      "type": "heading",
+      "text": "Conclusion"
+    },
+    {
+      "type": "paragraph",
+      "text": "Kali Linux is the industry-standard platform for ethical hacking and cybersecurity professionals. Its rich toolset, regular updates, and strong community support make it the go-to OS for anyone serious about cybersecurity. Whether you are a beginner learning the fundamentals or an advanced penetration tester, mastering Kali Linux is a critical step in your cybersecurity journey."
+    }
+  ]
+}

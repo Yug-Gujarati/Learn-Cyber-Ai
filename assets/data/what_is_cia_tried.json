@@ -1,0 +1,185 @@
+{
+  "title": "CIA Triad — Confidentiality, Integrity & Availability",
+  "image": "",
+  "key": "ciaTriadOverview",
+  "content": [
+    {
+      "type": "heading",
+      "text": "What is the CIA Triad?"
+    },
+    {
+      "type": "paragraph",
+      "text": "The CIA Triad is a foundational framework in information security that helps organizations safeguard data and ensure secure, reliable systems. It consists of three core principles: Confidentiality, Integrity, and Availability."
+    },
+    {
+      "type": "point",
+      "text": "Three principles: Confidentiality, Integrity, Availability"
+    },
+    {
+      "type": "point",
+      "text": "Guides creation of policies for protecting sensitive information"
+    },
+    {
+      "type": "point",
+      "text": "Ensures data is secure, accurate, and accessible"
+    },
+
+    {
+      "type": "image",
+      "path": "introduction/10.png"
+    },
+
+    {
+      "type": "heading",
+      "text": "1. Confidentiality"
+    },
+    {
+      "type": "paragraph",
+      "text": "Confidentiality ensures that sensitive data is accessible only to authorized individuals or systems. Its goal is to prevent unauthorized viewing, access, or misuse of private information."
+    },
+    {
+      "type": "heading",
+      "text": "Risks to Confidentiality"
+    },
+    {
+      "type": "point",
+      "text": "Unauthorized Access: Attackers exploit vulnerabilities to access protected data."
+    },
+    {
+      "type": "point",
+      "text": "Weak Encryption: Outdated or weak encryption can be easily broken."
+    },
+    {
+      "type": "point",
+      "text": "Insider Threats: Employees or trusted users may leak or accidentally expose data."
+    },
+    {
+      "type": "heading",
+      "text": "How to Ensure Confidentiality"
+    },
+    {
+      "type": "point",
+      "text": "Encryption: Use strong encryption methods like AES or RSA to protect data. (DES is outdated and insecure.)"
+    },
+    {
+      "type": "point",
+      "text": "VPN: A Virtual Private Network encrypts internet communication to prevent interception."
+    },
+    {
+      "type": "image",
+      "path": "introduction/11.png"
+    },
+
+    {
+      "type": "heading",
+      "text": "2. Integrity"
+    },
+    {
+      "type": "paragraph",
+      "text": "Integrity ensures that data remains accurate, authentic, and unaltered during storage or transmission. Any unauthorized modification compromises data reliability."
+    },
+    {
+      "type": "heading",
+      "text": "Risks to Integrity"
+    },
+    {
+      "type": "point",
+      "text": "Data Tampering: Attackers intentionally alter or corrupt data."
+    },
+    {
+      "type": "point",
+      "text": "Malware & Ransomware: Malicious software can modify, encrypt, or destroy data."
+    },
+    {
+      "type": "heading",
+      "text": "How Integrity Is Ensured"
+    },
+    {
+      "type": "paragraph",
+      "text": "Hash functions are used to detect if data has been modified. Common hash functions include:"
+    },
+    {
+      "type": "point",
+      "text": "MD5: Generates a 128-bit hash value."
+    },
+    {
+      "type": "point",
+      "text": "SHA Family: Includes SHA-1 (160-bit), SHA-0, SHA-2, and SHA-3."
+    },
+    {
+      "type": "heading",
+      "text": "Working of Hash Functions"
+    },
+    {
+      "type": "point",
+      "text": "1. Host A Sends Data: Host A creates a hash value (H1) using a hash function."
+    },
+    {
+      "type": "point",
+      "text": "2. Attach Hash: H1 is sent along with the data."
+    },
+    {
+      "type": "point",
+      "text": "3. Host B Verifies: Host B generates a new hash (H2) from the received data."
+    },
+    {
+      "type": "point",
+      "text": "4. Compare: If H1 = H2, data is unchanged. If H1 ≠ H2, data was altered."
+    },
+    {
+      "type": "paragraph",
+      "text": "Even a tiny change in the input completely changes the output hash."
+    },
+    {
+      "type": "image",
+      "path": "introduction/12.png"
+    },
+
+    {
+      "type": "heading",
+      "text": "3. Availability"
+    },
+    {
+      "type": "paragraph",
+      "text": "Availability ensures that systems, networks, and data are accessible to authorized users whenever needed. Interruptions can halt operations and lead to significant losses."
+    },
+    {
+      "type": "heading",
+      "text": "Risks to Availability"
+    },
+    {
+      "type": "point",
+      "text": "DoS & DDoS Attacks: Flood systems with excessive traffic, making them unavailable to legitimate users."
+    },
+    {
+      "type": "point",
+      "text": "Impact: Service disruptions, downtime, and financial loss."
+    },
+    {
+      "type": "heading",
+      "text": "How to Ensure Availability"
+    },
+    {
+      "type": "point",
+      "text": "Hardware Maintenance: Regular maintenance and upgrades prevent failures."
+    },
+    {
+      "type": "point",
+      "text": "Regular Upgrades: Keeping systems and software updated ensures performance and security."
+    },
+    {
+      "type": "point",
+      "text": "Failover Plan: Backup systems take over if one fails, minimizing downtime."
+    },
+    {
+      "type": "point",
+      "text": "Preventing Bottlenecks: Manage and monitor network traffic to avoid congestion."
+    },
+    {
+      "type": "image",
+      "path": "introduction/13.png"
+    }
+  ]
+}
+
+

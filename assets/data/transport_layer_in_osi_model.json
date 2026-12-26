@@ -1,0 +1,158 @@
+{
+  "title": "Transport Layer in OSI Model",
+  "content": [
+    {
+      "type": "heading",
+      "text": "Transport Layer in OSI Model"
+    },
+    {
+      "type": "paragraph",
+      "text": "The Transport Layer ensures end-to-end communication between applications on different hosts. It sits between the Network Layer, which delivers packets to the correct machine, and the Session Layer, which manages communication sessions. Its primary role is to deliver data reliably, efficiently, and in the correct order."
+    },
+    {
+      "type": "image",
+      "path": "introduction/37.png"
+    },
+    {
+      "type": "subheading",
+      "text": "Functions of Transport Layer"
+    },
+    {
+      "type": "paragraph",
+      "text": "The Transport Layer is responsible for end-to-end communication of data packets. It provides reliable, efficient, and organized data transfer between host systems in a networked environment."
+    },
+
+    {
+      "type": "point",
+      "text": "Provides end-to-end delivery of data between source and destination applications."
+    },
+    {
+      "type": "point",
+      "text": "Ensures reliable data transfer using error detection and recovery mechanisms."
+    },
+    {
+      "type": "point",
+      "text": "Maintains correct sequencing of data packets."
+    },
+    {
+      "type": "point",
+      "text": "Implements flow control to prevent receiver overload."
+    },
+    {
+      "type": "point",
+      "text": "Supports multiplexing and demultiplexing using port numbers."
+    },
+    {
+      "type": "subheading",
+      "text": "Working of Transport Layer"
+    },
+    {
+      "type": "paragraph",
+      "text": "The Transport Layer provides logical communication between processes on different hosts. Applications experience a direct and reliable communication link even though data passes through multiple physical networks."
+    },
+    {
+      "type": "image",
+      "path": "introduction/38.png"
+    },
+    {
+      "type": "point",
+      "text": "Implemented only in end systems and not in intermediate routers."
+    },
+    {
+      "type": "point",
+      "text": "Uses port numbers to identify sending and receiving applications."
+    },
+    {
+      "type": "point",
+      "text": "Supports process-to-process delivery for multiple applications."
+    },
+    {
+      "type": "point",
+      "text": "Performs multiplexing and demultiplexing using port numbers."
+    },
+    {
+      "type": "point",
+      "text": "Divides data into segments (TCP) or datagrams (UDP) and adds headers."
+    },
+    {
+      "type": "point",
+      "text": "Handles error detection, retransmission, and sequencing."
+    },
+    {
+      "type": "point",
+      "text": "Coordinates flow control to ensure smooth communication."
+    },
+    {
+      "type": "point",
+      "text": "Removes headers, reassembles data, and delivers it to the application layer."
+    },
+    {
+      "type": "subheading",
+      "text": "3-Way Handshake"
+    },
+    {
+      "type": "paragraph",
+      "text": "The 3-Way Handshake ensures both client and server are synchronized and ready before data transmission begins."
+    },
+    {
+      "type": "point",
+      "text": "Step 1: SYN – Client sends a SYN packet with its Initial Sequence Number (ISN) to initiate a connection."
+    },
+    {
+      "type": "point",
+      "text": "Step 2: SYN-ACK – Server responds with SYN and ACK flags, acknowledging the client’s request and sending its own ISN."
+    },
+    {
+      "type": "point",
+      "text": "Step 3: ACK – Client sends an acknowledgment to confirm synchronization, establishing the connection."
+    },
+    {
+      "type": "paragraph",
+      "text": "Three steps are required to ensure mutual confirmation that both client and server can send and receive data reliably."
+    },
+    {
+      "type": "subheading",
+      "text": "Transport Layer Protocols"
+    },
+    {
+      "type": "point",
+      "text": "Transmission Control Protocol (TCP): A connection-oriented and reliable protocol that ensures ordered and error-free data delivery."
+    },
+    {
+      "type": "point",
+      "text": "User Datagram Protocol (UDP): A connectionless and unreliable protocol optimized for speed and efficiency."
+    },
+    {
+      "type": "point",
+      "text": "Stream Control Transmission Protocol (SCTP): A reliable transport protocol supporting multi-streaming and multi-homing."
+    },
+    {
+      "type": "subheading",
+      "text": "Difference Between TCP and UDP"
+    },
+    {
+      "type": "point",
+      "text": "TCP is connection-oriented, while UDP is connectionless."
+    },
+    {
+      "type": "point",
+      "text": "TCP provides error checking and retransmission, whereas UDP offers only basic checksum-based error checking."
+    },
+    {
+      "type": "point",
+      "text": "TCP uses acknowledgments, while UDP does not."
+    },
+    {
+      "type": "point",
+      "text": "TCP is slower but reliable, whereas UDP is faster and more efficient."
+    },
+    {
+      "type": "point",
+      "text": "TCP retransmits lost packets, while UDP does not."
+    },
+    {
+      "type": "point",
+      "text": "TCP has a variable header length of 20–60 bytes, while UDP has a fixed 8-byte header."
+    }
+  ]
+}

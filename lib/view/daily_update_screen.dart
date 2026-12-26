@@ -1,12 +1,18 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:learning_cyber_security/view_model/daily_update_provider.dart';
+import 'package:lottie/lottie.dart';
 import 'package:provider/provider.dart';
+import '../ads/ads_init_utils.dart';
+import '../ads/analytics_service.dart';
+import '../l10n/app_localizations.dart';
 import '../utils/app_colors.dart';
 import '../utils/custom_appbar.dart';
 import '../utils/custom_text.dart';
 import '../utils/custome_buttom.dart';
+import '../utils/navigation.dart';
+import 'ai_chat_screen.dart';
 
 class DailyUpdateScreen extends StatefulWidget {
   const DailyUpdateScreen({super.key});
@@ -16,11 +22,15 @@ class DailyUpdateScreen extends StatefulWidget {
 }
 
 class _DailyUpdateScreenState extends State<DailyUpdateScreen> {
+
+
   @override
   void initState() {
     super.initState();
     Future.microtask(() =>
         Provider.of<DailyUpdateProvider>(context, listen: false).fetchLatestNews());
+
+    FirebaseAnalyticsService.logEvent(eventName: "CS_DAILY_UPDATE_SCREEN");
   }
 
   @override
@@ -32,7 +42,10 @@ class _DailyUpdateScreenState extends State<DailyUpdateScreen> {
       body: Stack(
         children: [
           if (provider.isLoading)
-            const Center(child: CircularProgressIndicator(color: Colors.blueAccent))
+             Center(child:Lottie.asset(
+      "assets/home/lodder2.json",
+      height: 200.h,
+    ),)
           else if (provider.dailyUpdate == null)
             _buildEmptyState()
           else
@@ -40,10 +53,34 @@ class _DailyUpdateScreenState extends State<DailyUpdateScreen> {
           Positioned(
             top: 0,
             child: CustomAppbar(
-              onTap: () => Navigator.pop(context),
-              name: "Daily Cyber Update",
+              onTap: () {
+    AdsSplashUtils.onShowAds(context, () {
+      Navigator.pop(context);
+    });
+              },
+              name: AppLocalizations.of(context)?.dailycyber ??"Daily Cyber Update",
             ),
           ),
+
+
+          Positioned(
+            bottom: 100.h,
+            right: 150.w,
+            child: CustomeButtom(
+              height: 300.h,
+              width: 300.w,
+              isShowAd: false,
+              color: AppColors.gradiantContainerTop,
+              onTap: (){
+    AdsSplashUtils.onShowAds(context, () {
+      AppNavigation.NavigationPush(context, AIChatScreen());
+    });
+              },
+              child: Transform.scale(
+                  scale: 1.9,
+                  child: Lottie.asset("assets/home/Chatbot.json")),
+            ),
+          )
         ],
       ),
 
@@ -92,11 +129,11 @@ class _DailyUpdateScreenState extends State<DailyUpdateScreen> {
         return Padding(
           padding: EdgeInsets.only(bottom: 25.h),
           child: Text(
-            para.trim() + '.',
+            '${para.trim()}.',
             style: TextStyle(
               color: AppColors.secondaryText,
               fontSize: 45.sp,
-              fontFamily: 'soregular'
+              fontFamily: 'sregular'
             ),
           ),
         );

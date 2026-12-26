@@ -21,6 +21,7 @@ class QuizProvider extends ChangeNotifier {
   bool _showResults = false;
   int _correctAnswers = 0;
   bool _isSubmitting = false;
+  bool _isNewBest = false;
 
   // Getters - Loading State
   QuizData? get quizData => _quizData;
@@ -34,6 +35,7 @@ class QuizProvider extends ChangeNotifier {
   bool get showResults => _showResults;
   int get correctAnswers => _correctAnswers;
   bool get isSubmitting => _isSubmitting;
+  bool get isNewBest => _isNewBest;
 
   int get totalQuestions => _quizData?.questions.length ?? 0;
   int get answeredCount => _userAnswers.length;
@@ -184,7 +186,9 @@ class QuizProvider extends ChangeNotifier {
   }
 
   // Submit the quiz and calculate results
-  void submitQuiz() {
+  void submitQuiz({
+    void Function(int score, int totalQuestions)? onCompleted,
+  }) {
     if (!hasQuiz || !canSubmit) {
       print('⚠️ Cannot submit: Not all questions answered');
       return;
@@ -203,6 +207,7 @@ class QuizProvider extends ChangeNotifier {
 
     _showResults = true;
     _isSubmitting = false;
+    onCompleted?.call(_correctAnswers, totalQuestions);
 
     print('📊 Quiz completed!');
     print('✅ Correct answers: $_correctAnswers/$totalQuestions');
@@ -212,6 +217,13 @@ class QuizProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  void setNewBest(bool value) {
+    if (_isNewBest != value) {
+      _isNewBest = value;
+      notifyListeners();
+    }
+  }
+
   // Retake the quiz (reset everything)
   void retakeQuiz() {
     _currentQuestionIndex = 0;
@@ -219,6 +231,7 @@ class QuizProvider extends ChangeNotifier {
     _showResults = false;
     _correctAnswers = 0;
     _isSubmitting = false;
+    _isNewBest = false;
 
     print('🔄 Quiz reset - Ready to retake');
     notifyListeners();

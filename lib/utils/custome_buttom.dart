@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 class CustomeButtomWithImage extends StatefulWidget {
   final double height;
@@ -39,9 +40,7 @@ class _CustomeButtomWithImageState extends State<CustomeButtomWithImage> {
       },
       onTap: () {
         if(widget.isShowAd){
-          // AdsSplashUtils.onShowAds(context, () {
             widget.onTap();
-          //});
         }
         else{
           widget.onTap();
@@ -202,3 +201,75 @@ class _CustomeButtomState extends State<CustomeButtom> {
   }
 }
 
+
+
+class CustomeButtomTrasperant extends StatefulWidget {
+  final double height;
+  final double width;
+  final Widget child;
+  final Function onTap;
+  final EdgeInsetsGeometry? margin;
+  final EdgeInsetsGeometry? padding;
+  const CustomeButtomTrasperant({super.key, required this.height, required this.width, required this.child, required this.onTap, this.margin, this.padding});
+
+  @override
+  State<CustomeButtomTrasperant> createState() => _CustomeButtomTrasperantState();
+}
+
+class _CustomeButtomTrasperantState extends State<CustomeButtomTrasperant> {
+
+  bool isPress = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTapCancel: () {
+        setState(() {
+          isPress = false;
+        });
+      },
+      onTapDown: (d) {
+        setState(() {
+          isPress = true;
+        });
+      },
+      onTapUp: (ui) {
+        setState(() {
+          isPress = false;
+        });
+      },
+      onTap: () {
+        widget.onTap();
+      },
+      child: AnimatedContainer(
+        height: widget.height,
+        width: widget.width,
+        margin: widget.margin,
+        padding: widget.padding,
+        duration: Duration(milliseconds: 200),
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: isPress
+                ? [
+              Colors.white.withOpacity(0.15),
+              Colors.white.withOpacity(0.05),
+            ]
+                : [
+              Colors.white.withOpacity(0.1),
+              Colors.white.withOpacity(0.03),
+            ],
+          ),
+          borderRadius: BorderRadius.circular(24.r),
+          border: Border.all(
+            color: isPress
+                ? Colors.white.withOpacity(0.09)
+                : Colors.white.withOpacity(0.15),
+          ),
+        ),
+        child: widget.child,
+      ),
+    );
+  }
+}

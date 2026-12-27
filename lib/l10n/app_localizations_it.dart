@@ -12,51 +12,52 @@ class AppLocalizationsIt extends AppLocalizations {
   String get cyberX => 'CyberX';
 
   @override
-  String get aiCyberSecurity => 'Learn cyber with AI';
+  String get aiCyberSecurity => 'Impara la cyber con l\'IA';
 
   @override
-  String get thisActionmay => 'This action may contain ads';
+  String get thisActionmay => 'Questa azione potrebbe contenere annunci';
 
   @override
-  String get selectelanguage => 'Select Language';
+  String get selectelanguage => 'Seleziona la lingua';
 
   @override
   String get mastercybersecuritywithai =>
-      'Master Cybersecurity with AI Intelligence';
+      'Padroneggia la cybersicurezza con l\'intelligenza artificiale';
 
   @override
   String get stepintoasmarterwayoflearning =>
-      'Step into a smarter way of learning. AI Cyber Learn adapts to your skill level, helping you explore digital defense through interactive lessons, real attacks, and smart AI insights.';
+      'Entra in un modo più intelligente di imparare. AI Cyber Learn si adatta al tuo livello di abilità, aiutandoti a esplorare la difesa digitale attraverso lezioni interattive, attacchi reali e approfondimenti intelligenti dell\'IA.';
 
   @override
-  String get dailyintelligencere => 'Daily Intelligence, Real-Time Awareness';
+  String get dailyintelligencere =>
+      'Intelligenza Quotidiana, Consapevolezza in Tempo Reale';
 
   @override
   String get dayDailyUpdatesOn =>
-      'Get daily updates on new vulnerabilities, hacks, and trends — so you stay one step ahead in a fast-evolving digital world.';
+      'Ricevi aggiornamenti giornalieri su nuove vulnerabilità, hack e tendenze, per rimanere sempre un passo avanti in un mondo digitale in rapida evoluzione.';
 
   @override
-  String get simulateDetectDefend => 'Simulate. Detect. Defend.';
+  String get simulateDetectDefend => 'Simula. Rileva. Difendi.';
 
   @override
   String get startyoujourney =>
-      'Start your journey into cybersecurity — guided by AI, fueled by curiosity, and built for the future of digital protection.';
+      'Inizia il tuo viaggio nella cybersicurezza, guidato dall\'IA, alimentato dalla curiosità e costruito per il futuro della protezione digitale.';
 
   @override
-  String get next => 'Next';
+  String get next => 'Avanti';
 
   @override
-  String get done => 'Done';
+  String get done => 'Fatto';
 
   @override
-  String get upgradeToPremium => 'Upgrade to premium';
+  String get upgradeToPremium => 'Passa a Premium';
 
   @override
   String get unlockquizzesand =>
-      'Unlock quizzes and your AI mentor - completely ad-free';
+      'Sblocca i quiz e il tuo mentore IA - completamente senza pubblicità';
 
   @override
-  String get monthly => 'Monthly';
+  String get monthly => 'Mensile';
 
   @override
   String get weekly => 'Settimanale';
@@ -65,133 +66,133 @@ class AppLocalizationsIt extends AppLocalizations {
   String get yearly => 'Annuale';
 
   @override
-  String get mostpopular => 'Most Popular';
+  String get mostpopular => 'Più Popolare';
 
   @override
-  String get bestvalue => 'Best Value';
+  String get bestvalue => 'Miglior Valore';
 
   @override
-  String get payofmonth => 'Pay For 1 Month';
+  String get payofmonth => 'Paga per 1 Mese';
 
   @override
-  String get payforweek => 'Pay For 1 Week';
+  String get payforweek => 'Paga per 1 Settimana';
 
   @override
-  String get payforyear => 'Pay For 1 Year';
+  String get payforyear => 'Paga per 1 Anno';
 
   @override
   String get continuee => 'Continua';
 
   @override
-  String get termsofuse => 'Terms of use';
+  String get termsofuse => 'Termini d\'uso';
 
   @override
   String get restore => 'Ripristina';
 
   @override
-  String get privacypolicy => 'Informativa sulla Privacy';
+  String get privacypolicy => 'Politica sulla Privacy';
 
   @override
   String get setting => 'Impostazioni';
 
   @override
-  String get rateup => 'Rate Us';
+  String get rateup => 'Valutaci';
 
   @override
-  String get shareapp => 'Condividi l\'App';
+  String get shareapp => 'Condividi App';
 
   @override
-  String get language => 'Lingue';
+  String get language => 'Seleziona Lingua';
 
   @override
-  String get startLearning => 'Start Learning';
+  String get startLearning => 'Inizia a Imparare';
 
   @override
-  String get takequiz => 'Take Quiz';
+  String get takequiz => 'Fai il Quiz';
 
   @override
-  String get aiAssistant => 'AI Assistant';
+  String get aiAssistant => 'Assistente IA';
 
   @override
-  String get dailyBoost => 'Daily Boost';
+  String get dailyBoost => 'Potenziamento Quotidiano';
 
   @override
-  String get bookmark => 'Bookmark';
+  String get bookmark => 'Segnalibro';
 
   @override
-  String get advanceTopics => 'Advance Topics';
+  String get advanceTopics => 'Argomenti Avanzati';
 
   @override
-  String get topic => 'Topic';
+  String get topic => 'Argomento';
 
   @override
-  String get explore => 'Explore all content';
+  String get explore => 'Esplora tutti i contenuti';
 
   @override
-  String get content => 'Content';
+  String get content => 'Contenuto';
 
   @override
-  String get startquiz => 'Start Quiz';
+  String get startquiz => 'Inizia Quiz';
 
   @override
-  String get addedtobookmark => 'Added to bookmark';
+  String get addedtobookmark => 'Aggiunto ai segnalibri';
 
   @override
-  String get quizlevels => 'Quiz Levels';
+  String get quizlevels => 'Livelli Quiz';
 
   @override
-  String get level => 'Levels';
+  String get level => 'Livelli';
 
   @override
-  String get keeplearning => 'Keep Learning';
+  String get keeplearning => 'Continua a Imparare';
 
   @override
-  String get yourscore => 'Your Score';
+  String get yourscore => 'Il tuo Punteggio';
 
   @override
-  String get out => 'Out';
+  String get out => 'Su';
 
   @override
-  String get correct => 'Correct';
+  String get correct => 'Corretto';
 
   @override
-  String get youranswer => 'Your Answer';
+  String get youranswer => 'La tua Risposta';
 
   @override
-  String get correctanswer => 'Correct answer';
+  String get correctanswer => 'Risposta Corretta';
 
   @override
-  String get retakequiz => 'Retake Quiz';
+  String get retakequiz => 'Riprova Quiz';
 
   @override
-  String get finish => 'Finish';
+  String get finish => 'Fine';
 
   @override
-  String get congratulations => 'Congratulations!';
+  String get congratulations => 'Congratulazioni!';
 
   @override
-  String get reviewanswers => 'Review Answers';
+  String get reviewanswers => 'Rivedi Risposte';
 
   @override
-  String get cyberAIAssistant => 'Cyber AI Assistant';
+  String get cyberAIAssistant => 'Assistente Cyber IA';
 
   @override
-  String get startaconversation => 'Start a conversation';
+  String get startaconversation => 'Inizia una conversazione';
 
   @override
-  String get askmeanything => 'Ask me anything about cybersecurity!';
+  String get askmeanything => 'Chiedimi qualsiasi cosa sulla cybersicurezza!';
 
   @override
-  String get askaaboutcyber => 'Ask about cybersecurity...';
+  String get askaaboutcyber => 'Chiedi informazioni sulla cybersicurezza...';
 
   @override
-  String get dailycyber => 'Daily Cyber Update';
+  String get dailycyber => 'Aggiornamento Cyber Giornaliero';
 
   @override
-  String get bookmarks => 'Bookmarks';
+  String get bookmarks => 'Segnalibri';
 
   @override
-  String get exitquiz => 'Esci dal quiz';
+  String get exitquiz => 'Esci dal Quiz';
 
   @override
   String get youprogresswillbelost =>
@@ -201,10 +202,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get previous => 'Precedente';
 
   @override
-  String get howdidyouliketogeneratelyrice => 'Scegli come vuoi continuare.';
+  String get howdidyouliketogeneratelyrice =>
+      'Scegli come desideri continuare.';
 
   @override
-  String get showad => 'Guarda annuncio';
+  String get showad => 'Guarda Annuncio';
 
   @override
   String get upgradeTo => 'Aggiorna';
@@ -229,13 +231,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get incorrect => 'Errato';
 
   @override
-  String get loadingQuiz => 'Caricamento quiz...';
+  String get loadingQuiz => 'Caricamento Quiz...';
 
   @override
   String get loadingTopic => ' Argomenti...';
 
   @override
-  String get loadingContent => 'Caricamento contenuto...';
+  String get loadingContent => 'Caricamento Contenuto...';
 
   @override
   String get pleaseWait => 'Attendere prego...';
@@ -244,7 +246,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get retry => 'Riprova';
 
   @override
-  String get iamtester => 'Sono un tester';
+  String get iamtester => 'Sono un Tester';
 
   @override
   String get aiisthinking => 'L\'IA sta pensando...';
@@ -256,7 +258,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get freechat => 'chat gratuita';
 
   @override
-  String get nobookmarkyet => 'Nessun segnalibro ancora';
+  String get nobookmarkyet => 'Nessun Segnalibro';
 
   @override
   String get bookmarkdocuments =>
@@ -267,4 +269,73 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get enterthepassword => 'Inserisci la password';
+
+  @override
+  String get calculatingProgress => 'Calcolo dei progressi in corso...';
+
+  @override
+  String get myProgress => 'I miei progressi';
+
+  @override
+  String get doneStatus => 'FATTO';
+
+  @override
+  String get overallMastery => 'Padronanza generale';
+
+  @override
+  String get topicQuizzes => 'Quiz per argomento';
+
+  @override
+  String get levelQuizzes => 'Quiz per livello';
+
+  @override
+  String get noLevelsYet => 'Nessun livello ancora';
+
+  @override
+  String get avgBestScore => 'Miglior punteggio medio';
+
+  @override
+  String get passMark => 'Soglia di superamento: 70%';
+
+  @override
+  String get quizAttempts => 'Tentativi di quiz';
+
+  @override
+  String get progressBreakdown => 'Dettaglio progressi';
+
+  @override
+  String get liveSync => 'SINCRONIZZAZIONE LIVE';
+
+  @override
+  String get topicQuizzesWeight => 'Quiz per argomento (60%)';
+
+  @override
+  String get levelQuizzesWeight => 'Quiz per livello (40%)';
+
+  @override
+  String get noTopicsLoadedYet => 'Nessun argomento caricato';
+
+  @override
+  String get pullDownSyncTopics =>
+      'Trascina verso il basso per sincronizzare gli ultimi argomenti da Firebase.';
+
+  @override
+  String get noLevelQuizzesYet => 'Nessun quiz di livello';
+
+  @override
+  String get pullDownSyncLevels =>
+      'Trascina verso il basso per verificare nuovi quiz di livello.';
+
+  @override
+  String get resetProgress => 'Ripristina progressi';
+
+  @override
+  String get resetAllProgressQuestion => 'Ripristinare tutti i progressi?';
+
+  @override
+  String get resetProgressWarning =>
+      'Questo cancellerà i punteggi dei quiz salvati su questo dispositivo. Questa azione non può essere annullata.';
+
+  @override
+  String get reset => 'Ripristina';
 }

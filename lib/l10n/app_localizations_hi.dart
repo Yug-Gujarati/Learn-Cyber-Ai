@@ -203,7 +203,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get howdidyouliketogeneratelyrice =>
-      'चुनें कि आप कैसे जारी रखना चाहते हैं।';
+      'चुने कि आप कैसे जारी रखना चाहते हैं।';
 
   @override
   String get showad => 'विज्ञापन देखें';
@@ -269,4 +269,73 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get enterthepassword => 'पासवर्ड दर्ज करें';
+
+  @override
+  String get calculatingProgress => 'आपकी प्रगति की गणना की जा रही है...';
+
+  @override
+  String get myProgress => 'मेरी प्रगति';
+
+  @override
+  String get doneStatus => 'पूर्ण';
+
+  @override
+  String get overallMastery => 'समग्र महारत';
+
+  @override
+  String get topicQuizzes => 'विषय क्विज़';
+
+  @override
+  String get levelQuizzes => 'स्तर क्विज़';
+
+  @override
+  String get noLevelsYet => 'अभी तक कोई स्तर नहीं';
+
+  @override
+  String get avgBestScore => 'औसत सर्वश्रेष्ठ स्कोर';
+
+  @override
+  String get passMark => 'उत्तीर्ण अंक: 70%';
+
+  @override
+  String get quizAttempts => 'क्विज़ प्रयास';
+
+  @override
+  String get progressBreakdown => 'प्रगति विवरण';
+
+  @override
+  String get liveSync => 'लाइव सिंक';
+
+  @override
+  String get topicQuizzesWeight => 'विषय क्विज़ (60%)';
+
+  @override
+  String get levelQuizzesWeight => 'स्तर क्विज़ (40%)';
+
+  @override
+  String get noTopicsLoadedYet => 'अभी तक कोई विषय लोड नहीं हुआ';
+
+  @override
+  String get pullDownSyncTopics =>
+      'फायरबेस से नवीनतम विषय सिंक करने के लिए नीचे खींचें।';
+
+  @override
+  String get noLevelQuizzesYet => 'अभी तक कोई स्तर क्विज़ नहीं';
+
+  @override
+  String get pullDownSyncLevels =>
+      'नए अपलोड किए गए स्तर क्विज़ की जांच के लिए नीचे खींचें।';
+
+  @override
+  String get resetProgress => 'प्रगति रीसेट करें';
+
+  @override
+  String get resetAllProgressQuestion => 'सभी प्रगति रीसेट करें?';
+
+  @override
+  String get resetProgressWarning =>
+      'यह इस डिवाइस पर सहेजे गए आपके क्विज़ स्कोर को साफ़ कर देगा। इस क्रिया को पूर्ववत नहीं किया जा सकता है।';
+
+  @override
+  String get reset => 'रीसेट करें';
 }

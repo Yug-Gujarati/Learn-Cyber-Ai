@@ -34,14 +34,20 @@ Future<void> launchURL(url) async {
 }
 
 Future<bool> checkConnectivity() async {
-  ConnectivityResult? connectivityResult =
-      (await (Connectivity().checkConnectivity())) as ConnectivityResult?;
-  if (connectivityResult == ConnectivityResult.none) {
+  try {
+    dynamic connectivityResult = await Connectivity().checkConnectivity();
+    if (connectivityResult is List<ConnectivityResult>) {
+      if (connectivityResult.contains(ConnectivityResult.none) || connectivityResult.isEmpty) {
+        return false;
+      }
+      return connectivityResult.contains(ConnectivityResult.wifi) ||
+          connectivityResult.contains(ConnectivityResult.mobile) ||
+          connectivityResult.contains(ConnectivityResult.ethernet);
+    } else if (connectivityResult is ConnectivityResult) {
+      return connectivityResult != ConnectivityResult.none;
+    }
     return false;
-  } else if (connectivityResult == ConnectivityResult.wifi ||
-      connectivityResult == ConnectivityResult.mobile ||
-      connectivityResult == ConnectivityResult.ethernet) {
-    return true;
+  } catch (e) {
+    return false;
   }
-  return false;
 }

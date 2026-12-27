@@ -33,8 +33,15 @@ class HexColor extends Color {
 class GlobalVariables {
   static bool isPremiumUser = false;
   static Future<bool> isInternetConnected() async {
-    var connectivityResult = await Connectivity().checkConnectivity();
-    return connectivityResult != ConnectivityResult.none;
+    try {
+      dynamic connectivityResult = await Connectivity().checkConnectivity();
+      if (connectivityResult is List<ConnectivityResult>) {
+        return !connectivityResult.contains(ConnectivityResult.none) && connectivityResult.isNotEmpty;
+      }
+      return connectivityResult != ConnectivityResult.none;
+    } catch (e) {
+      return false;
+    }
   }
 
 

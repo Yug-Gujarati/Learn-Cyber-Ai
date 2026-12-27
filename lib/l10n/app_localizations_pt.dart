@@ -269,4 +269,73 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get enterthepassword => 'Digite a senha';
+
+  @override
+  String get calculatingProgress => 'A calcular o seu progresso...';
+
+  @override
+  String get myProgress => 'O meu progresso';
+
+  @override
+  String get doneStatus => 'CONCLUÍDO';
+
+  @override
+  String get overallMastery => 'Maestria geral';
+
+  @override
+  String get topicQuizzes => 'Questionários de tópicos';
+
+  @override
+  String get levelQuizzes => 'Questionários de níveis';
+
+  @override
+  String get noLevelsYet => 'Ainda sem níveis';
+
+  @override
+  String get avgBestScore => 'Média da melhor pontuação';
+
+  @override
+  String get passMark => 'Nota de aprovação: 70%';
+
+  @override
+  String get quizAttempts => 'Tentativas de questionário';
+
+  @override
+  String get progressBreakdown => 'Detalhes do progresso';
+
+  @override
+  String get liveSync => 'SINCRONIZAÇÃO EM DIRETO';
+
+  @override
+  String get topicQuizzesWeight => 'Questionários de tópicos (60%)';
+
+  @override
+  String get levelQuizzesWeight => 'Questionários de níveis (40%)';
+
+  @override
+  String get noTopicsLoadedYet => 'Ainda não foram carregados tópicos';
+
+  @override
+  String get pullDownSyncTopics =>
+      'Puxe para baixo para sincronizar os tópicos mais recentes do Firebase.';
+
+  @override
+  String get noLevelQuizzesYet => 'Ainda sem questionários de níveis';
+
+  @override
+  String get pullDownSyncLevels =>
+      'Puxe para baixo para verificar novos questionários de níveis.';
+
+  @override
+  String get resetProgress => 'Repor progresso';
+
+  @override
+  String get resetAllProgressQuestion => 'Repor todo o progresso?';
+
+  @override
+  String get resetProgressWarning =>
+      'Isto irá apagar as pontuações dos questionários guardadas neste dispositivo. Esta ação não pode ser anulada.';
+
+  @override
+  String get reset => 'Repor';
 }

@@ -268,4 +268,73 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get enterthepassword => 'Masukkan kata laluan';
+
+  @override
+  String get calculatingProgress => 'Menkira kemajuan anda...';
+
+  @override
+  String get myProgress => 'Kemajuan Saya';
+
+  @override
+  String get doneStatus => 'SELESAI';
+
+  @override
+  String get overallMastery => 'Penguasaan Keseluruhan';
+
+  @override
+  String get topicQuizzes => 'Kuiz Topik';
+
+  @override
+  String get levelQuizzes => 'Kuiz Tahap';
+
+  @override
+  String get noLevelsYet => 'Tiada tahap lagi';
+
+  @override
+  String get avgBestScore => 'Purata Skor Terbaik';
+
+  @override
+  String get passMark => 'Markah Lulus: 70%';
+
+  @override
+  String get quizAttempts => 'Percubaan Kuiz';
+
+  @override
+  String get progressBreakdown => 'Pecahan Kemajuan';
+
+  @override
+  String get liveSync => 'PENGSEGERAAN LANGSUNG';
+
+  @override
+  String get topicQuizzesWeight => 'Kuiz Topik (60%)';
+
+  @override
+  String get levelQuizzesWeight => 'Kuiz Tahap (40%)';
+
+  @override
+  String get noTopicsLoadedYet => 'Tiada Topik Dimuatkan';
+
+  @override
+  String get pullDownSyncTopics =>
+      'Tarik ke bawah untuk menyegerakkan topik terkini dari Firebase.';
+
+  @override
+  String get noLevelQuizzesYet => 'Tiada Kuiz Tahap Lagi';
+
+  @override
+  String get pullDownSyncLevels =>
+      'Tarik ke bawah untuk menyemak kuiz tahap baharu.';
+
+  @override
+  String get resetProgress => 'Set semula Kemajuan';
+
+  @override
+  String get resetAllProgressQuestion => 'Set semula Semua Kemajuan?';
+
+  @override
+  String get resetProgressWarning =>
+      'Ini akan memadamkan skor kuiz yang disimpan pada peranti ini. Tindakan ini tidak boleh ditarik balik.';
+
+  @override
+  String get reset => 'Set Semula';
 }

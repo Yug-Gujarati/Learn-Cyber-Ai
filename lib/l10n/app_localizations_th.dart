@@ -266,4 +266,72 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get enterthepassword => 'ป้อนรหัสผ่าน';
+
+  @override
+  String get calculatingProgress => 'กำลังคำนวณความคืบหน้าของคุณ...';
+
+  @override
+  String get myProgress => 'ความคืบหน้าของฉัน';
+
+  @override
+  String get doneStatus => 'เสร็จสิ้น';
+
+  @override
+  String get overallMastery => 'ความเชี่ยวชาญโดยรวม';
+
+  @override
+  String get topicQuizzes => 'แบบทดสอบตามหัวข้อ';
+
+  @override
+  String get levelQuizzes => 'แบบทดสอบตามระดับ';
+
+  @override
+  String get noLevelsYet => 'ยังไม่มีระดับ';
+
+  @override
+  String get avgBestScore => 'คะแนนสูงสุดเฉลี่ย';
+
+  @override
+  String get passMark => 'เกณฑ์ผ่าน: 70%';
+
+  @override
+  String get quizAttempts => 'จำนวนครั้งที่ทำแบบทดสอบ';
+
+  @override
+  String get progressBreakdown => 'รายละเอียดความคืบหน้า';
+
+  @override
+  String get liveSync => 'ซิงค์สด';
+
+  @override
+  String get topicQuizzesWeight => 'แบบทดสอบตามหัวข้อ (60%)';
+
+  @override
+  String get levelQuizzesWeight => 'แบบทดสอบตามระดับ (40%)';
+
+  @override
+  String get noTopicsLoadedYet => 'ยังไม่ได้โหลดหัวข้อ';
+
+  @override
+  String get pullDownSyncTopics => 'ดึงลงเพื่อซิงค์หัวข้อล่าสุดจาก Firebase';
+
+  @override
+  String get noLevelQuizzesYet => 'ยังไม่มีแบบทดสอบตามระดับ';
+
+  @override
+  String get pullDownSyncLevels =>
+      'ดึงลงเพื่อตรวจสอบแบบทดสอบระดับที่อัปโหลดใหม่';
+
+  @override
+  String get resetProgress => 'รีเซ็ตความคืบหน้า';
+
+  @override
+  String get resetAllProgressQuestion => 'รีเซ็ตความคืบหน้าทั้งหมดหรือไม่';
+
+  @override
+  String get resetProgressWarning =>
+      'การดำเนินการนี้จะล้างคะแนนแบบทดสอบที่บันทึกไว้ในอุปกรณ์นี้ ไม่สามารถเลิกทำได้';
+
+  @override
+  String get reset => 'รีเซ็ต';
 }

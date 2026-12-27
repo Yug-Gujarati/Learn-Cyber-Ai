@@ -6,103 +6,7 @@
   "content": [
     {
       "type": "paragraph",
-      "text": "Information gathering, also known as reconnaissance, is the first and most critical phase of any penetration test. The goal is to collect as much information as possible about the target before attempting any active attacks. Good reconnaissance significantly increases the success rate of subsequent attack phases."
-    },
-    {
-      "type": "image",
-      "path": "introduction/140.png"
-    },
-    {
-      "type": "heading",
-      "text": "Types of Reconnaissance"
-    },
-    {
-      "type": "subheading",
-      "text": "Passive Reconnaissance (OSINT)"
-    },
-    {
-      "type": "paragraph",
-      "text": "Passive reconnaissance involves gathering information without directly interacting with the target system. This includes searching public records, social media, company websites, and other publicly available sources. It is completely legal and undetectable by the target."
-    },
-    {
-      "type": "subheading",
-      "text": "Active Reconnaissance"
-    },
-    {
-      "type": "paragraph",
-      "text": "Active reconnaissance involves directly interacting with the target — sending packets, making requests, or probing systems. This can be detected by firewalls, IDS/IPS systems, and security monitoring tools. Always ensure you have explicit authorization before performing active recon."
-    },
-    {
-      "type": "heading",
-      "text": "OSINT (Open Source Intelligence) Tools"
-    },
-    {
-      "type": "subheading",
-      "text": "theHarvester"
-    },
-    {
-      "type": "paragraph",
-      "text": "theHarvester is a powerful OSINT tool for gathering email addresses, subdomains, hostnames, employee names, open ports, and banners from public sources like Google, Bing, LinkedIn, and Shodan."
-    },
-    {
-      "type": "point",
-      "text": "theHarvester -d example.com -b google — Searches Google for info about example.com."
-    },
-    {
-      "type": "point",
-      "text": "theHarvester -d example.com -b all — Searches all available sources."
-    },
-    {
-      "type": "point",
-      "text": "theHarvester -d example.com -b linkedin — Finds employees and emails from LinkedIn."
-    },
-    {
-      "type": "subheading",
-      "text": "Maltego"
-    },
-    {
-      "type": "paragraph",
-      "text": "Maltego is a visual intelligence and forensics application that maps relationships between people, domains, networks, and organizations. It transforms raw data from public sources into a visual graph."
-    },
-    {
-      "type": "point",
-      "text": "Launch Maltego from Applications → Information Gathering → Maltego."
-    },
-    {
-      "type": "point",
-      "text": "Create a 'New Graph' and add a Domain entity with your target domain."
-    },
-    {
-      "type": "point",
-      "text": "Run transforms to discover subdomains, email addresses, IP addresses, and related infrastructure."
-    },
-    {
-      "type": "subheading",
-      "text": "Recon-ng"
-    },
-    {
-      "type": "paragraph",
-      "text": "Recon-ng is a full-featured web reconnaissance framework written in Python. It has a modular structure similar to Metasploit and automates OSINT gathering from dozens of sources."
-    },
-    {
-      "type": "point",
-      "text": "recon-ng — Launch the Recon-ng framework."
-    },
-    {
-      "type": "point",
-      "text": "marketplace install all — Install all available modules."
-    },
-    {
-      "type": "point",
-      "text": "modules load recon/domains-hosts/hackertarget — Load a specific recon module."
-    },
-    {
-      "type": "point",
-      "text": "options set SOURCE example.com — Set the target domain."
-    },
-    {
-      "type": "point",
-      "text": "run — Execute the module to gather information."
+      "text": "Information Gathering—also called Reconnaissance (Recon) or Footprinting—is the foundational phase of any authorized security assessment. Before testing defenses, security teams map an organization's publicly exposed attack surface to understand assets, domains, technologies, and unintended data leaks."
     },
     {
       "type": "image",
@@ -110,119 +14,203 @@
     },
     {
       "type": "heading",
-      "text": "DNS Reconnaissance"
+      "text": "Passive vs Active Reconnaissance"
     },
     {
       "type": "subheading",
-      "text": "dnsenum"
+      "text": "Passive Reconnaissance (OSINT)"
     },
     {
       "type": "paragraph",
-      "text": "dnsenum is a DNS enumeration tool that gathers all DNS records including MX, NS, A, AAAA records, and also attempts zone transfers."
+      "text": "Passive recon collects publicly available data from third-party sources without sending packets directly to the target infrastructure. It produces zero direct traffic against target servers and helps organizations audit their public footprint safely."
     },
     {
       "type": "point",
-      "text": "dnsenum example.com — Enumerate all DNS records for a domain."
-    },
-    {
-      "type": "point",
-      "text": "dnsenum --dnsserver 8.8.8.8 example.com — Use a specific DNS server."
+      "text": "Examples: WHOIS lookups, Certificate Transparency logs, public DNS records, job postings, code repositories, archived web pages, and threat-intelligence search engines."
     },
     {
       "type": "subheading",
-      "text": "dnsrecon"
-    },
-    {
-      "type": "point",
-      "text": "dnsrecon -d example.com — General DNS reconnaissance."
-    },
-    {
-      "type": "point",
-      "text": "dnsrecon -d example.com -t axfr — Attempt a DNS zone transfer."
-    },
-    {
-      "type": "point",
-      "text": "dnsrecon -d example.com -t brt -D /usr/share/wordlists/dnsmap.txt — Brute-force subdomains."
-    },
-    {
-      "type": "subheading",
-      "text": "Fierce"
+      "text": "Active Reconnaissance"
     },
     {
       "type": "paragraph",
-      "text": "Fierce is a DNS reconnaissance tool for locating non-contiguous IP space and hostnames against specified domains."
-    },
-    {
-      "type": "point",
-      "text": "fierce --domain example.com — Discovers subdomains and IP ranges."
+      "text": "Active recon interacts directly with the target network or web server (e.g., port scanning, DNS zone transfer checks, HTTP header grabbing, crawling). It requires explicit written authorization within the agreed Rules of Engagement."
     },
     {
       "type": "heading",
-      "text": "Web Reconnaissance"
-    },
-    {
-      "type": "subheading",
-      "text": "Gobuster — Directory and File Brute Forcing"
+      "text": "Domain, DNS & Certificate Intelligence"
     },
     {
       "type": "point",
-      "text": "gobuster dir -u http://example.com -w /usr/share/wordlists/dirb/common.txt — Discovers hidden directories."
+      "text": "WHOIS: Reveals registrar, domain age, administrative contacts (often privacy-redacted under GDPR), and authoritative nameservers."
     },
     {
       "type": "point",
-      "text": "gobuster dns -d example.com -w /usr/share/wordlists/subdomains.txt — Finds subdomains."
-    },
-    {
-      "type": "subheading",
-      "text": "WhatWeb — Web Technology Fingerprinting"
+      "text": "dig / nslookup / host: Query A, AAAA, MX (mail servers), TXT (SPF/DMARC/verification tokens), NS, and CNAME records."
     },
     {
       "type": "point",
-      "text": "whatweb example.com — Identifies web technologies (CMS, frameworks, server software)."
+      "text": "dnsrecon / dnsenum: Automate authorized DNS record auditing and check for misconfigurations such as unintended zone transfers (AXFR)."
     },
     {
       "type": "point",
-      "text": "whatweb -a 3 example.com — Aggressive mode for more detailed fingerprinting."
-    },
-    {
-      "type": "subheading",
-      "text": "Shodan — IoT and Service Search Engine"
-    },
-    {
-      "type": "paragraph",
-      "text": "Shodan is a search engine for internet-connected devices. It indexes server banners, exposed services, and device information. Access via: https://www.shodan.io or using the Kali CLI tool."
-    },
-    {
-      "type": "point",
-      "text": "shodan search 'apache' — Search for Apache servers on the internet."
-    },
-    {
-      "type": "point",
-      "text": "shodan host 192.168.1.1 — Get detailed info about a specific IP address."
+      "text": "Certificate Transparency (CT) Logs (e.g., crt.sh): Every publicly trusted TLS certificate issued is logged publicly—helping defenders discover forgotten staging or shadow subdomains."
     },
     {
       "type": "heading",
-      "text": "Social Engineering Information Gathering"
+      "text": "OSINT & Asset Discovery Tools in Kali Linux"
+    },
+    {
+      "type": "subheading",
+      "text": "Maltego"
+    },
+    {
+      "type": "paragraph",
+      "text": "A visual link-analysis platform that maps relationships between domains, IP blocks, ASNs, email addresses, and infrastructure using automated data connectors called Transforms. Ideal for executive reporting and visualizing complex attack surfaces."
+    },
+    {
+      "type": "subheading",
+      "text": "theHarvester"
+    },
+    {
+      "type": "paragraph",
+      "text": "Command-line OSINT utility that aggregates public email addresses, subdomains, virtual hosts, and IP ranges from search engines and public APIs for a given domain."
     },
     {
       "type": "point",
-      "text": "Social media: LinkedIn for employee names, job titles, technologies used."
+      "text": "Install/check in Kali: sudo apt install theharvester  |  Typical syntax: theHarvester -d example.com -b crtsh,duckduckgo"
+    },
+    {
+      "type": "subheading",
+      "text": "OWASP Amass"
+    },
+    {
+      "type": "paragraph",
+      "text": "Industry-standard External Attack Surface Management (EASM) tool for in-depth subdomain discovery, ASN mapping, and continuous asset inventory using passive feeds and authorized active checks."
+    },
+    {
+      "type": "subheading",
+      "text": "Recon-ng & SpiderFoot"
     },
     {
       "type": "point",
-      "text": "Google Dorks: Advanced Google searches to find exposed files, login pages, and databases. Example: site:example.com filetype:pdf"
+      "text": "Recon-ng: Modular Python-based OSINT framework with a Metasploit-like workspace console, API key integration, and structured database storage."
     },
     {
       "type": "point",
-      "text": "WHOIS lookup: whois example.com — Find domain registrant details."
+      "text": "SpiderFoot: Automated OSINT scanner with a web GUI that correlates 200+ public threat-intel and footprinting modules across domains, IPs, and emails."
+    },
+    {
+      "type": "heading",
+      "text": "Web Technology & Metadata Profiling"
     },
     {
       "type": "point",
-      "text": "Website source code: Inspect page source for comments, hidden fields, API keys."
+      "text": "WhatWeb: Fingerprints CMS platforms (WordPress, Drupal), web servers (Apache, Nginx), JavaScript frameworks, and analytics tags from HTTP responses."
     },
     {
       "type": "point",
-      "text": "Job postings: Reveal technologies and infrastructure used by the company."
+      "text": "Wappalyzer / BuiltWith: Browser extensions for passive technology-stack identification during web audits."
+    },
+    {
+      "type": "point",
+      "text": "ExifTool: Audits metadata inside publicly posted PDFs, Office files, and images (software versions, author names, GPS tags) to prevent accidental information disclosure."
+    },
+    {
+      "type": "point",
+      "text": "Shodan & Censys: Internet-wide asset search engines showing exposed services and banner configurations—frequently used by blue teams to catch accidentally public databases or admin panels."
+    },
+    {
+      "type": "heading",
+      "text": "Search Engine Auditing (Google Dorking Concepts)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Security teams audit search engine indexes to confirm sensitive internal files, logs, or admin portals are not accidentally indexed publicly."
+    },
+    {
+      "type": "point",
+      "text": "site:example.com — Scope results to a single authorized domain."
+    },
+    {
+      "type": "point",
+      "text": "filetype:pdf site:example.com — Review publicly indexed documents for sensitive metadata or leaked internal policies."
+    },
+    {
+      "type": "point",
+      "text": "intitle:\"index of\" site:example.com — Check for unintended open directory listings."
+    },
+    {
+      "type": "point",
+      "text": "inurl:admin site:example.com — Confirm administrative interfaces are not needlessly exposed to the public internet."
+    },
+    {
+      "type": "heading",
+      "text": "Defensive Countermeasures (Reducing Attack Surface)"
+    },
+    {
+      "type": "point",
+      "text": "Maintain an up-to-date asset inventory and run periodic EASM scans (Amass/CT monitoring) to detect shadow IT early."
+    },
+    {
+      "type": "point",
+      "text": "Strip sensitive server version headers (Server, X-Powered-By) and disable directory listing."
+    },
+    {
+      "type": "point",
+      "text": "Restrict DNS zone transfers (AXFR) strictly to authorized secondary nameservers."
+    },
+    {
+      "type": "point",
+      "text": "Scrub document metadata before publishing files externally and monitor public Git repos for accidentally committed secrets."
+    },
+    {
+      "type": "heading",
+      "text": "Practical OSINT & Recon Command Cheat Sheet"
+    },
+    {
+      "type": "image",
+      "path": "introduction/163.png"
+    },
+    {
+      "type": "point",
+      "text": "whois example.com  — Query domain registrar, creation date, and nameservers."
+    },
+    {
+      "type": "point",
+      "text": "dig example.com A AAAA MX TXT NS +short  — Retrieve core DNS records cleanly."
+    },
+    {
+      "type": "point",
+      "text": "host -t mx example.com  — Quick mail-server DNS lookup."
+    },
+    {
+      "type": "point",
+      "text": "curl -s 'https://crt.sh/?q=%25.example.com&output=json' | jq -r '.[].name_value' | sort -u  — Passive subdomain audit from Certificate Transparency logs."
+    },
+    {
+      "type": "point",
+      "text": "amass enum -passive -d example.com  — Passive subdomain enumeration for External Attack Surface Management."
+    },
+    {
+      "type": "point",
+      "text": "dnsrecon -d example.com -t std  — Standard authorized DNS record enumeration."
+    },
+    {
+      "type": "point",
+      "text": "theHarvester -d example.com -b crtsh,duckduckgo -l 200  — Collect public hosts and email references."
+    },
+    {
+      "type": "point",
+      "text": "whatweb -a 1 https://example.com  — Lightweight HTTP stack and CMS fingerprinting."
+    },
+    {
+      "type": "point",
+      "text": "exiftool document.pdf  — Check public files for unintended author/software/GPS metadata leaks."
+    },
+    {
+      "type": "point",
+      "text": "spiderfoot -l 127.0.0.1:5001  — Launch the local SpiderFoot web dashboard."
     },
     {
       "type": "heading",
@@ -230,7 +218,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Information gathering is the foundation of a successful penetration test. The more you know about your target, the more precisely you can plan your attack strategy. Always document every finding during this phase — it feeds directly into the next phases of vulnerability scanning and exploitation. Never perform active reconnaissance without written authorization."
+      "text": "Thorough reconnaissance gives both red and blue teams accurate visibility into what is publicly visible. Combining passive OSINT tools like Maltego, Amass, theHarvester, and CT logs helps organizations close unintended exposure long before attackers find it."
     }
   ]
 }

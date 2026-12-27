@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 
 import '../ads/ads_init_utils.dart';
 import '../ads/analytics_service.dart';
+import '../l10n/app_localizations.dart';
 import '../model/progress_model.dart';
 import '../model/topic_data.dart';
 import '../utils/app_colors.dart';
@@ -60,6 +61,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context);
     return Scaffold(
       backgroundColor: AppColors.backgroundColor,
       body: Stack(
@@ -80,7 +82,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
                       Lottie.asset('assets/home/lodder2.json', height: 260.h),
                       SizedBox(height: 20.h),
                       Text(
-                        'Calculating your progress...',
+                        loc?.calculatingProgress ?? 'Calculating your progress...',
                         style: TextStyle(
                           color: Colors.white70,
                           fontSize: 42.sp,
@@ -105,20 +107,20 @@ class _ProgressScreenState extends State<ProgressScreen> {
                 child: ListView(
                   padding: EdgeInsets.fromLTRB(44.w, 225.h, 44.w, 70.h),
                   children: [
-                    _buildHeroCard(summary),
+                    _buildHeroCard(summary, loc),
                     SizedBox(height: 28.h),
-                    _buildStatsGrid(summary),
+                    _buildStatsGrid(summary, loc),
                     SizedBox(height: 28.h),
-                    _buildDynamicWeightsBar(summary),
+                    _buildDynamicWeightsBar(summary, loc),
                     SizedBox(height: 32.h),
-                    _buildTabSelector(summary),
+                    _buildTabSelector(summary, loc),
                     SizedBox(height: 26.h),
                     if (_selectedTab == 0)
-                      _buildTopicsSection(summary, fetchProvider.topics)
+                      _buildTopicsSection(summary, fetchProvider.topics, loc)
                     else
-                      _buildLevelsSection(summary, levelProvider),
+                      _buildLevelsSection(summary, levelProvider, loc),
                     SizedBox(height: 34.h),
-                    _buildFooterInfo(summary),
+                    _buildFooterInfo(summary, loc),
                   ],
                 ),
               );
@@ -134,7 +136,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
                   AppNavigation.NavigationBack(context);
                 });
               },
-              name: 'My Progress',
+              name: loc?.myProgress ?? 'My Progress',
             ),
           ),
         ],
@@ -142,7 +144,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
     );
   }
 
-  Widget _buildHeroCard(OverallProgressSummary summary) {
+  Widget _buildHeroCard(OverallProgressSummary summary, AppLocalizations? loc) {
     final pct = summary.overallPercentage;
     final isElite = pct >= 100;
     final ringColors = isElite
@@ -180,7 +182,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
                 ),
                 SizedBox(height: 6.h),
                 Text(
-                  'DONE',
+                  loc?.doneStatus ?? 'DONE',
                   style: TextStyle(
                     color: ringColors.last,
                     fontSize: 28.sp,
@@ -205,7 +207,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
                 ),
                 SizedBox(height: 16.h),
                 Text(
-                  'Overall Mastery',
+                  loc?.overallMastery ?? 'Overall Mastery',
                   style: TextStyle(
                     color: Colors.white,
                     fontSize: 48.sp,
@@ -252,14 +254,14 @@ class _ProgressScreenState extends State<ProgressScreen> {
     );
   }
 
-  Widget _buildStatsGrid(OverallProgressSummary summary) {
+  Widget _buildStatsGrid(OverallProgressSummary summary, AppLocalizations? loc) {
     return Column(
       children: [
         Row(
           children: [
             Expanded(
               child: _StatCard(
-                label: 'Topic Quizzes',
+                label: loc?.topicQuizzes ?? 'Topic Quizzes',
                 value: '${summary.passedSubtopics}/${summary.totalSubtopics}',
                 subtitle:
                     '${summary.completedTopicsCount}/${summary.totalTopicsCount} topics done',
@@ -270,11 +272,11 @@ class _ProgressScreenState extends State<ProgressScreen> {
             SizedBox(width: 20.w),
             Expanded(
               child: _StatCard(
-                label: 'Level Quizzes',
+                label: loc?.levelQuizzes ?? 'Level Quizzes',
                 value: '${summary.passedLevels}/${summary.totalLevels}',
                 subtitle: summary.totalLevels > 0
                     ? '${summary.levelPercentage}% passed'
-                    : 'No levels yet',
+                    : (loc?.noLevelsYet ?? 'No levels yet'),
                 icon: Icons.military_tech_rounded,
                 color: Colors.amberAccent,
               ),
@@ -286,11 +288,11 @@ class _ProgressScreenState extends State<ProgressScreen> {
           children: [
             Expanded(
               child: _StatCard(
-                label: 'Avg Best Score',
+                label: loc?.avgBestScore ?? 'Avg Best Score',
                 value: summary.overallScoreAverage > 0
                     ? '${summary.overallScoreAverage.round()}%'
                     : '--',
-                subtitle: 'Pass mark: 70%',
+                subtitle: loc?.passMark ?? 'Pass mark: 70%',
                 icon: Icons.track_changes_rounded,
                 color: Colors.greenAccent,
               ),
@@ -298,7 +300,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
             SizedBox(width: 20.w),
             Expanded(
               child: _StatCard(
-                label: 'Quiz Attempts',
+                label: loc?.quizAttempts ?? 'Quiz Attempts',
                 value: '${summary.totalAttempts}',
                 subtitle:
                     '${summary.attemptedSubtopics + summary.attemptedLevels} unique taken',
@@ -312,7 +314,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
     );
   }
 
-  Widget _buildDynamicWeightsBar(OverallProgressSummary summary) {
+  Widget _buildDynamicWeightsBar(OverallProgressSummary summary, AppLocalizations? loc) {
     return GlassCard(
       padding: EdgeInsets.all(32.w),
       child: Column(
@@ -328,7 +330,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
               SizedBox(width: 14.w),
               Expanded(
                 child: Text(
-                  'Progress Breakdown',
+                  loc?.progressBreakdown ?? 'Progress Breakdown',
                   style: TextStyle(
                     color: Colors.white,
                     fontSize: 42.sp,
@@ -337,7 +339,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
                 ),
               ),
               Text(
-                'LIVE SYNC',
+                loc?.liveSync ?? 'LIVE SYNC',
                 style: TextStyle(
                   color: Colors.greenAccent,
                   fontSize: 28.sp,
@@ -349,7 +351,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
           ),
           SizedBox(height: 26.h),
           _BreakdownRow(
-            title: 'Topic Quizzes (60%)',
+            title: loc?.topicQuizzesWeight ?? 'Topic Quizzes (60%)',
             trailing:
                 '${summary.topicPercentage}% • Avg ${summary.attemptedSubtopics > 0 ? '${summary.topicAverageScore.round()}%' : '--'}',
             progress: summary.topicProgress,
@@ -357,7 +359,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
           ),
           SizedBox(height: 24.h),
           _BreakdownRow(
-            title: 'Level Quizzes (40%)',
+            title: loc?.levelQuizzesWeight ?? 'Level Quizzes (40%)',
             trailing:
                 '${summary.levelPercentage}% • Avg ${summary.attemptedLevels > 0 ? '${summary.levelAverageScore.round()}%' : '--'}',
             progress: summary.levelProgress,
@@ -368,7 +370,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
     );
   }
 
-  Widget _buildTabSelector(OverallProgressSummary summary) {
+  Widget _buildTabSelector(OverallProgressSummary summary, AppLocalizations? loc) {
     return Container(
       padding: EdgeInsets.all(10.w),
       decoration: BoxDecoration(
@@ -380,7 +382,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
         children: [
           Expanded(
             child: _SegmentButton(
-              label: 'Topics (${summary.totalTopicsCount})',
+              label: '${loc?.topic ?? 'Topics'} (${summary.totalTopicsCount})',
               selected: _selectedTab == 0,
               onTap: () => setState(() => _selectedTab = 0),
             ),
@@ -388,7 +390,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
           SizedBox(width: 10.w),
           Expanded(
             child: _SegmentButton(
-              label: 'Levels (${summary.totalLevels})',
+              label: '${loc?.level ?? 'Levels'} (${summary.totalLevels})',
               selected: _selectedTab == 1,
               onTap: () => setState(() => _selectedTab = 1),
             ),
@@ -401,6 +403,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
   Widget _buildTopicsSection(
     OverallProgressSummary summary,
     List<TopicData> liveTopics,
+    AppLocalizations? loc,
   ) {
     if (summary.topicSummaries.isEmpty) {
       return GlassCard(
@@ -410,7 +413,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
             Icon(Icons.folder_open_rounded, color: Colors.white38, size: 90.sp),
             SizedBox(height: 20.h),
             Text(
-              'No Topics Loaded Yet',
+              loc?.noTopicsLoadedYet ?? 'No Topics Loaded Yet',
               style: TextStyle(
                 color: Colors.white,
                 fontSize: 44.sp,
@@ -419,7 +422,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
             ),
             SizedBox(height: 12.h),
             Text(
-              'Pull down to sync the latest topics from Firebase.',
+              loc?.pullDownSyncTopics ?? 'Pull down to sync the latest topics from Firebase.',
               textAlign: TextAlign.center,
               style: TextStyle(
                 color: Colors.white60,
@@ -678,6 +681,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
   Widget _buildLevelsSection(
     OverallProgressSummary summary,
     LevelQuizProvider levelProvider,
+    AppLocalizations? loc,
   ) {
     if (summary.levelSummaries.isEmpty) {
       return GlassCard(
@@ -688,7 +692,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
                 color: Colors.white38, size: 90.sp),
             SizedBox(height: 20.h),
             Text(
-              'No Level Quizzes Yet',
+              loc?.noLevelQuizzesYet ?? 'No Level Quizzes Yet',
               style: TextStyle(
                 color: Colors.white,
                 fontSize: 44.sp,
@@ -697,7 +701,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
             ),
             SizedBox(height: 12.h),
             Text(
-              'Pull down to check for newly uploaded level quizzes.',
+              loc?.pullDownSyncLevels ?? 'Pull down to check for newly uploaded level quizzes.',
               textAlign: TextAlign.center,
               style: TextStyle(
                 color: Colors.white60,
@@ -875,42 +879,20 @@ class _ProgressScreenState extends State<ProgressScreen> {
     );
   }
 
-  Widget _buildFooterInfo(OverallProgressSummary summary) {
+  Widget _buildFooterInfo(OverallProgressSummary summary, AppLocalizations? loc) {
     return Column(
       children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(
-              Icons.sync_rounded,
-              color: Colors.white38,
-              size: 40.sp,
-            ),
-            SizedBox(width: 12.w),
-            Flexible(
-              child: Text(
-                'Progress updates automatically when new topics & quizzes are added.',
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  color: Colors.white54,
-                  fontSize: 32.sp,
-                  fontFamily: 'sregular',
-                ),
-              ),
-            ),
-          ],
-        ),
         if (summary.totalAttempts > 0) ...[
           SizedBox(height: 24.h),
           TextButton.icon(
-            onPressed: _confirmResetProgress,
+            onPressed: () => _confirmResetProgress(loc),
             icon: Icon(
               Icons.restart_alt_rounded,
               color: Colors.redAccent.withOpacity(0.85),
               size: 44.sp,
             ),
             label: Text(
-              'Reset Progress',
+              loc?.resetProgress ?? 'Reset Progress',
               style: TextStyle(
                 color: Colors.redAccent.withOpacity(0.9),
                 fontSize: 36.sp,
@@ -923,7 +905,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
     );
   }
 
-  void _confirmResetProgress() {
+  void _confirmResetProgress(AppLocalizations? loc) {
     showDialog(
       context: context,
       builder: (dialogContext) => AlertDialog(
@@ -932,27 +914,27 @@ class _ProgressScreenState extends State<ProgressScreen> {
           borderRadius: BorderRadius.circular(20.r),
           side: BorderSide(color: Colors.white.withOpacity(0.12)),
         ),
-        title: const Text(
-          'Reset All Progress?',
-          style: TextStyle(color: Colors.white, fontFamily: 'obold'),
+        title: Text(
+          loc?.resetAllProgressQuestion ?? 'Reset All Progress?',
+          style: const TextStyle(color: Colors.white, fontFamily: 'obold'),
         ),
-        content: const Text(
-          'This will clear your saved topic quiz and level quiz scores on this device. This action cannot be undone.',
-          style: TextStyle(color: Colors.white70, fontFamily: 'sregular'),
+        content: Text(
+          loc?.resetProgressWarning ?? 'This will clear your saved topic quiz and level quiz scores on this device. This action cannot be undone.',
+          style: const TextStyle(color: Colors.white70, fontFamily: 'sregular'),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext),
-            child: const Text('Cancel', style: TextStyle(color: Colors.grey)),
+            child: Text(loc?.cancel ?? 'Cancel', style: const TextStyle(color: Colors.grey)),
           ),
           TextButton(
             onPressed: () async {
               Navigator.pop(dialogContext);
               await context.read<ProgressProvider>().resetAllProgress();
             },
-            child: const Text(
-              'Reset',
-              style: TextStyle(
+            child: Text(
+              loc?.reset ?? 'Reset',
+              style: const TextStyle(
                 color: Colors.redAccent,
                 fontWeight: FontWeight.bold,
               ),

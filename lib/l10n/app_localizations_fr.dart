@@ -269,4 +269,73 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get enterthepassword => 'Entrez le mot de passe';
+
+  @override
+  String get calculatingProgress => 'Calcul de votre progression...';
+
+  @override
+  String get myProgress => 'Ma progression';
+
+  @override
+  String get doneStatus => 'TERMINÉ';
+
+  @override
+  String get overallMastery => 'Maîtrise globale';
+
+  @override
+  String get topicQuizzes => 'Quiz par sujet';
+
+  @override
+  String get levelQuizzes => 'Quiz par niveau';
+
+  @override
+  String get noLevelsYet => 'Pas encore de niveaux';
+
+  @override
+  String get avgBestScore => 'Meilleur score moyen';
+
+  @override
+  String get passMark => 'Seuil de réussite : 70%';
+
+  @override
+  String get quizAttempts => 'Tentatives de quiz';
+
+  @override
+  String get progressBreakdown => 'Répartition de la progression';
+
+  @override
+  String get liveSync => 'SYNCHRO EN DIRECT';
+
+  @override
+  String get topicQuizzesWeight => 'Quiz par sujet (60%)';
+
+  @override
+  String get levelQuizzesWeight => 'Quiz par niveau (40%)';
+
+  @override
+  String get noTopicsLoadedYet => 'Aucun sujet chargé';
+
+  @override
+  String get pullDownSyncTopics =>
+      'Tirez vers le bas pour synchroniser les derniers sujets depuis Firebase.';
+
+  @override
+  String get noLevelQuizzesYet => 'Aucun quiz de niveau';
+
+  @override
+  String get pullDownSyncLevels =>
+      'Tirez vers le bas pour vérifier les nouveaux quiz de niveau.';
+
+  @override
+  String get resetProgress => 'Réinitialiser la progression';
+
+  @override
+  String get resetAllProgressQuestion => 'Réinitialiser toute la progression ?';
+
+  @override
+  String get resetProgressWarning =>
+      'Cela effacera vos scores de quiz enregistrés sur cet appareil. Cette action est irréversible.';
+
+  @override
+  String get reset => 'Réinitialiser';
 }

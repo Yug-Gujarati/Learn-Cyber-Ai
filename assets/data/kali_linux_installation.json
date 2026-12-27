@@ -6,7 +6,7 @@
   "content": [
     {
       "type": "paragraph",
-      "text": "Installing Kali Linux is the first step toward setting up your penetration testing environment. Kali Linux can be installed in multiple ways depending on your hardware, purpose, and skill level. This guide walks you through the most common installation methods step by step."
+      "text": "Kali Linux supports more deployment targets than almost any other Linux distribution. Following the official documentation at kali.org/docs/installation/, this guide covers hardware requirements, cryptographic image verification, Virtual Machines, Bootable USB with Persistence, Dual Boot, WSL2 with Win-KeX, Docker containers, ARM/NetHunter, and critical post-installation hardening."
     },
     {
       "type": "image",
@@ -14,83 +14,107 @@
     },
     {
       "type": "heading",
-      "text": "System Requirements"
-    },
-    {
-      "type": "paragraph",
-      "text": "Before installing Kali Linux, make sure your system meets the minimum hardware requirements to run it smoothly."
+      "text": "Official System Requirements"
     },
     {
       "type": "point",
-      "text": "Processor: 64-bit (x86-64) processor recommended; 32-bit (i386) also supported."
+      "text": "Architecture: 64-bit (amd64 / x86-64) recommended for all modern PCs; arm64 supported for Apple Silicon and Raspberry Pi."
     },
     {
       "type": "point",
-      "text": "RAM: Minimum 2 GB; 8 GB or more recommended for running multiple tools simultaneously."
+      "text": "Minimum (Headless / CLI): 128 MB RAM (512 MB recommended), 2 GB disk space."
     },
     {
       "type": "point",
-      "text": "Storage: Minimum 20 GB free disk space; 50 GB or more recommended."
+      "text": "Recommended (Standard Desktop + Default Tools): At least 2 GB RAM (8 GB+ recommended for running Burp Suite, browsers, or VMs simultaneously) and 20–50 GB free SSD storage."
     },
     {
       "type": "point",
-      "text": "Network: Internet connection for downloading updates and tools."
+      "text": "Full Toolset (kali-linux-everything): Plan for 35 GB+ of disk space if you install every packaged tool."
     },
     {
       "type": "point",
-      "text": "USB Drive: 8 GB or larger USB drive for creating a bootable installer."
+      "text": "USB Drive: Minimum 8 GB for a standard Live/Installer USB; 16–32 GB+ recommended when configuring USB Persistence."
     },
     {
       "type": "heading",
-      "text": "Downloading Kali Linux"
+      "text": "Step 1: Downloading & Verifying Official Images"
     },
     {
       "type": "paragraph",
-      "text": "Always download Kali Linux from the official website to ensure you get a legitimate, malware-free image."
+      "text": "Never download Kali images from third-party mirrors or random torrent sites. Always obtain images from https://www.kali.org/get-kali/ and verify both the SHA256 checksum and the GPG signature so you know the image has not been corrupted or tampered with."
     },
     {
       "type": "subheading",
-      "text": "Step 1: Visit the Official Website"
+      "text": "Choosing the Right Kali Image"
     },
     {
-      "type": "paragraph",
-      "text": "Go to https://www.kali.org/get-kali/ to download the latest version of Kali Linux. Choose the appropriate image for your use case."
+      "type": "point",
+      "text": "Installer Image: Standard offline ISO containing the full desktop and kali-linux-default tools."
+    },
+    {
+      "type": "point",
+      "text": "NetInstaller: Lightweight ISO that downloads the latest packages over the internet during setup."
+    },
+    {
+      "type": "point",
+      "text": "Pre-built Virtual Machines: Ready-to-run images for VMware, VirtualBox, Hyper-V, and QEMU (fastest for learners)."
+    },
+    {
+      "type": "point",
+      "text": "Live Image: Boots directly from USB without touching internal drives; supports Forensics Mode and Persistence."
+    },
+    {
+      "type": "point",
+      "text": "WSL / Cloud / Containers: Minimal images optimized for Windows Subsystem for Linux, AWS/Azure/GCP, and Docker."
     },
     {
       "type": "subheading",
-      "text": "Step 2: Choose the Right Image"
+      "text": "Verify SHA256 & GPG Signature"
     },
     {
       "type": "point",
-      "text": "Installer: Full installation image for installing directly on hardware or virtual machine."
+      "text": "Download SHA256SUMS and SHA256SUMS.gpg from the same official Kali directory as your ISO."
     },
     {
       "type": "point",
-      "text": "Live: Run Kali directly from USB without installing. Changes are not saved after reboot."
+      "text": "Linux/macOS checksum: sha256sum kali-linux-installer-amd64.iso  (compare output against SHA256SUMS)."
     },
     {
       "type": "point",
-      "text": "Virtual Machine: Pre-built images for VMware and VirtualBox — easiest for beginners."
+      "text": "Windows PowerShell checksum: Get-FileHash -Algorithm SHA256 .\\kali-linux-installer-amd64.iso"
     },
     {
       "type": "point",
-      "text": "ARM: Images for Raspberry Pi and other ARM devices."
+      "text": "Verify GPG authenticity: gpg --keyserver hkps://keys.openpgp.org --recv-key 44C6513A8E4FB3D30875F758ED444FF07D8D0BF6 && gpg --verify SHA256SUMS.gpg SHA256SUMS"
     },
     {
-      "type": "point",
-      "text": "NetHunter: Mobile version for Android devices."
-    },
-    {
-      "type": "subheading",
-      "text": "Step 3: Verify the Download"
+      "type": "heading",
+      "text": "Method 1: Virtual Machine (Recommended for Beginners)"
     },
     {
       "type": "paragraph",
-      "text": "After downloading, verify the ISO file integrity using the SHA256 checksum provided on the official download page. This ensures the file was not corrupted or tampered with."
+      "text": "Running Kali inside VirtualBox, VMware Workstation/Fusion, or UTM keeps your host OS safe, enables instant snapshots before risky lab experiments, and lets you isolate vulnerable target machines on a private virtual network."
     },
     {
-      "type": "paragraph",
-      "text": "Command to verify on Linux: sha256sum kali-linux-2024.1-installer-amd64.iso"
+      "type": "point",
+      "text": "1. Extract the pre-built .7z archive from kali.org/get-kali/ (VirtualBox uses .vbox + .vdi; VMware uses .vmx + .vmdk)."
+    },
+    {
+      "type": "point",
+      "text": "2. VirtualBox: Choose Machine -> Add and select the .vbox file. VMware: Choose Open a Virtual Machine and select the .vmx file."
+    },
+    {
+      "type": "point",
+      "text": "3. Recommended VM Resources: 4 GB RAM (minimum 2 GB), 2–4 vCPUs, 128 MB Video Memory, and Snapshots enabled."
+    },
+    {
+      "type": "point",
+      "text": "4. Networking Modes: Use NAT for safe outbound internet updates; use Host-Only or Internal Network for isolated pentest lab traffic."
+    },
+    {
+      "type": "point",
+      "text": "5. Default pre-built VM credentials: username kali / password kali (change immediately with passwd)."
     },
     {
       "type": "image",
@@ -98,223 +122,147 @@
     },
     {
       "type": "heading",
-      "text": "Method 1: Install on Virtual Machine (Recommended for Beginners)"
+      "text": "Method 2: Bootable USB & Live USB Persistence"
     },
     {
       "type": "paragraph",
-      "text": "Installing Kali Linux in a Virtual Machine (VM) is the safest and easiest method for beginners. It runs alongside your existing operating system without affecting it."
+      "text": "A Live USB runs Kali on physical hardware without altering the host drive. By default, changes vanish on reboot unless you add a Persistence partition."
     },
     {
       "type": "subheading",
-      "text": "Step 1: Install VirtualBox or VMware"
+      "text": "Flashing the ISO"
     },
     {
-      "type": "paragraph",
-      "text": "Download and install VirtualBox (free) from https://www.virtualbox.org or VMware Workstation Player (free for personal use) from https://www.vmware.com. For the quickest setup, download the pre-built Kali VM image from the official Kali website."
+      "type": "point",
+      "text": "Windows: Use Rufus (DD Image mode recommended for Kali ISO) or balenaEtcher."
+    },
+    {
+      "type": "point",
+      "text": "Linux/macOS: Identify the USB device with lsblk, then run: sudo dd if=kali-linux-live-amd64.iso of=/dev/sdX bs=4M conv=fsync status=progress  (verify sdX carefully to avoid overwriting your main disk!)."
     },
     {
       "type": "subheading",
-      "text": "Step 2: Import the Kali VM Image"
-    },
-    {
-      "type": "paragraph",
-      "text": "If using the pre-built VM: In VirtualBox, go to File → Import Appliance and select the downloaded .ova file. In VMware, go to File → Open and select the .vmx or .ova file. The default credentials for the pre-built VM are username: kali, password: kali."
-    },
-    {
-      "type": "subheading",
-      "text": "Step 3: Configure VM Settings"
+      "text": "Adding USB Persistence"
     },
     {
       "type": "point",
-      "text": "RAM: Assign at least 2 GB (4 GB recommended)."
+      "text": "1. Create an ext4 partition in the remaining unallocated USB space labeled exactly: persistence"
     },
     {
       "type": "point",
-      "text": "CPU: Assign 2 or more processor cores."
+      "text": "2. Mount the new partition and create persistence.conf containing a single line: / union"
     },
     {
       "type": "point",
-      "text": "Network: Set to NAT or Bridged depending on your needs."
+      "text": "3. Command summary: echo '/ union' | sudo tee /mnt/my_usb/persistence.conf"
     },
     {
       "type": "point",
-      "text": "Display: Enable 3D acceleration for better graphics performance."
-    },
-    {
-      "type": "subheading",
-      "text": "Step 4: Start the VM"
-    },
-    {
-      "type": "paragraph",
-      "text": "Click Start to boot the VM. Log in with the credentials kali/kali and you are ready to use Kali Linux."
+      "text": "4. Reboot and select 'Live system (persistence)' from the Kali boot menu. For sensitive work, choose 'Encrypted Persistence' using LUKS during setup."
     },
     {
       "type": "heading",
-      "text": "Method 2: Create Bootable USB and Install on Hardware"
-    },
-    {
-      "type": "subheading",
-      "text": "Step 1: Create Bootable USB"
+      "text": "Method 3: Windows Subsystem for Linux (WSL2) + Win-KeX"
     },
     {
       "type": "paragraph",
-      "text": "Use a tool to write the Kali ISO to a USB drive. Recommended tools:"
+      "text": "WSL2 gives Windows 10/11 users native Linux command-line integration with near-zero overhead. Note that raw Layer-2 Wi-Fi monitor mode requires direct USB/bare-metal access, while web, coding, and network tools work smoothly."
     },
     {
       "type": "point",
-      "text": "Balena Etcher (Windows/macOS/Linux): Simple and reliable. Download from https://www.balena.io/etcher/"
+      "text": "Install WSL2 & Kali (PowerShell as Admin): wsl --install -d kali-linux"
     },
     {
       "type": "point",
-      "text": "Rufus (Windows only): Fast and feature-rich. Download from https://rufus.ie"
+      "text": "Launch Kali from Start Menu or run: kali"
     },
     {
       "type": "point",
-      "text": "dd command (Linux): Use: sudo dd if=kali-linux.iso of=/dev/sdX bs=4M status=progress"
-    },
-    {
-      "type": "subheading",
-      "text": "Step 2: Boot from USB"
-    },
-    {
-      "type": "paragraph",
-      "text": "Restart your computer and press the boot menu key (usually F12, F2, Esc, or Del depending on your BIOS/UEFI). Select the USB drive as the boot device."
-    },
-    {
-      "type": "subheading",
-      "text": "Step 3: Run the Kali Installer"
+      "text": "Update & install full GUI (Win-KeX): sudo apt update && sudo apt install -y kali-win-kex"
     },
     {
       "type": "point",
-      "text": "Select 'Graphical Install' from the boot menu."
-    },
-    {
-      "type": "point",
-      "text": "Choose language, location, and keyboard layout."
-    },
-    {
-      "type": "point",
-      "text": "Configure network settings and hostname."
-    },
-    {
-      "type": "point",
-      "text": "Set up your username and a strong password."
-    },
-    {
-      "type": "point",
-      "text": "Partition the disk: Use Guided partitioning for beginners, or Manual for dual-boot setups."
-    },
-    {
-      "type": "point",
-      "text": "Select the software to install (default selection includes all common tools)."
-    },
-    {
-      "type": "point",
-      "text": "Install the GRUB bootloader when prompted."
-    },
-    {
-      "type": "point",
-      "text": "Reboot and log in with your credentials."
+      "text": "Launch Win-KeX desktop: kex --win -s  (Window mode) or kex --esm --ip -s  (Enhanced Session Mode)."
     },
     {
       "type": "heading",
-      "text": "Method 3: Dual Boot with Windows"
-    },
-    {
-      "type": "paragraph",
-      "text": "Dual booting allows you to have both Windows and Kali Linux on the same machine. At boot time, you choose which OS to start."
-    },
-    {
-      "type": "subheading",
-      "text": "Important Precautions"
+      "text": "Method 4: Dual Boot with Windows"
     },
     {
       "type": "point",
-      "text": "Back up all important data before partitioning your disk."
+      "text": "Back up important data and suspend BitLocker (or save your recovery key) before resizing partitions."
     },
     {
       "type": "point",
-      "text": "Disable Secure Boot in BIOS/UEFI settings."
+      "text": "Disable Windows Fast Startup and temporarily disable Secure Boot in UEFI/BIOS if required by hardware drivers."
     },
     {
       "type": "point",
-      "text": "Disable Fast Startup in Windows (Control Panel → Power Options → Choose what the power buttons do)."
+      "text": "Shrink your Windows partition in Disk Management to leave at least 40–60 GB of Unallocated Space."
     },
     {
       "type": "point",
-      "text": "Create free unallocated space on your disk using Windows Disk Management."
-    },
-    {
-      "type": "paragraph",
-      "text": "During Kali installation, choose 'Install alongside Windows Boot Manager' and assign the unallocated space to Kali. After installation, the GRUB bootloader will appear at startup, letting you choose between Windows and Kali."
+      "text": "Boot from the Kali Installer USB, choose Graphical Install, select 'Guided - use the largest continuous free space', and install GRUB to the EFI partition."
     },
     {
       "type": "heading",
-      "text": "Post-Installation Setup"
-    },
-    {
-      "type": "paragraph",
-      "text": "After successfully installing Kali Linux, complete these essential post-installation steps:"
-    },
-    {
-      "type": "subheading",
-      "text": "Update the System"
-    },
-    {
-      "type": "paragraph",
-      "text": "Open the terminal and run the following commands to update all packages to their latest versions:"
+      "text": "Method 5: Containers, Cloud & ARM"
     },
     {
       "type": "point",
-      "text": "sudo apt update     (Refreshes the package list)"
+      "text": "Docker: docker pull kalilinux/kali-rolling  then  docker run -it kalilinux/kali-rolling bash  (minimal container; install metapackages as needed)."
     },
     {
       "type": "point",
-      "text": "sudo apt upgrade -y     (Upgrades all installed packages)"
+      "text": "Cloud Images: Official Kali AMIs exist on AWS Marketplace and Microsoft Azure for remote authorized labs."
     },
     {
       "type": "point",
-      "text": "sudo apt full-upgrade -y     (Performs a full distribution upgrade)"
-    },
-    {
-      "type": "point",
-      "text": "sudo apt autoremove -y     (Removes unnecessary packages)"
-    },
-    {
-      "type": "subheading",
-      "text": "Install VirtualBox Guest Additions (If in VM)"
-    },
-    {
-      "type": "paragraph",
-      "text": "If running in VirtualBox, install Guest Additions for better screen resolution and shared clipboard: sudo apt install -y virtualbox-guest-x11"
-    },
-    {
-      "type": "subheading",
-      "text": "Change Default Password"
-    },
-    {
-      "type": "paragraph",
-      "text": "If using a pre-built VM, change the default kali/kali password immediately: passwd"
+      "text": "ARM / Raspberry Pi: Pre-built ARM images support portable drop-box or learning setups. Kali NetHunter brings Kali chroot and mobile security testing to supported Android phones."
     },
     {
       "type": "heading",
-      "text": "Common Installation Errors and Fixes"
+      "text": "Essential Post-Installation Checklist"
     },
     {
       "type": "point",
-      "text": "Black screen after boot: Try adding 'nomodeset' to the kernel boot parameters in GRUB."
+      "text": "1. Change Default Password Immediately: passwd  (crucial on pre-built VMs using kali/kali)."
     },
     {
       "type": "point",
-      "text": "Network not detected: Check if the network adapter is supported or install additional drivers."
+      "text": "2. Full Rolling Upgrade: sudo apt update && sudo apt full-upgrade -y && sudo apt autoremove -y  (always prefer full-upgrade over upgrade on Kali Rolling to resolve dependency transitions cleanly)."
     },
     {
       "type": "point",
-      "text": "GRUB not appearing: Run 'sudo update-grub' from a live USB in rescue mode."
+      "text": "3. Run kali-tweaks: sudo kali-tweaks  to select metapackages, toggle Bash/ZSH prompt, configure virtualization clipboard/sharing, and enable/disable hardening options."
     },
     {
       "type": "point",
-      "text": "USB not bootable: Recreate the bootable USB using Balena Etcher with a fresh ISO download."
+      "text": "4. Check Repositories: Verify /etc/apt/sources.list contains only official Kali repos (deb http://http.kali.org/kali kali-rolling main contrib non-free non-free-firmware). Mixing Ubuntu PPAs can break Kali!"
+    },
+    {
+      "type": "point",
+      "text": "5. Take a Clean Baseline Snapshot: In VirtualBox/VMware, snapshot immediately after updating so you can always revert quickly."
+    },
+    {
+      "type": "heading",
+      "text": "Common Installation Issues & Fixes"
+    },
+    {
+      "type": "point",
+      "text": "APT Signature / Keyring Error: Update the archive keyring package using kali-archive-keyring from http.kali.org or verify system date/time."
+    },
+    {
+      "type": "point",
+      "text": "VT-x / AMD-V Disabled: Enable CPU Virtualization in your PC's BIOS/UEFI settings before launching 64-bit VMs."
+    },
+    {
+      "type": "point",
+      "text": "Black Screen After Install (NVIDIA/GPU): Press 'e' in GRUB, append nomodeset to the linux line to boot, then install proper GPU drivers."
+    },
+    {
+      "type": "point",
+      "text": "Missing Wi-Fi Firmware: Ensure non-free-firmware component is enabled in sources.list and run sudo apt install firmware-linux."
     },
     {
       "type": "heading",
@@ -322,7 +270,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Installing Kali Linux is straightforward when you follow the right steps. For beginners, the Virtual Machine method is the safest and most flexible option. As you gain confidence, you can explore bare-metal installation or dual-boot setups for better performance. Always ensure your system meets the minimum requirements and verify your download before proceeding."
+      "text": "For most learners, a pre-built VMware or VirtualBox image—or WSL2 on Windows—provides the fastest, safest path to start practicing. Always verify downloads with SHA256/GPG, run apt full-upgrade instead of apt upgrade, and maintain clean VM snapshots."
     }
   ]
 }

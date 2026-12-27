@@ -1,0 +1,80 @@
+{
+  "quizTitle": "Kali Linux File System, Terminal & APT — Quiz",
+  "questions": [
+    {
+      "question": "Which directory holds system-wide configuration files such as hosts and sshd_config?",
+      "options": ["/tmp", "/etc", "/var/log", "/media"],
+      "answer": "/etc"
+    },
+    {
+      "question": "Where are built-in wordlists such as rockyou.txt located by default on Kali Linux?",
+      "options": ["/home/kali/lists", "/etc/wordlists", "/usr/share/wordlists", "/opt/passwords"],
+      "answer": "/usr/share/wordlists"
+    },
+    {
+      "question": "What does the directory /var/log primarily store?",
+      "options": ["Kernel bootloaders", "System, authentication, and service log files", "Temporary RAM files", "User desktop shortcuts"],
+      "answer": "System, authentication, and service log files"
+    },
+    {
+      "question": "Which command searches files recursively while discarding permission-denied error messages?",
+      "options": ["find / -name '*.conf' 2>/dev/null", "ls -r '*.conf' > errors", "cat / -name '*.conf'", "locate -err '*.conf'"],
+      "answer": "find / -name '*.conf' 2>/dev/null"
+    },
+    {
+      "question": "What does the numeric permission value 750 represent?",
+      "options": ["rwxr-xr-x", "rwxr-x---", "rw-r--r--", "rwx------"],
+      "answer": "rwxr-x---"
+    },
+    {
+      "question": "What is the effect of the Sticky Bit on shared directories like /tmp?",
+      "options": ["Makes every file executable", "Only the file owner or root can delete a file inside", "Encrypts files automatically", "Shares files over NFS"],
+      "answer": "Only the file owner or root can delete a file inside"
+    },
+    {
+      "question": "What does a SUID bit (4000) on an executable file cause?",
+      "options": ["It runs with the file owner's privileges", "It cannot be read by anyone", "It runs only at reboot", "It deletes itself after execution"],
+      "answer": "It runs with the file owner's privileges"
+    },
+    {
+      "question": "Which operator pipes stdout of one command into stdin of the next?",
+      "options": ["&&", ">>", "|", "2>"],
+      "answer": "|"
+    },
+    {
+      "question": "Which command displays output on screen AND writes it to a file simultaneously?",
+      "options": ["cat", "tee", "awk", "cut"],
+      "answer": "tee"
+    },
+    {
+      "question": "Which command extracts usernames (field 1) from colon-delimited /etc/passwd?",
+      "options": ["cut -d':' -f1 /etc/passwd", "grep -1 /etc/passwd", "split ':' /etc/passwd", "head -f1 /etc/passwd"],
+      "answer": "cut -d':' -f1 /etc/passwd"
+    },
+    {
+      "question": "Which command shows which sudo commands the current user is allowed to execute?",
+      "options": ["id -sudo", "sudo -l", "whoami -p", "chmod --list"],
+      "answer": "sudo -l"
+    },
+    {
+      "question": "Which command checks systemd logs for the SSH service?",
+      "options": ["systemctl read ssh", "journalctl -u ssh -n 50", "dmesg -ssh", "cat /proc/ssh"],
+      "answer": "journalctl -u ssh -n 50"
+    },
+    {
+      "question": "Which Kali metapackage installs only the minimal core system items?",
+      "options": ["kali-linux-everything", "kali-linux-large", "kali-linux-core", "kali-tools-top10"],
+      "answer": "kali-linux-core"
+    },
+    {
+      "question": "Which keyboard shortcut performs a reverse search of your terminal command history?",
+      "options": ["Ctrl + R", "Ctrl + L", "Ctrl + Z", "Ctrl + E"],
+      "answer": "Ctrl + R"
+    },
+    {
+      "question": "Which command quickly starts a local Python HTTP file server on port 8000 for lab transfers?",
+      "options": ["python3 -m http.server 8000", "python3 --serve 8000", "http-python 8000", "apt start python-web"],
+      "answer": "python3 -m http.server 8000"
+    }
+  ]
+}

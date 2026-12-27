@@ -260,4 +260,70 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get enterthepassword => '输入密码';
+
+  @override
+  String get calculatingProgress => '正在计算您的进度...';
+
+  @override
+  String get myProgress => '我的进度';
+
+  @override
+  String get doneStatus => '完成';
+
+  @override
+  String get overallMastery => '整体掌握度';
+
+  @override
+  String get topicQuizzes => '主题测验';
+
+  @override
+  String get levelQuizzes => '等级测验';
+
+  @override
+  String get noLevelsYet => '暂无等级';
+
+  @override
+  String get avgBestScore => '平均最高分';
+
+  @override
+  String get passMark => '及格线: 70%';
+
+  @override
+  String get quizAttempts => '测验尝试次数';
+
+  @override
+  String get progressBreakdown => '进度明细';
+
+  @override
+  String get liveSync => '实时同步';
+
+  @override
+  String get topicQuizzesWeight => '主题测验 (60%)';
+
+  @override
+  String get levelQuizzesWeight => '等级测验 (40%)';
+
+  @override
+  String get noTopicsLoadedYet => '尚未加载主题';
+
+  @override
+  String get pullDownSyncTopics => '下拉以从 Firebase 同步最新主题。';
+
+  @override
+  String get noLevelQuizzesYet => '暂无等级测验';
+
+  @override
+  String get pullDownSyncLevels => '下拉以检查新上传的等级测验。';
+
+  @override
+  String get resetProgress => '重置进度';
+
+  @override
+  String get resetAllProgressQuestion => '重置所有进度？';
+
+  @override
+  String get resetProgressWarning => '这将会清除此设备上保存的测验分数。此操作无法撤销。';
+
+  @override
+  String get reset => '重置';
 }

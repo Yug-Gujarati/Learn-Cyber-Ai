@@ -267,4 +267,73 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get enterthepassword => 'Enter the password';
+
+  @override
+  String get calculatingProgress => 'Calculating your progress...';
+
+  @override
+  String get myProgress => 'My Progress';
+
+  @override
+  String get doneStatus => 'DONE';
+
+  @override
+  String get overallMastery => 'Overall Mastery';
+
+  @override
+  String get topicQuizzes => 'Topic Quizzes';
+
+  @override
+  String get levelQuizzes => 'Level Quizzes';
+
+  @override
+  String get noLevelsYet => 'No levels yet';
+
+  @override
+  String get avgBestScore => 'Avg Best Score';
+
+  @override
+  String get passMark => 'Pass mark: 70%';
+
+  @override
+  String get quizAttempts => 'Quiz Attempts';
+
+  @override
+  String get progressBreakdown => 'Progress Breakdown';
+
+  @override
+  String get liveSync => 'LIVE SYNC';
+
+  @override
+  String get topicQuizzesWeight => 'Topic Quizzes (60%)';
+
+  @override
+  String get levelQuizzesWeight => 'Level Quizzes (40%)';
+
+  @override
+  String get noTopicsLoadedYet => 'No Topics Loaded Yet';
+
+  @override
+  String get pullDownSyncTopics =>
+      'Pull down to sync the latest topics from Firebase.';
+
+  @override
+  String get noLevelQuizzesYet => 'No Level Quizzes Yet';
+
+  @override
+  String get pullDownSyncLevels =>
+      'Pull down to check for newly uploaded level quizzes.';
+
+  @override
+  String get resetProgress => 'Reset Progress';
+
+  @override
+  String get resetAllProgressQuestion => 'Reset All Progress?';
+
+  @override
+  String get resetProgressWarning =>
+      'This will clear your saved topic quiz and level quiz scores on this device. This action cannot be undone.';
+
+  @override
+  String get reset => 'Reset';
 }

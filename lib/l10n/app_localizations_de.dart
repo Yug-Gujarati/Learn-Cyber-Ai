@@ -269,4 +269,73 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get enterthepassword => 'Geben Sie das Passwort ein';
+
+  @override
+  String get calculatingProgress => 'Berechne deinen Fortschritt...';
+
+  @override
+  String get myProgress => 'Mein Fortschritt';
+
+  @override
+  String get doneStatus => 'FERTIG';
+
+  @override
+  String get overallMastery => 'Gesamtbeherrschung';
+
+  @override
+  String get topicQuizzes => 'Themen-Quizze';
+
+  @override
+  String get levelQuizzes => 'Stufen-Quizze';
+
+  @override
+  String get noLevelsYet => 'Noch keine Stufen';
+
+  @override
+  String get avgBestScore => 'Durchschn. Bestwert';
+
+  @override
+  String get passMark => 'Bestehgrenze: 70%';
+
+  @override
+  String get quizAttempts => 'Quiz-Versuche';
+
+  @override
+  String get progressBreakdown => 'Fortschritts-Aufschlüsselung';
+
+  @override
+  String get liveSync => 'LIVE-SYNCHRONISATION';
+
+  @override
+  String get topicQuizzesWeight => 'Themen-Quizze (60%)';
+
+  @override
+  String get levelQuizzesWeight => 'Stufen-Quizze (40%)';
+
+  @override
+  String get noTopicsLoadedYet => 'Noch keine Themen geladen';
+
+  @override
+  String get pullDownSyncTopics =>
+      'Nach unten ziehen, um die neuesten Themen von Firebase zu synchronisieren.';
+
+  @override
+  String get noLevelQuizzesYet => 'Noch keine Stufen-Quizze';
+
+  @override
+  String get pullDownSyncLevels =>
+      'Nach unten ziehen, um nach neu hochgeladenen Stufen-Quizzes zu suchen.';
+
+  @override
+  String get resetProgress => 'Fortschritt zurücksetzen';
+
+  @override
+  String get resetAllProgressQuestion => 'Gesamten Fortschritt zurücksetzen?';
+
+  @override
+  String get resetProgressWarning =>
+      'Dadurch werden deine gespeicherten Themen- und Stufen-Quiz-Ergebnisse auf diesem Gerät gelöscht. Diese Aktion kann nicht rückgängig gemacht werden.';
+
+  @override
+  String get reset => 'Zurücksetzen';
 }

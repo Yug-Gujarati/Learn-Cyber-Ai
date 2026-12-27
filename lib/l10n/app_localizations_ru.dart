@@ -267,4 +267,73 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get enterthepassword => 'Введите пароль';
+
+  @override
+  String get calculatingProgress => 'Вычисление прогресса...';
+
+  @override
+  String get myProgress => 'Мой прогресс';
+
+  @override
+  String get doneStatus => 'ГОТОВО';
+
+  @override
+  String get overallMastery => 'Общее освоение';
+
+  @override
+  String get topicQuizzes => 'Викторины по темам';
+
+  @override
+  String get levelQuizzes => 'Викторины по уровням';
+
+  @override
+  String get noLevelsYet => 'Пока нет уровней';
+
+  @override
+  String get avgBestScore => 'Средний лучший результат';
+
+  @override
+  String get passMark => 'Проходной балл: 70%';
+
+  @override
+  String get quizAttempts => 'Попытки викторины';
+
+  @override
+  String get progressBreakdown => 'Детализация прогресса';
+
+  @override
+  String get liveSync => 'ЖИВАЯ СИНХРОНИЗАЦИЯ';
+
+  @override
+  String get topicQuizzesWeight => 'Викторины по темам (60%)';
+
+  @override
+  String get levelQuizzesWeight => 'Викторины по уровням (40%)';
+
+  @override
+  String get noTopicsLoadedYet => 'Темы еще не загружены';
+
+  @override
+  String get pullDownSyncTopics =>
+      'Потяните вниз для синхронизации последних тем из Firebase.';
+
+  @override
+  String get noLevelQuizzesYet => 'Пока нет викторин по уровням';
+
+  @override
+  String get pullDownSyncLevels =>
+      'Потяните вниз для проверки новых викторин по уровням.';
+
+  @override
+  String get resetProgress => 'Сбросить прогресс';
+
+  @override
+  String get resetAllProgressQuestion => 'Сбросить весь прогресс?';
+
+  @override
+  String get resetProgressWarning =>
+      'Это удалит сохраненные результаты викторин на этом устройстве. Это действие необратимо.';
+
+  @override
+  String get reset => 'Сбросить';
 }

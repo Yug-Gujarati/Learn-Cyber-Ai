@@ -1,12 +1,12 @@
 {
-  "title": "Kali Linux File System & Terminal Basics",
+  "title": "Kali Linux File System, Terminal & APT",
   "image": "",
   "key": "kaliLinuxFilesystemAndTerminal",
   "order": 2,
   "content": [
     {
       "type": "paragraph",
-      "text": "Understanding the Linux file system and mastering the terminal are foundational skills for every Kali Linux user. Unlike Windows, Linux uses a hierarchical file system and relies heavily on the command-line interface (CLI) for system administration and security tasks."
+      "text": "Security tools in Kali Linux live in the terminal. Mastering the Linux Filesystem Hierarchy Standard (FHS), core CLI commands, text-processing pipelines, file permissions, process/service management, and Kali APT metapackages is the single highest-leverage skill for every cybersecurity role."
     },
     {
       "type": "image",
@@ -14,79 +14,59 @@
     },
     {
       "type": "heading",
-      "text": "The Linux File System Hierarchy"
+      "text": "Linux Filesystem Hierarchy Standard (FHS)"
     },
     {
       "type": "paragraph",
-      "text": "Linux follows the Filesystem Hierarchy Standard (FHS), which defines a standard layout of directories. All files and directories originate from the root directory, denoted by /."
-    },
-    {
-      "type": "subheading",
-      "text": "Important Directories in Kali Linux"
+      "text": "Linux organizes everything as a single tree rooted at / (no C:\\ or D:\\ drive letters). Key directories every Kali user must know:"
     },
     {
       "type": "point",
-      "text": "/ (Root): The top-level directory. Everything in Linux starts here."
+      "text": "/ (Root): Top of the entire filesystem tree."
     },
     {
       "type": "point",
-      "text": "/home: Contains home directories for all regular users. Example: /home/kali"
+      "text": "/home/kali & /root: Home directories for the default non-root user and the superuser."
     },
     {
       "type": "point",
-      "text": "/root: Home directory for the root (super) user."
+      "text": "/etc: System-wide config files (e.g., /etc/passwd, /etc/shadow, /etc/hosts, /etc/ssh/sshd_config, /etc/apt/sources.list)."
     },
     {
       "type": "point",
-      "text": "/etc: Configuration files for the system and installed applications."
+      "text": "/usr/bin & /usr/sbin: Most user commands and administrative binaries (/bin and /sbin are symlinked on modern Debian/Kali)."
     },
     {
       "type": "point",
-      "text": "/bin: Essential user command binaries like ls, cp, mv, cat."
+      "text": "/usr/share: Shared read-only assets including /usr/share/wordlists, /usr/share/seclists, /usr/share/nmap/scripts, and /usr/share/metasploit-framework."
     },
     {
       "type": "point",
-      "text": "/sbin: System administration binaries like ifconfig, iptables."
+      "text": "/var/log: System, authentication, and service logs (e.g., auth.log, syslog, apache2/, nginx/)."
     },
     {
       "type": "point",
-      "text": "/usr: User programs and utilities. /usr/bin contains most user applications."
+      "text": "/opt: Third-party tools installed manually (e.g., GitHub repos, custom scanners)."
     },
     {
       "type": "point",
-      "text": "/var: Variable data like logs (/var/log), mail, and spool files."
+      "text": "/tmp & /dev/shm: World-writable temporary storage (cleared on reboot; /dev/shm lives in RAM)."
     },
     {
       "type": "point",
-      "text": "/tmp: Temporary files cleared on reboot."
+      "text": "/proc & /sys: Virtual filesystems exposing live kernel parameters and running process metadata."
     },
     {
       "type": "point",
-      "text": "/dev: Device files representing hardware components (disks, USB, etc.)."
-    },
-    {
-      "type": "point",
-      "text": "/proc: Virtual filesystem with running process and kernel information."
-    },
-    {
-      "type": "point",
-      "text": "/opt: Optional third-party software installed manually."
-    },
-    {
-      "type": "point",
-      "text": "/boot: Bootloader files including the Linux kernel."
-    },
-    {
-      "type": "point",
-      "text": "/mnt and /media: Mount points for external drives, USB sticks, and CDs."
+      "text": "/dev, /mnt, /media: Hardware device nodes (disks, USBs) and temporary/removable mount points."
     },
     {
       "type": "heading",
-      "text": "Opening the Terminal"
+      "text": "ZSH Shell & Terminal Basics"
     },
     {
       "type": "paragraph",
-      "text": "The terminal is the primary way to interact with Kali Linux. You can open it by right-clicking the desktop and selecting 'Open Terminal Here', clicking the terminal icon in the taskbar, or pressing the keyboard shortcut Ctrl + Alt + T."
+      "text": "Modern Kali defaults to ZSH (Z Shell) with syntax highlighting, autosuggestions, and a two-line informative prompt showing username, host, directory, and exit status. Open Terminal with Ctrl + Alt + T or the top panel icon. Use man <cmd> or <cmd> --help to read built-in documentation for any tool."
     },
     {
       "type": "image",
@@ -94,231 +74,223 @@
     },
     {
       "type": "heading",
-      "text": "Essential Linux Commands"
+      "text": "Essential Command Reference"
     },
     {
       "type": "subheading",
-      "text": "Navigation Commands"
+      "text": "Navigation & File Operations"
     },
     {
       "type": "point",
-      "text": "pwd — Print Working Directory: Shows the current directory path. Example: /home/kali"
+      "text": "pwd / cd /path / cd - / cd ~: Print working directory, move to path, jump to previous directory, or return home."
     },
     {
       "type": "point",
-      "text": "ls — List: Lists files and folders in the current directory. Use 'ls -la' for detailed listing including hidden files."
+      "text": "ls -lah: Long listing with hidden dotfiles and human-readable file sizes."
     },
     {
       "type": "point",
-      "text": "cd — Change Directory: Navigate to a folder. Example: cd /etc  |  cd ..  (go up one level)  |  cd ~  (go to home)"
+      "text": "mkdir -p a/b/c  |  touch file.txt: Create nested directories or empty files."
+    },
+    {
+      "type": "point",
+      "text": "cp -r src dst  |  mv old new  |  rm -ri dir: Copy recursively, move/rename, and remove safely (always inspect paths before rm -rf!)."
+    },
+    {
+      "type": "point",
+      "text": "find / -name '*.conf' 2>/dev/null: Search filesystem while suppressing permission-denied errors."
+    },
+    {
+      "type": "point",
+      "text": "locate rockyou.txt  (after sudo updatedb): Instant indexed file lookup."
+    },
+    {
+      "type": "point",
+      "text": "tar -czvf backup.tar.gz folder/  |  tar -xzvf backup.tar.gz: Compress and extract archives."
     },
     {
       "type": "subheading",
-      "text": "File and Directory Management"
+      "text": "Viewing, Searching & Text Processing (Pentest Superpower)"
     },
     {
       "type": "point",
-      "text": "mkdir foldername — Make Directory: Creates a new folder."
+      "text": "cat / less / head -n 20 / tail -f /var/log/auth.log: Inspect static files or stream live logs."
     },
     {
       "type": "point",
-      "text": "touch filename.txt — Create File: Creates a new empty file."
+      "text": "grep -rin 'error' /var/log/: Recursive, case-insensitive search with line numbers."
     },
     {
       "type": "point",
-      "text": "cp source destination — Copy: Copies files or directories. Use -r flag for directories."
+      "text": "cut -d':' -f1 /etc/passwd: Split colon-delimited records and extract field 1 (usernames)."
     },
     {
       "type": "point",
-      "text": "mv source destination — Move/Rename: Moves or renames files and directories."
+      "text": "awk '{print $1, $4}' access.log: Column extraction and filtering from structured output."
     },
     {
       "type": "point",
-      "text": "rm filename — Remove: Deletes a file. Use 'rm -rf foldername' to delete a directory (use with caution!)."
+      "text": "sed -i 's/old/new/g' file.txt: Stream editing and in-place find-and-replace."
     },
     {
       "type": "point",
-      "text": "find / -name filename — Find: Searches for files across the system."
+      "text": "sort -u | uniq -c | sort -rn: Deduplicate, count occurrences, and rank from highest to lowest."
+    },
+    {
+      "type": "point",
+      "text": "wc -l file.txt  |  tr 'a-z' 'A-Z'  |  jq '.[]': Line counting, character translation, and JSON parsing."
     },
     {
       "type": "subheading",
-      "text": "Viewing File Contents"
+      "text": "Pipes, Redirection & Chaining"
     },
     {
       "type": "point",
-      "text": "cat filename — Concatenate: Displays file contents in the terminal."
+      "text": "cmd1 | cmd2: Pipe stdout of cmd1 directly into stdin of cmd2."
     },
     {
       "type": "point",
-      "text": "less filename — Scroll through file contents one screen at a time. Press q to quit."
+      "text": "> file (overwrite)  |  >> file (append)  |  2>/dev/null (discard errors)  |  &> all.log (stdout + stderr)."
     },
     {
       "type": "point",
-      "text": "head -n 10 filename — Shows the first 10 lines of a file."
+      "text": "cmd1 && cmd2 (run cmd2 only if cmd1 succeeds)  |  cmd1 ; cmd2 (run sequentially regardless)."
     },
     {
       "type": "point",
-      "text": "tail -n 10 filename — Shows the last 10 lines. Use 'tail -f filename' to follow live log updates."
-    },
-    {
-      "type": "point",
-      "text": "nano filename — Opens file in the nano text editor for editing."
-    },
-    {
-      "type": "point",
-      "text": "vi filename — Opens file in the vi editor (press i to insert, Esc then :wq to save and quit)."
+      "text": "tee out.txt: Display output on screen AND write it to a file simultaneously."
     },
     {
       "type": "subheading",
-      "text": "System Information Commands"
+      "text": "Users, Processes, Services & Logs"
     },
     {
       "type": "point",
-      "text": "uname -a — Displays system and kernel information."
+      "text": "whoami / id / groups / sudo -l: Inspect identity, group memberships, and allowed sudo privileges."
     },
     {
       "type": "point",
-      "text": "whoami — Shows the currently logged-in user."
+      "text": "uname -a / lsb_release -a / hostnamectl: Kernel version, Kali release, and host info."
     },
     {
       "type": "point",
-      "text": "id — Shows user ID, group ID, and groups the user belongs to."
+      "text": "ps aux  |  htop  |  kill -9 <PID>: Inspect running processes, resource usage, and terminate hung processes."
     },
     {
       "type": "point",
-      "text": "hostname — Shows the system's hostname."
+      "text": "sudo systemctl start|stop|enable|status ssh: Control systemd services."
     },
     {
       "type": "point",
-      "text": "uptime — Shows how long the system has been running."
+      "text": "journalctl -u ssh -n 50: Read systemd logs for a specific service."
     },
     {
       "type": "point",
-      "text": "df -h — Disk Free: Shows available disk space on all mounted filesystems."
-    },
-    {
-      "type": "point",
-      "text": "free -h — Shows available and used RAM and swap memory."
-    },
-    {
-      "type": "point",
-      "text": "top — Shows real-time system processes and resource usage. Press q to exit."
-    },
-    {
-      "type": "subheading",
-      "text": "User and Permission Commands"
-    },
-    {
-      "type": "point",
-      "text": "sudo command — Run a command with superuser (root) privileges."
-    },
-    {
-      "type": "point",
-      "text": "sudo su — Switch to the root user session."
-    },
-    {
-      "type": "point",
-      "text": "chmod 755 filename — Change file permissions (read/write/execute for owner, read/execute for others)."
-    },
-    {
-      "type": "point",
-      "text": "chown user:group filename — Change file ownership."
-    },
-    {
-      "type": "point",
-      "text": "passwd — Change your user password."
-    },
-    {
-      "type": "subheading",
-      "text": "Package Management"
-    },
-    {
-      "type": "point",
-      "text": "sudo apt update — Refreshes the list of available packages."
-    },
-    {
-      "type": "point",
-      "text": "sudo apt install packagename — Installs a new package/tool."
-    },
-    {
-      "type": "point",
-      "text": "sudo apt remove packagename — Removes an installed package."
-    },
-    {
-      "type": "point",
-      "text": "sudo apt upgrade — Upgrades all installed packages to their latest versions."
-    },
-    {
-      "type": "point",
-      "text": "apt search toolname — Searches for a tool in the package repository."
+      "text": "df -h  |  du -sh *  |  free -h: Check disk capacity, folder sizes, and RAM/swap usage."
     },
     {
       "type": "heading",
-      "text": "File Permissions Explained"
+      "text": "File Permissions & Special Bits"
     },
     {
       "type": "paragraph",
-      "text": "Linux uses a permission system to control who can read, write, or execute files. When you run 'ls -l', you see permissions like: -rwxr-xr-- which means: file type (-), owner permissions (rwx = read, write, execute), group permissions (r-x = read, execute), others permissions (r-- = read only)."
+      "text": "Every file has three permission triads—Owner (u), Group (g), and Others (o)—with numeric values Read (r=4), Write (w=2), Execute (x=1). Example: chmod 750 script.sh grants rwx to owner, r-x to group, and no access to others."
+    },
+    {
+      "type": "image",
+      "path": "introduction/157.png"
     },
     {
       "type": "point",
-      "text": "r = Read (value: 4)"
+      "text": "chown kali:kali file.txt: Change file owner and group."
     },
     {
       "type": "point",
-      "text": "w = Write (value: 2)"
+      "text": "chmod +x script.sh: Make a script executable so it can run via ./script.sh."
     },
     {
       "type": "point",
-      "text": "x = Execute (value: 1)"
+      "text": "SUID (4000, 's' in owner x): Executes with the file owner's privileges (e.g., /usr/bin/passwd). Misconfigured SUID binaries are a classic Linux security audit finding."
     },
     {
       "type": "point",
-      "text": "- = No permission (value: 0)"
+      "text": "SGID (2000, 's' in group x): Executes with group privileges or inherits directory group ownership."
     },
     {
-      "type": "paragraph",
-      "text": "Example: chmod 755 script.sh sets permissions to rwxr-xr-x (owner: 7=rwx, group: 5=r-x, others: 5=r-x)"
+      "type": "point",
+      "text": "Sticky Bit (1000, 't' in others x): On shared folders like /tmp, only the file owner or root can delete a file inside."
     },
     {
       "type": "heading",
-      "text": "Useful Terminal Shortcuts"
+      "text": "Package Management (APT) & Official Kali Metapackages"
     },
     {
       "type": "point",
-      "text": "Tab — Auto-complete file names and commands."
+      "text": "sudo apt update && sudo apt full-upgrade -y: Refresh package index and perform a rolling-safe upgrade."
     },
     {
       "type": "point",
-      "text": "Up/Down Arrow — Scroll through command history."
+      "text": "apt search <keyword>  |  apt show <pkg>  |  sudo apt install <pkg>: Find, inspect, and install tools."
     },
     {
       "type": "point",
-      "text": "Ctrl + C — Cancel a running command."
+      "text": "dpkg -i package.deb  |  sudo apt --fix-broken install: Install local Debian packages and resolve dependencies."
     },
     {
       "type": "point",
-      "text": "Ctrl + Z — Suspend a running process (resume with fg)."
+      "text": "kali-linux-core / kali-linux-headless / kali-linux-default: Core OS, server CLI suite, or standard desktop toolset."
     },
     {
       "type": "point",
-      "text": "Ctrl + L — Clear the terminal screen (same as typing 'clear')."
+      "text": "kali-linux-large / kali-linux-everything: Expanded set or every packaged tool in Kali (35 GB+)."
     },
     {
       "type": "point",
-      "text": "Ctrl + A — Move cursor to the beginning of the line."
+      "text": "Category Metapackages: kali-tools-information-gathering, kali-tools-vulnerability, kali-tools-web, kali-tools-passwords, kali-tools-wireless, kali-tools-forensics, kali-tools-reverse-engineering, kali-tools-top10."
+    },
+    {
+      "type": "heading",
+      "text": "SSH, File Transfer & High-Speed Shortcuts"
     },
     {
       "type": "point",
-      "text": "Ctrl + E — Move cursor to the end of the line."
+      "text": "ssh user@host  |  scp file user@host:/tmp/: Encrypted remote login and file transfer."
     },
     {
       "type": "point",
-      "text": "!! — Repeat the last command."
+      "text": "python3 -m http.server 8000: Quick local lab server for transferring files in isolated environments."
     },
     {
       "type": "point",
-      "text": "history — Shows command history. Use !number to repeat a specific command."
+      "text": "Ctrl + R: Reverse-search command history instantly.  |  Ctrl + A / E: Jump to start / end of line."
+    },
+    {
+      "type": "point",
+      "text": "Ctrl + C (terminate)  |  Ctrl + Z (suspend, resume with fg)  |  Ctrl + L (clear)  |  !! (repeat last cmd, e.g., sudo !!)."
+    },
+    {
+      "type": "heading",
+      "text": "Permissions Quick Chart & Auditing Commands"
+    },
+    {
+      "type": "image",
+      "path": "introduction/162.png"
+    },
+    {
+      "type": "point",
+      "text": "find / -perm -4000 -type f 2>/dev/null  — List SUID binaries for Linux hardening audits."
+    },
+    {
+      "type": "point",
+      "text": "find / -writable -type d 2>/dev/null  — Locate world-writable directories."
+    },
+    {
+      "type": "point",
+      "text": "stat file.txt  — Show exact octal mode, owner UID/GID, and MACB timestamps."
+    },
+    {
+      "type": "point",
+      "text": "chmod 600 ~/.ssh/id_ed25519 && chmod 700 ~/.ssh  — Secure SSH private key permissions."
     },
     {
       "type": "heading",
@@ -326,7 +298,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Mastering the Linux file system structure and terminal commands is essential for effective use of Kali Linux. The command line gives you full control over the system and is required for running most security tools. Practice these commands daily until they become second nature."
+      "text": "Real proficiency in Kali comes from combining small Linux utilities—find, grep, awk, sed, cut, sort, and jq—with specialized security tools. Master permissions, systemd, and APT metapackages, and every subsequent topic will become dramatically easier."
     }
   ]
 }

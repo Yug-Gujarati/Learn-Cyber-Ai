@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
@@ -6,6 +9,7 @@ import 'package:learning_cyber_security/utils/app_constants.dart';
 import 'package:learning_cyber_security/utils/custom_appbar.dart';
 import 'package:learning_cyber_security/utils/custom_text.dart';
 import 'package:learning_cyber_security/utils/custome_buttom.dart';
+import 'package:learning_cyber_security/utils/globalVariables.dart';
 import 'package:learning_cyber_security/utils/navigation.dart';
 import 'package:learning_cyber_security/view/subTopic_screen.dart' hide vSpace;
 import 'package:lottie/lottie.dart';
@@ -27,14 +31,134 @@ class TopicScreen extends StatefulWidget {
 }
 
 class _TopicScreenState extends State<TopicScreen> {
+  bool _isConnected = true;
+  StreamSubscription? _connectivitySubscription;
 
   @override
   void initState() {
-    // TODO: implement initState
     FirebaseAnalyticsService.logEvent(eventName: "CS_TOPIC_SCREEN");
     super.initState();
+    _checkConnectivity();
+    _connectivitySubscription = Connectivity().onConnectivityChanged.listen((result) {
+      _updateConnectionStatus(result);
+    });
   }
 
+  @override
+  void dispose() {
+    _connectivitySubscription?.cancel();
+    super.dispose();
+  }
+
+  void _updateConnectionStatus(dynamic result) {
+    bool connected = true;
+    if (result is List<ConnectivityResult>) {
+      connected = !result.contains(ConnectivityResult.none) && result.isNotEmpty;
+    } else if (result is ConnectivityResult) {
+      connected = result != ConnectivityResult.none;
+    }
+    if (mounted && _isConnected != connected) {
+      setState(() {
+        _isConnected = connected;
+      });
+      if (connected) {
+        context.read<FetchDataProvider>().fetchAllCollections();
+      }
+    }
+  }
+
+  Future<void> _checkConnectivity() async {
+    bool connected = await GlobalVariables.isInternetConnected();
+    if (mounted) {
+      setState(() {
+        _isConnected = connected;
+      });
+    }
+  }
+
+  void _onRefresh() async {
+    await _checkConnectivity();
+    if (_isConnected && mounted) {
+      context.read<FetchDataProvider>().fetchAllCollections();
+    }
+  }
+
+  Widget _buildNoInternetBox() {
+    return Center(
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 20.w),
+        child: CustomeButtomTrasperant(
+          height: 480.h,
+          width: 1080.w,
+          padding: EdgeInsets.all(35.w),
+          onTap: () {},
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              CustomeButtomTrasperant(
+                height: 120.w,
+                width: 120.w,
+                padding: EdgeInsets.all(20.w),
+                child: Icon(
+                  Icons.wifi_off_rounded,
+                  color: Colors.redAccent,
+                  size: 60.sp,
+                ),
+                onTap: () {},
+              ),
+              SizedBox(height: 25.h),
+              CustomText(
+                text: 'No Internet Connection',
+                fontSize: 44,
+                textColor: AppColors.primaryText,
+                fontFamily: 'omedium',
+                width: 900,
+                align: TextAlign.center,
+                maxline: 1,
+              ),
+              SizedBox(height: 12.h),
+              CustomText(
+                text: 'Please check your internet connection',
+                fontSize: 34,
+                textColor: AppColors.secondaryText,
+                fontFamily: 'sregular',
+                width: 900,
+                align: TextAlign.center,
+                maxline: 2,
+              ),
+              SizedBox(height: 30.h),
+              CustomeButtomTrasperant(
+                height: 90.h,
+                width: 350.w,
+                padding: EdgeInsets.symmetric(horizontal: 20.w),
+                onTap: _onRefresh,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(
+                      Icons.refresh_rounded,
+                      color: AppColors.lightPrimary,
+                      size: 40.sp,
+                    ),
+                    SizedBox(width: 12.w),
+                    CustomText(
+                      text: AppLocalizations.of(context)?.retry ?? 'Refresh',
+                      fontSize: 38,
+                      textColor: AppColors.lightPrimary,
+                      fontFamily: 'omedium',
+                      width: 180,
+                      align: TextAlign.center,
+                      maxline: 1,
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -48,8 +172,10 @@ class _TopicScreenState extends State<TopicScreen> {
               left: 50.w,
               right: 50.w,
             ),
-            child: Consumer<FetchDataProvider>(
-              builder: (context, value, child) {
+            child: !_isConnected
+                ? _buildNoInternetBox()
+                : Consumer<FetchDataProvider>(
+                    builder: (context, value, child) {
                 if (value.isLoading) {
                   return Center(
                     child: Column(
@@ -199,21 +325,9 @@ class _TopicScreenState extends State<TopicScreen> {
                   color: Colors.blue,
                   child: ListView.builder(
                     padding: EdgeInsets.zero,
-                    itemCount: value.topics.length + 1,
+                    itemCount: value.topics.length,
                     itemBuilder: (context, index) {
-                      if (index == value.topics.length) {
-                        return Center(
-                          child: CustomText(
-                            text:  "New topics will be uploaded tomorrow!",
-                            fontSize: 35,
-                            textColor: AppColors.primaryText,
-                            fontFamily: 'oregular',
-                            width: 800,
-                            align: TextAlign.center,
-                            maxline: 2,
-                          ),
-                        );
-                      }
+
                       final topic = value.topics[index];
 
                       return TopicCard(topic: topic);

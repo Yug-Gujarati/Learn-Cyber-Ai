@@ -1,9 +1,13 @@
+import 'dart:async';
+
+import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:learning_cyber_security/model/subtopic_data.dart';
 import 'package:learning_cyber_security/utils/app_colors.dart';
 import 'package:learning_cyber_security/utils/custom_appbar.dart';
 import 'package:learning_cyber_security/utils/custom_text.dart';
+import 'package:learning_cyber_security/utils/globalVariables.dart';
 import 'package:learning_cyber_security/utils/navigation.dart';
 import 'package:learning_cyber_security/utils/progress_widgets.dart';
 import 'package:learning_cyber_security/view/content_screen.dart';
@@ -30,7 +34,8 @@ class SubtopicScreen extends StatefulWidget {
 }
 
 class _SubtopicScreenState extends State<SubtopicScreen> {
-
+  bool _isConnected = true;
+  StreamSubscription? _connectivitySubscription;
 
   @override
   void initState() {
@@ -45,6 +50,120 @@ class _SubtopicScreenState extends State<SubtopicScreen> {
       );
     }
     FirebaseAnalyticsService.logEvent(eventName: "CS_SUB_TOPIC_SCREEN");
+    _checkConnectivity();
+    _connectivitySubscription = Connectivity().onConnectivityChanged.listen((result) {
+      _updateConnectionStatus(result);
+    });
+  }
+
+  @override
+  void dispose() {
+    _connectivitySubscription?.cancel();
+    super.dispose();
+  }
+
+  void _updateConnectionStatus(dynamic result) {
+    bool connected = true;
+    if (result is List<ConnectivityResult>) {
+      connected = !result.contains(ConnectivityResult.none) && result.isNotEmpty;
+    } else if (result is ConnectivityResult) {
+      connected = result != ConnectivityResult.none;
+    }
+    if (mounted && _isConnected != connected) {
+      setState(() {
+        _isConnected = connected;
+      });
+    }
+  }
+
+  Future<void> _checkConnectivity() async {
+    bool connected = await GlobalVariables.isInternetConnected();
+    if (mounted) {
+      setState(() {
+        _isConnected = connected;
+      });
+    }
+  }
+
+  void _onRefresh() async {
+    await _checkConnectivity();
+  }
+
+  Widget _buildNoInternetBox() {
+    return Center(
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 20.w),
+        child: CustomeButtomTrasperant(
+          height: 480.h,
+          width: 1080.w,
+          padding: EdgeInsets.all(35.w),
+          onTap: () {},
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              CustomeButtomTrasperant(
+                height: 120.w,
+                width: 120.w,
+                padding: EdgeInsets.all(20.w),
+                child: Icon(
+                  Icons.wifi_off_rounded,
+                  color: Colors.redAccent,
+                  size: 60.sp,
+                ),
+                onTap: () {},
+              ),
+              SizedBox(height: 25.h),
+              CustomText(
+                text: 'No Internet Connection',
+                fontSize: 44,
+                textColor: AppColors.primaryText,
+                fontFamily: 'omedium',
+                width: 900,
+                align: TextAlign.center,
+                maxline: 1,
+              ),
+              SizedBox(height: 12.h),
+              CustomText(
+                text: 'Please check your internet connection',
+                fontSize: 34,
+                textColor: AppColors.secondaryText,
+                fontFamily: 'sregular',
+                width: 900,
+                align: TextAlign.center,
+                maxline: 2,
+              ),
+              SizedBox(height: 30.h),
+              CustomeButtomTrasperant(
+                height: 90.h,
+                width: 350.w,
+                padding: EdgeInsets.symmetric(horizontal: 20.w),
+                onTap: _onRefresh,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(
+                      Icons.refresh_rounded,
+                      color: AppColors.lightPrimary,
+                      size: 40.sp,
+                    ),
+                    SizedBox(width: 12.w),
+                    CustomText(
+                      text: AppLocalizations.of(context)?.retry ?? 'Refresh',
+                      fontSize: 38,
+                      textColor: AppColors.lightPrimary,
+                      fontFamily: 'omedium',
+                      width: 180,
+                      align: TextAlign.center,
+                      maxline: 1,
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 
   @override
@@ -60,9 +179,11 @@ class _SubtopicScreenState extends State<SubtopicScreen> {
               left: 50.w,
               right: 50.w,
             ),
-            child: widget.subtopics.isEmpty
-                ? _buildEmptyState()
-                : _buildSubtopicList(),
+            child: !_isConnected
+                ? _buildNoInternetBox()
+                : widget.subtopics.isEmpty
+                    ? _buildEmptyState()
+                    : _buildSubtopicList(),
           ),
 
           CustomAppbar(

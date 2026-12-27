@@ -268,4 +268,73 @@ class AppLocalizationsPa extends AppLocalizations {
 
   @override
   String get enterthepassword => 'ਪਾਸਵਰਡ ਦਰਜ ਕਰੋ';
+
+  @override
+  String get calculatingProgress => 'ਤੁਹਾਡੀ ਤਰੱਕੀ ਦੀ ਗਣਨਾ ਕੀਤੀ ਜਾ ਰਹੀ है...';
+
+  @override
+  String get myProgress => 'ਮੇਰੀ ਤਰੱਕੀ';
+
+  @override
+  String get doneStatus => 'ਹੋ ਗਿਆ';
+
+  @override
+  String get overallMastery => 'ਕੁੱਲ ਮੁਹਾਰਤ';
+
+  @override
+  String get topicQuizzes => 'ਵਿਸਾ ਕੁਈਜ਼';
+
+  @override
+  String get levelQuizzes => 'ਪੱਧਰ ਕੁਈਜ਼';
+
+  @override
+  String get noLevelsYet => 'ਅਜੇ ਕੋਈ ਪੱਧਰ ਨਹੀਂ';
+
+  @override
+  String get avgBestScore => 'ਔਸਤ ਵਧੀਆ ਸਕੋਰ';
+
+  @override
+  String get passMark => 'ਪਾਸ ਅੰਕ: 70%';
+
+  @override
+  String get quizAttempts => 'ਕੁਈਜ਼ ਕੋਸ਼ਿਸ਼ਾਂ';
+
+  @override
+  String get progressBreakdown => 'ਤਰੱਕੀ ਦਾ ਵੇਰਵਾ';
+
+  @override
+  String get liveSync => 'ਲਾਈਵ ਸਿੰਕ';
+
+  @override
+  String get topicQuizzesWeight => 'ਵਿਸਾ ਕੁਈਜ਼ (60%)';
+
+  @override
+  String get levelQuizzesWeight => 'ਪੱਧਰ ਕੁਈਜ਼ (40%)';
+
+  @override
+  String get noTopicsLoadedYet => 'ਅਜੇ ਕੋਈ ਵਿਸਾ ਲੋਡ ਨਹੀਂ ਹੋਇਆ';
+
+  @override
+  String get pullDownSyncTopics =>
+      'ਫਾਇਰਬੇਸ ਤੋਂ ਨਵੀਨਤਮ ਵਿਸੇ ਸਿੰਕ ਕਰਨ ਲਈ ਹੇਠਾਂ ਖਿੱਚੋ।';
+
+  @override
+  String get noLevelQuizzesYet => 'ਅਜੇ ਕੋਈ ਪੱਧਰ ਕੁਈਜ਼ ਨਹੀਂ';
+
+  @override
+  String get pullDownSyncLevels =>
+      'ਨਵੇਂ ਅੱਪਲੋਡ ਕੀਤੇ ਪੱਧਰ ਕੁਈਜ਼ ਦੀ ਜਾਂਚ ਲਈ ਹੇਠਾਂ ਖਿੱਚੋ।';
+
+  @override
+  String get resetProgress => 'ਤਰੱਕੀ ਰੀਸੈਟ ਕਰੋ';
+
+  @override
+  String get resetAllProgressQuestion => 'ਸਾਰੀ ਤਰੱਕੀ ਰੀਸੈਟ ਕਰੋ?';
+
+  @override
+  String get resetProgressWarning =>
+      'ਇਸ ਨਾਲ ਇਸ ਡਿਵਾਈਸ \'ਤੇ ਸੁਰੱਖਿਅਤ ਕੀਤੇ ਤੁਹਾਡੇ ਕੁਈਜ਼ ਸਕੋਰ ਮਿਟ ਜਾਣਗੇ। ਇਸ ਨੂੰ ਵਾਪس ਨਹੀਂ ਲਿਆ ਜਾ ਸਕਦਾ।';
+
+  @override
+  String get reset => 'ਰੀਸੈਟ';
 }

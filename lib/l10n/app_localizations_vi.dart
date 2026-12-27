@@ -266,4 +266,73 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get enterthepassword => 'Nhập mật khẩu';
+
+  @override
+  String get calculatingProgress => 'Đang tính toán tiến độ của bạn...';
+
+  @override
+  String get myProgress => 'Tiến độ của tôi';
+
+  @override
+  String get doneStatus => 'HOÀN TẤT';
+
+  @override
+  String get overallMastery => 'Độ thành thạo tổng thể';
+
+  @override
+  String get topicQuizzes => 'Trắc nghiệm chủ đề';
+
+  @override
+  String get levelQuizzes => 'Trắc nghiệm cấp độ';
+
+  @override
+  String get noLevelsYet => 'Chưa có cấp độ nào';
+
+  @override
+  String get avgBestScore => 'Điểm cao nhất trung bình';
+
+  @override
+  String get passMark => 'Điểm đạt: 70%';
+
+  @override
+  String get quizAttempts => 'Số lần làm bài';
+
+  @override
+  String get progressBreakdown => 'Phân tích tiến độ';
+
+  @override
+  String get liveSync => 'ĐỒNG BỘ TRỰC TIẾP';
+
+  @override
+  String get topicQuizzesWeight => 'Trắc nghiệm chủ đề (60%)';
+
+  @override
+  String get levelQuizzesWeight => 'Trắc nghiệm cấp độ (40%)';
+
+  @override
+  String get noTopicsLoadedYet => 'Chưa tải chủ đề nào';
+
+  @override
+  String get pullDownSyncTopics =>
+      'Kéo xuống để đồng bộ các chủ đề mới nhất từ Firebase.';
+
+  @override
+  String get noLevelQuizzesYet => 'Chưa có trắc nghiệm cấp độ nào';
+
+  @override
+  String get pullDownSyncLevels =>
+      'Kéo xuống để kiểm tra các trắc nghiệm cấp độ mới được tải lên.';
+
+  @override
+  String get resetProgress => 'Đặt lại tiến độ';
+
+  @override
+  String get resetAllProgressQuestion => 'Đặt lại toàn bộ tiến độ?';
+
+  @override
+  String get resetProgressWarning =>
+      'Thao tác này sẽ xóa điểm số trắc nghiệm đã lưu trên thiết bị này. Không thể hoàn tác.';
+
+  @override
+  String get reset => 'Đặt lại';
 }

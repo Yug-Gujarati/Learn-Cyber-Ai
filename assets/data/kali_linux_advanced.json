@@ -1,152 +1,12 @@
 {
-  "title": "Advanced Kali Linux & Custom Configuration",
+  "title": "Advanced Kali Linux, Labs, Kali Purple & Careers",
   "image": "",
   "key": "kaliLinuxAdvanced",
   "order": 11,
   "content": [
     {
       "type": "paragraph",
-      "text": "Advanced Kali Linux usage involves customizing the environment, scripting repetitive tasks, setting up professional penetration testing labs, and optimizing Kali for specific testing scenarios. This section covers advanced configuration techniques that elevate your efficiency as a security professional."
-    },
-    {
-      "type": "image",
-      "path": "introduction/154.png"
-    },
-    {
-      "type": "heading",
-      "text": "Bash Scripting for Security Automation"
-    },
-    {
-      "type": "paragraph",
-      "text": "Bash scripting allows you to automate repetitive tasks, combine multiple tools into a single workflow, and create custom security testing pipelines."
-    },
-    {
-      "type": "subheading",
-      "text": "Basic Bash Script Structure"
-    },
-    {
-      "type": "point",
-      "text": "#!/bin/bash — The shebang line specifies the script interpreter."
-    },
-    {
-      "type": "point",
-      "text": "Variables: target='192.168.1.1' — Assign values to variables."
-    },
-    {
-      "type": "point",
-      "text": "echo 'Scanning $target...' — Print output to terminal."
-    },
-    {
-      "type": "point",
-      "text": "if [ condition ]; then ... fi — Conditional logic."
-    },
-    {
-      "type": "point",
-      "text": "for ip in {1..254}; do ... done — Loop over a range."
-    },
-    {
-      "type": "point",
-      "text": "nmap -sV $1 — Use script arguments ($1 = first argument)."
-    },
-    {
-      "type": "subheading",
-      "text": "Example: Automated Recon Script"
-    },
-    {
-      "type": "paragraph",
-      "text": "A simple bash script that automates the information gathering phase: runs Nmap, theHarvester, and WhatWeb against a target domain and saves all results to a report folder."
-    },
-    {
-      "type": "point",
-      "text": "#!/bin/bash"
-    },
-    {
-      "type": "point",
-      "text": "target=$1 && mkdir -p recon_$target"
-    },
-    {
-      "type": "point",
-      "text": "nmap -sV -A $target -oN recon_$target/nmap.txt"
-    },
-    {
-      "type": "point",
-      "text": "theHarvester -d $target -b all -f recon_$target/harvester.html"
-    },
-    {
-      "type": "point",
-      "text": "whatweb $target > recon_$target/whatweb.txt"
-    },
-    {
-      "type": "point",
-      "text": "echo 'Recon complete! Results saved in recon_$target/'"
-    },
-    {
-      "type": "heading",
-      "text": "Kali Linux Customization"
-    },
-    {
-      "type": "subheading",
-      "text": "Changing Default Shell to ZSH"
-    },
-    {
-      "type": "paragraph",
-      "text": "Kali Linux uses ZSH as its default shell. ZSH with Oh-My-ZSH provides a powerful, customizable shell experience with themes, plugins, and autocompletion."
-    },
-    {
-      "type": "point",
-      "text": "sudo apt install zsh — Install ZSH if not present."
-    },
-    {
-      "type": "point",
-      "text": "sh -c '$(curl -fsSL https://raw.github.com/ohmyzsh/ohmyzsh/master/tools/install.sh)' — Install Oh-My-ZSH."
-    },
-    {
-      "type": "point",
-      "text": "nano ~/.zshrc — Edit ZSH configuration to change themes and add plugins."
-    },
-    {
-      "type": "point",
-      "text": "ZSH_THEME='agnoster' — Set a popular theme in .zshrc."
-    },
-    {
-      "type": "subheading",
-      "text": "Installing Additional Tools"
-    },
-    {
-      "type": "point",
-      "text": "sudo apt install kali-tools-top10 — Installs the top 10 most popular Kali tools."
-    },
-    {
-      "type": "point",
-      "text": "sudo apt install kali-tools-web — Installs all web application testing tools."
-    },
-    {
-      "type": "point",
-      "text": "sudo apt install kali-tools-wireless — Installs all wireless testing tools."
-    },
-    {
-      "type": "point",
-      "text": "sudo apt install kali-tools-forensics — Installs all digital forensics tools."
-    },
-    {
-      "type": "point",
-      "text": "sudo apt install kali-tools-reverse-engineering — Installs all RE tools."
-    },
-    {
-      "type": "subheading",
-      "text": "Setting Up Multiple Desktops"
-    },
-    {
-      "type": "point",
-      "text": "sudo apt install kali-desktop-gnome — Install GNOME desktop environment."
-    },
-    {
-      "type": "point",
-      "text": "sudo apt install kali-desktop-kde — Install KDE Plasma desktop environment."
-    },
-    {
-      "type": "point",
-      "text": "Switch between environments from the login screen."
+      "text": "Going from beginner to job-ready professional means turning Kali Linux into a reproducible, well-organized workstation: automating repetitive triage safely with Bash and Python, mastering terminal multiplexing, building isolated home labs, understanding defensive Kali Purple, and earning respected certifications."
     },
     {
       "type": "image",
@@ -154,135 +14,171 @@
     },
     {
       "type": "heading",
-      "text": "Setting Up a Penetration Testing Lab"
-    },
-    {
-      "type": "subheading",
-      "text": "Required VMs for a Home Lab"
-    },
-    {
-      "type": "point",
-      "text": "Kali Linux: Your attack machine."
-    },
-    {
-      "type": "point",
-      "text": "Metasploitable 2/3: Intentionally vulnerable Linux target. Download from SourceForge."
-    },
-    {
-      "type": "point",
-      "text": "DVWA: Damn Vulnerable Web Application for web testing practice."
-    },
-    {
-      "type": "point",
-      "text": "Windows 7/10 (unpatched): For testing Windows-specific exploits in a legal lab."
-    },
-    {
-      "type": "point",
-      "text": "VulnHub machines: Free vulnerable VMs at https://www.vulnhub.com"
-    },
-    {
-      "type": "subheading",
-      "text": "Network Setup for the Lab"
-    },
-    {
-      "type": "point",
-      "text": "Use a Host-Only network adapter in VirtualBox/VMware to isolate lab traffic."
-    },
-    {
-      "type": "point",
-      "text": "Assign static IPs to all VMs for consistency."
-    },
-    {
-      "type": "point",
-      "text": "Take snapshots before each test so you can revert vulnerable VMs to their original state."
-    },
-    {
-      "type": "heading",
-      "text": "Kali on the Go — NetHunter"
+      "text": "Terminal Productivity: tmux & ZSH Customization"
     },
     {
       "type": "paragraph",
-      "text": "Kali NetHunter is Kali Linux for Android devices. It transforms a compatible Android phone into a powerful penetration testing platform."
+      "text": "Professionals manage long-running scans, packet captures, notes, and logs simultaneously inside tmux (terminal multiplexer)—ensuring sessions stay alive even if an SSH connection drops."
     },
     {
       "type": "point",
-      "text": "Supports HID attacks (keyboard emulation for payload injection)."
+      "text": "tmux new -s lab  |  tmux ls  |  tmux attach -t lab: Create, list, and reattach named terminal sessions."
     },
     {
       "type": "point",
-      "text": "Supports Bluetooth and USB attacks."
+      "text": "Prefix Ctrl+B then: % (vertical split), \" (horizontal split), c (new window), d (detach session), Arrow keys (switch pane)."
     },
     {
       "type": "point",
-      "text": "Includes a full Kali chroot environment with common tools."
-    },
-    {
-      "type": "point",
-      "text": "Requires a rooted Android device with a compatible ROM."
+      "text": "ZSH Tuning: Customize ~/.zshrc with aliases, history timestamps, autosuggestions, and Oh My Zsh themes while keeping configs lightweight and version-controlled in Git."
     },
     {
       "type": "heading",
-      "text": "Staying Anonymous — Privacy Tools"
-    },
-    {
-      "type": "subheading",
-      "text": "ProxyChains"
+      "text": "Safe Automation with Bash & Python"
     },
     {
       "type": "paragraph",
-      "text": "ProxyChains routes your traffic through one or more proxy servers (SOCKS4, SOCKS5, HTTP), making it harder to trace your activity back to your real IP."
+      "text": "Writing clean scripts saves hours during authorized audits, log parsing, and continuous compliance checks. Follow defensive scripting hygiene: quote variables, validate inputs, use strict mode, and log outputs with timestamps."
     },
     {
       "type": "point",
-      "text": "sudo nano /etc/proxychains4.conf — Edit the ProxyChains configuration."
+      "text": "Safe Bash Header: #!/usr/bin/env bash  followed by  set -euo pipefail  (exits immediately on errors, unset variables, or failed pipes)."
     },
     {
       "type": "point",
-      "text": "Add proxy servers at the bottom: socks5 127.0.0.1 9050 (for Tor)"
+      "text": "Example Defensive Audit Pipeline: Create a timestamped report directory, save ip a, ss -tulnp, Lynis summary, and authorized Nmap XML output for diffing week-over-week changes."
     },
     {
       "type": "point",
-      "text": "proxychains nmap -sT 192.168.1.1 — Run Nmap through the proxy chain."
-    },
-    {
-      "type": "subheading",
-      "text": "Tor Integration"
-    },
-    {
-      "type": "point",
-      "text": "sudo apt install tor — Install Tor."
-    },
-    {
-      "type": "point",
-      "text": "sudo service tor start — Start the Tor service."
-    },
-    {
-      "type": "point",
-      "text": "Combine with ProxyChains for anonymous tool usage."
+      "text": "Python for Security Engineers: Standard libraries like json, csv, pathlib, ipaddress, and subprocess help parse scan XML/JSON reports, normalize IOCs, and integrate with ticketing or SIEM APIs."
     },
     {
       "type": "heading",
-      "text": "Certifications for Kali Linux Users"
+      "text": "Kali Purple (Defensive / Blue-Team Edition)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Introduced by OffSec, Kali Purple flips the script toward defensive security—providing a 'SOC-in-a-Box' reference architecture mapped directly to the NIST Cybersecurity Framework (Identify, Protect, Detect, Respond, Recover)."
     },
     {
       "type": "point",
-      "text": "OSCP (Offensive Security Certified Professional): The gold standard for penetration testers. Offered by Offensive Security (makers of Kali Linux)."
+      "text": "Includes curated open-source blue-team tooling concepts: Elastic / OpenSearch SIEM, Arkime (full packet capture), Suricata & Zeek (IDS/NDR), TheHive (incident case management), and Malcolm."
     },
     {
       "type": "point",
-      "text": "CEH (Certified Ethical Hacker): EC-Council certification covering hacking methodologies."
+      "text": "Ideal for practicing purple-team exercises: run an authorized lab check from standard Kali, then immediately inspect the resulting alert and PCAP inside Kali Purple!"
+    },
+    {
+      "type": "heading",
+      "text": "Specialized Kali Flavors: Undercover, Containers & NetHunter"
+    },
+    {
+      "type": "image",
+      "path": "introduction/154.png"
     },
     {
       "type": "point",
-      "text": "eJPT (eLearnSecurity Junior Penetration Tester): Beginner-friendly pentest certification."
+      "text": "Kali Undercover: Toggle via menu or command 'kali-undercover' to switch XFCE temporarily to a Windows-like desktop theme for discreet onsite security reviews."
     },
     {
       "type": "point",
-      "text": "CompTIA PenTest+: Vendor-neutral penetration testing certification."
+      "text": "Kali NetHunter: Mobile security platform for supported Android devices (NetHunter Rootless, Lite, and Pro/Full editions) providing a Kali chroot, terminal, and mobile auditing toolkit."
     },
     {
       "type": "point",
-      "text": "PNPT (Practical Network Penetration Tester): TCM Security's hands-on certification."
+      "text": "Kali Docker Containers: Spin up ephemeral, disposable security toolboxes per engagement without polluting your host system (docker run --rm -it kalilinux/kali-rolling bash)."
+    },
+    {
+      "type": "point",
+      "text": "Kali-Tweaks & Hardening: Run sudo kali-tweaks to manage metapackages, configure network proxy/repo mirrors, switch shell prompts, and toggle OpenSSL legacy protocols safely for lab testing."
+    },
+    {
+      "type": "heading",
+      "text": "Designing a Safe Home Security Lab"
+    },
+    {
+      "type": "point",
+      "text": "Hypervisor Isolation: Place Kali and intentionally vulnerable target VMs (Metasploitable, OWASP Juice Shop, DVWA, VulnHub, Windows/Linux AD lab) on a dedicated Host-Only or Internal Network—NEVER bridge vulnerable VMs directly to home Wi-Fi or the internet."
+    },
+    {
+      "type": "point",
+      "text": "Snapshots Before Every Test: Maintain a 'Clean Baseline' snapshot on every VM for instant rollbacks."
+    },
+    {
+      "type": "point",
+      "text": "Structured Note-Taking & Reporting: Use Obsidian, CherryTree, Joplin, or Markdown templates to record scope, methodology, evidence screenshots, CVSS/risk ratings, and clear remediation steps."
+    },
+    {
+      "type": "heading",
+      "text": "Privacy & Routing Tools (ProxyChains & SSH Tunneling Concepts)"
+    },
+    {
+      "type": "point",
+      "text": "ProxyChains (/etc/proxychains4.conf): Routes TCP traffic from CLI tools through configured SOCKS4/SOCKS5/HTTP proxies during authorized routed lab testing."
+    },
+    {
+      "type": "point",
+      "text": "SSH Port Forwarding (Local/Dynamic SOCKS): Encrypted tunneling mechanism widely used by system administrators and authorized assessors to reach private lab services securely without exposing raw ports publicly."
+    },
+    {
+      "type": "heading",
+      "text": "Industry Certifications & Career Roadmap"
+    },
+    {
+      "type": "point",
+      "text": "Beginner Foundations: CompTIA Security+, CompTIA Network+, ISC2 CC, TryHackMe Pre-Security / Jr Pentester."
+    },
+    {
+      "type": "point",
+      "text": "Hands-On Junior Pentest / Web: eJPT (INE), PNPT (TCM Security), PortSwigger BSCP (Burp Suite Certified Practitioner)."
+    },
+    {
+      "type": "point",
+      "text": "Flagship Offensive Certifications: OSCP (OffSec PEN-200 — created by the makers of Kali Linux), CompTIA PenTest+, OSWA (Web)."
+    },
+    {
+      "type": "point",
+      "text": "Defensive / SOC / DFIR Certifications: CompTIA CySA+, BTL1 (Blue Team Level 1), CCD (Certified CyberDefender), GIAC GCIH / GCFA."
+    },
+    {
+      "type": "heading",
+      "text": "Essential Power-User, Hardening & Tunneling Commands"
+    },
+    {
+      "type": "point",
+      "text": "ssh -L 8080:127.0.0.1:80 user@lab-host  — Local SSH port forward to access an internal lab web service securely."
+    },
+    {
+      "type": "point",
+      "text": "ssh -D 1080 user@lab-host  — Create a local encrypted SOCKS5 proxy for authorized routed lab testing."
+    },
+    {
+      "type": "point",
+      "text": "rsync -avz --progress ./reports/ user@backup:/srv/reports/  — Synchronize lab reports safely over SSH."
+    },
+    {
+      "type": "point",
+      "text": "crontab -l  |  systemctl list-timers  — Audit scheduled user cron jobs and systemd timers."
+    },
+    {
+      "type": "point",
+      "text": "sudo ufw status verbose  |  sudo nft list ruleset  — Review active host firewall rules on Linux systems."
+    },
+    {
+      "type": "point",
+      "text": "proxychains4 curl -s https://ifconfig.me  — Verify traffic routes cleanly through /etc/proxychains4.conf."
+    },
+    {
+      "type": "point",
+      "text": "kali-undercover  — Toggle Windows-like desktop appearance on/off cleanly."
+    },
+    {
+      "type": "point",
+      "text": "docker run --rm -it -v \"$PWD:/work\" kalilinux/kali-rolling bash  — Launch a disposable Kali container sharing your current folder."
+    },
+    {
+      "type": "point",
+      "text": "git init && git add .zshrc .tmux.conf && git commit -m 'dotfiles'  — Version-control your Kali workspace configuration."
     },
     {
       "type": "heading",
@@ -290,7 +186,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Mastering advanced Kali Linux configuration, bash scripting, and lab setup takes time and consistent practice. The key to becoming an expert is building a home lab, practicing on platforms like HackTheBox and TryHackMe, and working toward industry certifications. Always use your skills ethically and legally — the goal of cybersecurity is to protect, not to harm."
+      "text": "True mastery is measured not by memorizing hundreds of flags, but by strong Linux/networking fundamentals, clean note-taking, disciplined defensive thinking, and consistent hands-on practice inside safe, legal labs."
     }
   ]
 }

@@ -180,16 +180,17 @@ class AppLocalizationsTr extends AppLocalizations {
   String get startaconversation => 'Sohbet Başlat';
 
   @override
-  String get askmeanything => 'Ask me anything about cybersecurity!';
+  String get askmeanything =>
+      'Siber güvenlik hakkında bana her şeyi sorabilirsiniz!';
 
   @override
-  String get askaaboutcyber => 'Ask about cybersecurity...';
+  String get askaaboutcyber => 'Siber güvenlik hakkında sor...';
 
   @override
-  String get dailycyber => 'Daily Cyber Update';
+  String get dailycyber => 'Günlük Siber Güncelleme';
 
   @override
-  String get bookmarks => 'Bookmarks';
+  String get bookmarks => 'Yer İşaretleri';
 
   @override
   String get exitquiz => 'Quizden Çık';
@@ -269,4 +270,73 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get enterthepassword => 'Şifreyi girin';
+
+  @override
+  String get calculatingProgress => 'İlerlemeniz hesaplanıyor...';
+
+  @override
+  String get myProgress => 'İlerlemem';
+
+  @override
+  String get doneStatus => 'BİTTİ';
+
+  @override
+  String get overallMastery => 'Genel Uzmanlık';
+
+  @override
+  String get topicQuizzes => 'Konu Testleri';
+
+  @override
+  String get levelQuizzes => 'Seviye Testleri';
+
+  @override
+  String get noLevelsYet => 'Henüz seviye yok';
+
+  @override
+  String get avgBestScore => 'Ortalama En İyi Skor';
+
+  @override
+  String get passMark => 'Geçme Notu: %70';
+
+  @override
+  String get quizAttempts => 'Test Denemeleri';
+
+  @override
+  String get progressBreakdown => 'İlerleme Dağılımı';
+
+  @override
+  String get liveSync => 'CANLI SENKRONİZASYON';
+
+  @override
+  String get topicQuizzesWeight => 'Konu Testleri (%60)';
+
+  @override
+  String get levelQuizzesWeight => 'Seviye Testleri (%40)';
+
+  @override
+  String get noTopicsLoadedYet => 'Henüz Konu Yüklenmedi';
+
+  @override
+  String get pullDownSyncTopics =>
+      'Firebase\'den en son konuları senkronize etmek için aşağı çekin.';
+
+  @override
+  String get noLevelQuizzesYet => 'Henüz Seviye Testi Yok';
+
+  @override
+  String get pullDownSyncLevels =>
+      'Yeni yüklenen seviye testlerini kontrol etmek için aşağı çekin.';
+
+  @override
+  String get resetProgress => 'İlerlemeyi Sıfırla';
+
+  @override
+  String get resetAllProgressQuestion => 'Tüm İlerleme Sıfırlansın mı?';
+
+  @override
+  String get resetProgressWarning =>
+      'Bu, bu cihazdaki kayıtlı test skorlarınızı silecek. Bu işlem geri alınamaz.';
+
+  @override
+  String get reset => 'Sıfırla';
 }

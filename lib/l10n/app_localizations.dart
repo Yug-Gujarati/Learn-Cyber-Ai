@@ -633,6 +633,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Enter the password'**
   String get enterthepassword;
+
+  /// No description provided for @calculatingProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculating your progress...'**
+  String get calculatingProgress;
+
+  /// No description provided for @myProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'My Progress'**
+  String get myProgress;
+
+  /// No description provided for @doneStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'DONE'**
+  String get doneStatus;
+
+  /// No description provided for @overallMastery.
+  ///
+  /// In en, this message translates to:
+  /// **'Overall Mastery'**
+  String get overallMastery;
+
+  /// No description provided for @topicQuizzes.
+  ///
+  /// In en, this message translates to:
+  /// **'Topic Quizzes'**
+  String get topicQuizzes;
+
+  /// No description provided for @levelQuizzes.
+  ///
+  /// In en, this message translates to:
+  /// **'Level Quizzes'**
+  String get levelQuizzes;
+
+  /// No description provided for @noLevelsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No levels yet'**
+  String get noLevelsYet;
+
+  /// No description provided for @avgBestScore.
+  ///
+  /// In en, this message translates to:
+  /// **'Avg Best Score'**
+  String get avgBestScore;
+
+  /// No description provided for @passMark.
+  ///
+  /// In en, this message translates to:
+  /// **'Pass mark: 70%'**
+  String get passMark;
+
+  /// No description provided for @quizAttempts.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiz Attempts'**
+  String get quizAttempts;
+
+  /// No description provided for @progressBreakdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress Breakdown'**
+  String get progressBreakdown;
+
+  /// No description provided for @liveSync.
+  ///
+  /// In en, this message translates to:
+  /// **'LIVE SYNC'**
+  String get liveSync;
+
+  /// No description provided for @topicQuizzesWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Topic Quizzes (60%)'**
+  String get topicQuizzesWeight;
+
+  /// No description provided for @levelQuizzesWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Level Quizzes (40%)'**
+  String get levelQuizzesWeight;
+
+  /// No description provided for @noTopicsLoadedYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No Topics Loaded Yet'**
+  String get noTopicsLoadedYet;
+
+  /// No description provided for @pullDownSyncTopics.
+  ///
+  /// In en, this message translates to:
+  /// **'Pull down to sync the latest topics from Firebase.'**
+  String get pullDownSyncTopics;
+
+  /// No description provided for @noLevelQuizzesYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No Level Quizzes Yet'**
+  String get noLevelQuizzesYet;
+
+  /// No description provided for @pullDownSyncLevels.
+  ///
+  /// In en, this message translates to:
+  /// **'Pull down to check for newly uploaded level quizzes.'**
+  String get pullDownSyncLevels;
+
+  /// No description provided for @resetProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset Progress'**
+  String get resetProgress;
+
+  /// No description provided for @resetAllProgressQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset All Progress?'**
+  String get resetAllProgressQuestion;
+
+  /// No description provided for @resetProgressWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'This will clear your saved topic quiz and level quiz scores on this device. This action cannot be undone.'**
+  String get resetProgressWarning;
+
+  /// No description provided for @reset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get reset;
 }
 
 class _AppLocalizationsDelegate

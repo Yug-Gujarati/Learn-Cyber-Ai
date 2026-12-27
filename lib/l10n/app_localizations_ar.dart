@@ -266,4 +266,73 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get enterthepassword => 'أدخل كلمة المرور';
+
+  @override
+  String get calculatingProgress => 'جاري حساب تقدمك...';
+
+  @override
+  String get myProgress => 'تقدمي';
+
+  @override
+  String get doneStatus => 'تم';
+
+  @override
+  String get overallMastery => 'التقييم العام';
+
+  @override
+  String get topicQuizzes => 'اختبارات المواضيع';
+
+  @override
+  String get levelQuizzes => 'اختبارات المستويات';
+
+  @override
+  String get noLevelsYet => 'لا توجد مستويات بعد';
+
+  @override
+  String get avgBestScore => 'متوسط أفضل نتيجة';
+
+  @override
+  String get passMark => 'درجة النجاح: 70%';
+
+  @override
+  String get quizAttempts => 'محاولات الاختبار';
+
+  @override
+  String get progressBreakdown => 'تفصيل التقدم';
+
+  @override
+  String get liveSync => 'مزامنة مباشرة';
+
+  @override
+  String get topicQuizzesWeight => 'اختبارات المواضيع (60%)';
+
+  @override
+  String get levelQuizzesWeight => 'اختبارات المستويات (40%)';
+
+  @override
+  String get noTopicsLoadedYet => 'لم يتم تحميل أي مواضيع بعد';
+
+  @override
+  String get pullDownSyncTopics =>
+      'اسحب للأسفل لمزامنة أحدث المواضيع من فايربيس.';
+
+  @override
+  String get noLevelQuizzesYet => 'لا توجد اختبارات مستويات بعد';
+
+  @override
+  String get pullDownSyncLevels =>
+      'اسحب للأسفل للتحقق من اختبارات المستويات المضافة حديثاً.';
+
+  @override
+  String get resetProgress => 'إعادة تعيين التقدم';
+
+  @override
+  String get resetAllProgressQuestion => 'إعادة تعيين كل التقدم؟';
+
+  @override
+  String get resetProgressWarning =>
+      'سيؤدي هذا إلى مسح نتائج اختبارات المواضيع والمستويات المحفوظة على هذا الجهاز. لا يمكن التراجع عن هذا الإجراء.';
+
+  @override
+  String get reset => 'إعادة تعيين';
 }

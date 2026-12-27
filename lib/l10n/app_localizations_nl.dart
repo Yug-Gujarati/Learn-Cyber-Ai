@@ -268,4 +268,73 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get enterthepassword => 'Voer het wachtwoord in';
+
+  @override
+  String get calculatingProgress => 'Voortgang berekenen...';
+
+  @override
+  String get myProgress => 'Mijn Voortgang';
+
+  @override
+  String get doneStatus => 'KLAAR';
+
+  @override
+  String get overallMastery => 'Algemene Beheersing';
+
+  @override
+  String get topicQuizzes => 'Onderwerp-Quizzen';
+
+  @override
+  String get levelQuizzes => 'Level-Quizzen';
+
+  @override
+  String get noLevelsYet => 'Nog geen levels';
+
+  @override
+  String get avgBestScore => 'Gem. Beste Score';
+
+  @override
+  String get passMark => 'Slagingsgrens: 70%';
+
+  @override
+  String get quizAttempts => 'Quizpogingen';
+
+  @override
+  String get progressBreakdown => 'Voortgangsoverzicht';
+
+  @override
+  String get liveSync => 'LIVE SYNC';
+
+  @override
+  String get topicQuizzesWeight => 'Onderwerp-Quizzen (60%)';
+
+  @override
+  String get levelQuizzesWeight => 'Level-Quizzen (40%)';
+
+  @override
+  String get noTopicsLoadedYet => 'Nog geen onderwerpen geladen';
+
+  @override
+  String get pullDownSyncTopics =>
+      'Trek omlaag om de nieuwste onderwerpen te synchroniseren vanuit Firebase.';
+
+  @override
+  String get noLevelQuizzesYet => 'Nog geen level-quizzen';
+
+  @override
+  String get pullDownSyncLevels =>
+      'Trek omlaag om te controleren op nieuw geüploade level-quizzen.';
+
+  @override
+  String get resetProgress => 'Voortgang resetten';
+
+  @override
+  String get resetAllProgressQuestion => 'Alle voortgang resetten?';
+
+  @override
+  String get resetProgressWarning =>
+      'Dit wist je opgeslagen quizscores op dit apparaat. Dit kan niet ongedaan worden gemaakt.';
+
+  @override
+  String get reset => 'Resetten';
 }

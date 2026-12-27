@@ -261,4 +261,71 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get enterthepassword => 'パスワードを入力';
+
+  @override
+  String get calculatingProgress => '進捗を計算中...';
+
+  @override
+  String get myProgress => 'マイ進捗';
+
+  @override
+  String get doneStatus => '完了';
+
+  @override
+  String get overallMastery => '総合習熟度';
+
+  @override
+  String get topicQuizzes => 'トピッククイズ';
+
+  @override
+  String get levelQuizzes => 'レベルクイズ';
+
+  @override
+  String get noLevelsYet => 'レベルはまだありません';
+
+  @override
+  String get avgBestScore => '平均ベストスコア';
+
+  @override
+  String get passMark => '合格点: 70%';
+
+  @override
+  String get quizAttempts => 'クイズ挑戦回数';
+
+  @override
+  String get progressBreakdown => '進捗の内訳';
+
+  @override
+  String get liveSync => 'ライブ同期';
+
+  @override
+  String get topicQuizzesWeight => 'トピッククイズ (60%)';
+
+  @override
+  String get levelQuizzesWeight => 'レベルクイズ (40%)';
+
+  @override
+  String get noTopicsLoadedYet => 'トピックが読み込まれていません';
+
+  @override
+  String get pullDownSyncTopics => '下にスワイプしてFirebaseから最新のトピックを同期します。';
+
+  @override
+  String get noLevelQuizzesYet => 'レベルクイズはまだありません';
+
+  @override
+  String get pullDownSyncLevels => '下にスワイプして新しくアップロードされたレベルクイズを確認します。';
+
+  @override
+  String get resetProgress => '進捗をリセット';
+
+  @override
+  String get resetAllProgressQuestion => 'すべての進捗をリセットしますか？';
+
+  @override
+  String get resetProgressWarning =>
+      'このデバイスに保存されているクイズのスコアが消去されます。この操作は元に戻せません。';
+
+  @override
+  String get reset => 'リセット';
 }

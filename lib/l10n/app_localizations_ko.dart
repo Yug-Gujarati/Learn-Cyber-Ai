@@ -262,4 +262,71 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get enterthepassword => '비밀번호 입력';
+
+  @override
+  String get calculatingProgress => '진행 상황 계산 중...';
+
+  @override
+  String get myProgress => '내 진행 상황';
+
+  @override
+  String get doneStatus => '완료';
+
+  @override
+  String get overallMastery => '전체 숙달도';
+
+  @override
+  String get topicQuizzes => '주제 퀴즈';
+
+  @override
+  String get levelQuizzes => '레벨 퀴즈';
+
+  @override
+  String get noLevelsYet => '아직 레벨이 없습니다';
+
+  @override
+  String get avgBestScore => '평균 최고 점수';
+
+  @override
+  String get passMark => '합격 기준: 70%';
+
+  @override
+  String get quizAttempts => '퀴즈 시도 횟수';
+
+  @override
+  String get progressBreakdown => '진행 상황 분석';
+
+  @override
+  String get liveSync => '실시간 동기화';
+
+  @override
+  String get topicQuizzesWeight => '주제 퀴즈 (60%)';
+
+  @override
+  String get levelQuizzesWeight => '레벨 퀴즈 (40%)';
+
+  @override
+  String get noTopicsLoadedYet => '로드된 주제가 없습니다';
+
+  @override
+  String get pullDownSyncTopics => '아래로 당겨서 Firebase에서 최신 주제를 동기화하세요.';
+
+  @override
+  String get noLevelQuizzesYet => '아직 레벨 퀴즈가 없습니다';
+
+  @override
+  String get pullDownSyncLevels => '아래로 당겨서 새로 업로드된 레벨 퀴즈를 확인하세요.';
+
+  @override
+  String get resetProgress => '진행 상황 초기화';
+
+  @override
+  String get resetAllProgressQuestion => '모든 진행 상황을 초기화하시겠습니까?';
+
+  @override
+  String get resetProgressWarning =>
+      '이 기기에 저장된 퀴즈 점수가 삭제됩니다. 이 작업은 되돌릴 수 없습니다.';
+
+  @override
+  String get reset => '초기화';
 }

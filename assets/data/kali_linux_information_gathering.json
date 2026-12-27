@@ -1,0 +1,224 @@
+{
+  "title": "Information Gathering & Reconnaissance",
+  "image": "",
+  "key": "kaliLinuxInformationGathering",
+  "order": 4,
+  "content": [
+    {
+      "type": "paragraph",
+      "text": "Information Gathering—also called Reconnaissance (Recon) or Footprinting—is the foundational phase of any authorized security assessment. Before testing defenses, security teams map an organization's publicly exposed attack surface to understand assets, domains, technologies, and unintended data leaks."
+    },
+    {
+      "type": "image",
+      "path": "introduction/141.png"
+    },
+    {
+      "type": "heading",
+      "text": "Passive vs Active Reconnaissance"
+    },
+    {
+      "type": "subheading",
+      "text": "Passive Reconnaissance (OSINT)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Passive recon collects publicly available data from third-party sources without sending packets directly to the target infrastructure. It produces zero direct traffic against target servers and helps organizations audit their public footprint safely."
+    },
+    {
+      "type": "point",
+      "text": "Examples: WHOIS lookups, Certificate Transparency logs, public DNS records, job postings, code repositories, archived web pages, and threat-intelligence search engines."
+    },
+    {
+      "type": "subheading",
+      "text": "Active Reconnaissance"
+    },
+    {
+      "type": "paragraph",
+      "text": "Active recon interacts directly with the target network or web server (e.g., port scanning, DNS zone transfer checks, HTTP header grabbing, crawling). It requires explicit written authorization within the agreed Rules of Engagement."
+    },
+    {
+      "type": "heading",
+      "text": "Domain, DNS & Certificate Intelligence"
+    },
+    {
+      "type": "point",
+      "text": "WHOIS: Reveals registrar, domain age, administrative contacts (often privacy-redacted under GDPR), and authoritative nameservers."
+    },
+    {
+      "type": "point",
+      "text": "dig / nslookup / host: Query A, AAAA, MX (mail servers), TXT (SPF/DMARC/verification tokens), NS, and CNAME records."
+    },
+    {
+      "type": "point",
+      "text": "dnsrecon / dnsenum: Automate authorized DNS record auditing and check for misconfigurations such as unintended zone transfers (AXFR)."
+    },
+    {
+      "type": "point",
+      "text": "Certificate Transparency (CT) Logs (e.g., crt.sh): Every publicly trusted TLS certificate issued is logged publicly—helping defenders discover forgotten staging or shadow subdomains."
+    },
+    {
+      "type": "heading",
+      "text": "OSINT & Asset Discovery Tools in Kali Linux"
+    },
+    {
+      "type": "subheading",
+      "text": "Maltego"
+    },
+    {
+      "type": "paragraph",
+      "text": "A visual link-analysis platform that maps relationships between domains, IP blocks, ASNs, email addresses, and infrastructure using automated data connectors called Transforms. Ideal for executive reporting and visualizing complex attack surfaces."
+    },
+    {
+      "type": "subheading",
+      "text": "theHarvester"
+    },
+    {
+      "type": "paragraph",
+      "text": "Command-line OSINT utility that aggregates public email addresses, subdomains, virtual hosts, and IP ranges from search engines and public APIs for a given domain."
+    },
+    {
+      "type": "point",
+      "text": "Install/check in Kali: sudo apt install theharvester  |  Typical syntax: theHarvester -d example.com -b crtsh,duckduckgo"
+    },
+    {
+      "type": "subheading",
+      "text": "OWASP Amass"
+    },
+    {
+      "type": "paragraph",
+      "text": "Industry-standard External Attack Surface Management (EASM) tool for in-depth subdomain discovery, ASN mapping, and continuous asset inventory using passive feeds and authorized active checks."
+    },
+    {
+      "type": "subheading",
+      "text": "Recon-ng & SpiderFoot"
+    },
+    {
+      "type": "point",
+      "text": "Recon-ng: Modular Python-based OSINT framework with a Metasploit-like workspace console, API key integration, and structured database storage."
+    },
+    {
+      "type": "point",
+      "text": "SpiderFoot: Automated OSINT scanner with a web GUI that correlates 200+ public threat-intel and footprinting modules across domains, IPs, and emails."
+    },
+    {
+      "type": "heading",
+      "text": "Web Technology & Metadata Profiling"
+    },
+    {
+      "type": "point",
+      "text": "WhatWeb: Fingerprints CMS platforms (WordPress, Drupal), web servers (Apache, Nginx), JavaScript frameworks, and analytics tags from HTTP responses."
+    },
+    {
+      "type": "point",
+      "text": "Wappalyzer / BuiltWith: Browser extensions for passive technology-stack identification during web audits."
+    },
+    {
+      "type": "point",
+      "text": "ExifTool: Audits metadata inside publicly posted PDFs, Office files, and images (software versions, author names, GPS tags) to prevent accidental information disclosure."
+    },
+    {
+      "type": "point",
+      "text": "Shodan & Censys: Internet-wide asset search engines showing exposed services and banner configurations—frequently used by blue teams to catch accidentally public databases or admin panels."
+    },
+    {
+      "type": "heading",
+      "text": "Search Engine Auditing (Google Dorking Concepts)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Security teams audit search engine indexes to confirm sensitive internal files, logs, or admin portals are not accidentally indexed publicly."
+    },
+    {
+      "type": "point",
+      "text": "site:example.com — Scope results to a single authorized domain."
+    },
+    {
+      "type": "point",
+      "text": "filetype:pdf site:example.com — Review publicly indexed documents for sensitive metadata or leaked internal policies."
+    },
+    {
+      "type": "point",
+      "text": "intitle:\"index of\" site:example.com — Check for unintended open directory listings."
+    },
+    {
+      "type": "point",
+      "text": "inurl:admin site:example.com — Confirm administrative interfaces are not needlessly exposed to the public internet."
+    },
+    {
+      "type": "heading",
+      "text": "Defensive Countermeasures (Reducing Attack Surface)"
+    },
+    {
+      "type": "point",
+      "text": "Maintain an up-to-date asset inventory and run periodic EASM scans (Amass/CT monitoring) to detect shadow IT early."
+    },
+    {
+      "type": "point",
+      "text": "Strip sensitive server version headers (Server, X-Powered-By) and disable directory listing."
+    },
+    {
+      "type": "point",
+      "text": "Restrict DNS zone transfers (AXFR) strictly to authorized secondary nameservers."
+    },
+    {
+      "type": "point",
+      "text": "Scrub document metadata before publishing files externally and monitor public Git repos for accidentally committed secrets."
+    },
+    {
+      "type": "heading",
+      "text": "Practical OSINT & Recon Command Cheat Sheet"
+    },
+    {
+      "type": "image",
+      "path": "introduction/163.png"
+    },
+    {
+      "type": "point",
+      "text": "whois example.com  — Query domain registrar, creation date, and nameservers."
+    },
+    {
+      "type": "point",
+      "text": "dig example.com A AAAA MX TXT NS +short  — Retrieve core DNS records cleanly."
+    },
+    {
+      "type": "point",
+      "text": "host -t mx example.com  — Quick mail-server DNS lookup."
+    },
+    {
+      "type": "point",
+      "text": "curl -s 'https://crt.sh/?q=%25.example.com&output=json' | jq -r '.[].name_value' | sort -u  — Passive subdomain audit from Certificate Transparency logs."
+    },
+    {
+      "type": "point",
+      "text": "amass enum -passive -d example.com  — Passive subdomain enumeration for External Attack Surface Management."
+    },
+    {
+      "type": "point",
+      "text": "dnsrecon -d example.com -t std  — Standard authorized DNS record enumeration."
+    },
+    {
+      "type": "point",
+      "text": "theHarvester -d example.com -b crtsh,duckduckgo -l 200  — Collect public hosts and email references."
+    },
+    {
+      "type": "point",
+      "text": "whatweb -a 1 https://example.com  — Lightweight HTTP stack and CMS fingerprinting."
+    },
+    {
+      "type": "point",
+      "text": "exiftool document.pdf  — Check public files for unintended author/software/GPS metadata leaks."
+    },
+    {
+      "type": "point",
+      "text": "spiderfoot -l 127.0.0.1:5001  — Launch the local SpiderFoot web dashboard."
+    },
+    {
+      "type": "heading",
+      "text": "Conclusion"
+    },
+    {
+      "type": "paragraph",
+      "text": "Thorough reconnaissance gives both red and blue teams accurate visibility into what is publicly visible. Combining passive OSINT tools like Maltego, Amass, theHarvester, and CT logs helps organizations close unintended exposure long before attackers find it."
+    }
+  ]
+}

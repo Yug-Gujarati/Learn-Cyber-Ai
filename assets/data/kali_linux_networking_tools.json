@@ -1,0 +1,244 @@
+{
+  "title": "Kali Linux Networking Tools & Traffic Analysis",
+  "image": "",
+  "key": "kaliLinuxNetworkingTools",
+  "order": 3,
+  "content": [
+    {
+      "type": "paragraph",
+      "text": "Strong networking fundamentals separate average tool operators from capable security engineers. Kali Linux ships with industry-standard utilities for interface management, host discovery, port scanning, DNS diagnostics, raw socket inspection, and deep packet analysis."
+    },
+    {
+      "type": "image",
+      "path": "introduction/160.png"
+    },
+    {
+      "type": "heading",
+      "text": "Modern Network Configuration Commands"
+    },
+    {
+      "type": "paragraph",
+      "text": "Legacy net-tools commands (ifconfig, netstat, route) are deprecated on modern Linux in favor of iproute2 (ip, ss). Always learn the modern tools first."
+    },
+    {
+      "type": "point",
+      "text": "ip a  (or ip addr show): Display IP addresses, subnets, and interface states (eth0, wlan0, tun0)."
+    },
+    {
+      "type": "point",
+      "text": "ip route show: Display kernel routing table and default gateway."
+    },
+    {
+      "type": "point",
+      "text": "ip neigh: Show ARP/neighbor cache mapping IP addresses to MAC addresses on the LAN."
+    },
+    {
+      "type": "point",
+      "text": "sudo ip link set eth0 up|down: Enable or disable a network interface."
+    },
+    {
+      "type": "point",
+      "text": "nmcli dev status  |  nmcli con show: Inspect and configure NetworkManager connections."
+    },
+    {
+      "type": "point",
+      "text": "ss -tulnp: Modern replacement for netstat — shows TCP/UDP listening sockets, PIDs, and process names."
+    },
+    {
+      "type": "point",
+      "text": "iw dev: Inspect wireless interfaces, modes, and supported bands (modern replacement for iwconfig)."
+    },
+    {
+      "type": "heading",
+      "text": "DNS, Connectivity & Troubleshooting Utilities"
+    },
+    {
+      "type": "point",
+      "text": "ping -c 4 host: Verify ICMP reachability and measure latency/packet loss."
+    },
+    {
+      "type": "point",
+      "text": "traceroute host  |  mtr host: Trace hop-by-hop routing path and detect loss or congestion."
+    },
+    {
+      "type": "point",
+      "text": "dig example.com A|MX|TXT|NS +short: Detailed DNS record querying (+trace shows full delegation path)."
+    },
+    {
+      "type": "point",
+      "text": "dig -x 8.8.8.8: Reverse DNS (PTR) lookup."
+    },
+    {
+      "type": "point",
+      "text": "whois example.com: Inspect domain registrar, creation dates, and nameservers."
+    },
+    {
+      "type": "point",
+      "text": "curl -sI https://example.com: Inspect HTTP response status and security headers without downloading body."
+    },
+    {
+      "type": "point",
+      "text": "nc -vz target 80  (Netcat): Quickly test TCP port reachability and inspect service banners."
+    },
+    {
+      "type": "heading",
+      "text": "Nmap — Network Mapper (Authorized Discovery)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Nmap is the gold standard for network discovery and service inventory. Run Nmap only against lab networks or explicitly authorized scopes—aggressive scans can trigger IDS alerts or disrupt fragile embedded devices."
+    },
+    {
+      "type": "image",
+      "path": "introduction/138.png"
+    },
+    {
+      "type": "subheading",
+      "text": "Core Scan Types & Flags"
+    },
+    {
+      "type": "point",
+      "text": "nmap -sn 192.168.1.0/24: Host discovery (ping/ARP sweep) without port scanning."
+    },
+    {
+      "type": "point",
+      "text": "nmap -sS target: TCP SYN (half-open) scan; fast and requires root/sudo privileges."
+    },
+    {
+      "type": "point",
+      "text": "nmap -sT target: Full TCP connect scan; uses OS sockets, works without root privileges."
+    },
+    {
+      "type": "point",
+      "text": "nmap -sU --top-ports 100 target: UDP scan for common services like DNS (53), SNMP (161), NTP (123)."
+    },
+    {
+      "type": "point",
+      "text": "nmap -sV target: Service & version detection (banner/probe fingerprinting)."
+    },
+    {
+      "type": "point",
+      "text": "nmap -O target: TCP/IP stack OS fingerprinting."
+    },
+    {
+      "type": "point",
+      "text": "nmap -sC -sV -p- target: Run default NSE scripts + version detection across all 65,535 TCP ports."
+    },
+    {
+      "type": "point",
+      "text": "nmap -Pn target: Treat host as online even if ICMP ping is blocked by a firewall."
+    },
+    {
+      "type": "point",
+      "text": "nmap -T3 target: Timing templates range from -T0 (paranoid) to -T5 (insane); -T3 is balanced, -T4 is faster on reliable LANs."
+    },
+    {
+      "type": "point",
+      "text": "nmap -oA scan_results target: Save output simultaneously in Normal (.nmap), XML (.xml), and Grepable (.gnmap) formats for reporting."
+    },
+    {
+      "type": "subheading",
+      "text": "Understanding Port States"
+    },
+    {
+      "type": "point",
+      "text": "open: An application is actively accepting connections on this port."
+    },
+    {
+      "type": "point",
+      "text": "closed: Host responded (e.g., TCP RST), confirming it is up, but no service is listening."
+    },
+    {
+      "type": "point",
+      "text": "filtered: A firewall or packet filter is dropping/blocking probes so Nmap cannot determine open vs closed."
+    },
+    {
+      "type": "image",
+      "path": "introduction/140.png"
+    },
+    {
+      "type": "heading",
+      "text": "ARP Discovery & High-Speed Scanners"
+    },
+    {
+      "type": "point",
+      "text": "arp-scan --localnet  |  sudo netdiscover -r 192.168.1.0/24: Fast Layer-2 ARP discovery on local subnets (finds hosts that ignore ICMP)."
+    },
+    {
+      "type": "point",
+      "text": "Masscan: Asynchronous scanner for very large authorized IP ranges. Use --rate responsibly so you never saturate links or drop packets."
+    },
+    {
+      "type": "heading",
+      "text": "Packet Capture & Protocol Analysis"
+    },
+    {
+      "type": "subheading",
+      "text": "Wireshark (GUI Deep Inspection)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Wireshark captures and dissects hundreds of protocols visually. Avoid running Wireshark as root directly; Kali adds users to the wireshark group or uses dumpcap with minimal capabilities."
+    },
+    {
+      "type": "image",
+      "path": "introduction/139.png"
+    },
+    {
+      "type": "point",
+      "text": "Common Display Filters: ip.addr == 10.0.0.5  |  tcp.port == 443  |  http.request.method == \"POST\"  |  dns.qry.name contains \"example\""
+    },
+    {
+      "type": "point",
+      "text": "Troubleshooting Filters: tcp.flags.syn == 1 && tcp.flags.ack == 0  |  tcp.analysis.retransmission"
+    },
+    {
+      "type": "point",
+      "text": "Follow Stream: Right-click any packet -> Follow -> TCP/TLS/HTTP Stream to reconstruct the conversation."
+    },
+    {
+      "type": "point",
+      "text": "Statistics Menu: Use Conversations, Endpoints, Protocol Hierarchy, and I/O Graphs to spot anomalies quickly."
+    },
+    {
+      "type": "subheading",
+      "text": "Tcpdump & Tshark (CLI Capture & Analysis)"
+    },
+    {
+      "type": "point",
+      "text": "sudo tcpdump -i eth0 -n 'port 53' -w dns.pcap: Capture DNS packets cleanly without hostname lookups and save to PCAP."
+    },
+    {
+      "type": "point",
+      "text": "tcpdump -r dns.pcap -nn: Read saved PCAP file offline with numeric IPs and ports."
+    },
+    {
+      "type": "point",
+      "text": "tshark -r traffic.pcap -Y 'http' -T fields -e ip.src -e http.host -e http.request.uri: Extract structured fields for scripts and triage."
+    },
+    {
+      "type": "heading",
+      "text": "Defensive Network Hardening Takeaways"
+    },
+    {
+      "type": "point",
+      "text": "Close unnecessary listening ports and validate exposed services regularly using authorized Nmap + ss baselines."
+    },
+    {
+      "type": "point",
+      "text": "Segment networks into VLANs/DMZs and apply least-privilege firewall rules (nftables/ufw/SG)."
+    },
+    {
+      "type": "point",
+      "text": "Monitor east-west and north-south traffic anomalies with IDS/NDR platforms such as Suricata or Zeek."
+    },
+    {
+      "type": "heading",
+      "text": "Conclusion"
+    },
+    {
+      "type": "paragraph",
+      "text": "Combining iproute2, dig, Nmap, Wireshark, tcpdump, and tshark gives you full visibility from Layer 2 ARP up to Layer 7 application payloads. Practice capturing and reading your own home-lab traffic—especially TCP handshakes, DNS queries, and TLS negotiations."
+    }
+  ]
+}

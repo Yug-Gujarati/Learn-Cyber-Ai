@@ -1,0 +1,141 @@
+{
+  "title": "Session Layer in OSI Model",
+  "content": [
+    {
+      "type": "heading",
+      "text": "Session Layer in OSI Model"
+    },
+    {
+      "type": "paragraph",
+      "text": "The Session Layer is the 5th layer of the OSI (Open Systems Interconnection) model. It manages and controls dialogues (sessions) between computers by establishing, coordinating, and terminating communication between applications on different devices, ensuring smooth and organized data exchange."
+    },
+    {
+      "type": "image",
+      "path": "introduction/39.png"
+    },
+    {
+      "type": "subheading",
+      "text": "Role of the Session Layer"
+    },
+    {
+      "type": "paragraph",
+      "text": "The Session Layer ensures that two communicating devices can establish a meaningful dialogue, exchange data in an organized manner, and properly close the session when communication is complete."
+    },
+    {
+      "type": "point",
+      "text": "Provides mechanisms for session setup, management, and termination."
+    },
+    {
+      "type": "point",
+      "text": "Ensures communication remains synchronized and reliable during long or complex data transfers."
+    },
+    {
+      "type": "point",
+      "text": "Handles dialogue control by deciding which device can send or receive data at a given time."
+    },
+    {
+      "type": "paragraph",
+      "text": "Note: In modern TCP/IP networks, some Session Layer functions such as session release and dialogue control are handled by the Transport Layer or Application Layer, reducing the independent role of the Session Layer."
+    },
+    {
+      "type": "subheading",
+      "text": "Key Functions of the Session Layer"
+    },
+    {
+      "type": "point",
+      "text": "Session Establishment: Initiates and negotiates communication parameters such as authentication and duplex mode."
+    },
+    {
+      "type": "point",
+      "text": "Communication Synchronization: Maintains proper order of data streams using checkpoints."
+    },
+    {
+      "type": "point",
+      "text": "Activity and Dialog Management: Controls turns, prevents collisions, and avoids data duplication."
+    },
+    {
+      "type": "point",
+      "text": "Resynchronization and Recovery: Recovers from failures using synchronization points."
+    },
+    {
+      "type": "point",
+      "text": "Session Termination: Gracefully ends communication after all data has been exchanged."
+    },
+    {
+      "type": "subheading",
+      "text": "Working of the Session Layer"
+    },
+    {
+      "type": "image",
+      "path": "introduction/40.png"
+    },
+    {
+      "type": "point",
+      "text": "Establishes and negotiates session parameters such as authentication and duplex mode."
+    },
+    {
+      "type": "point",
+      "text": "Manages token-based dialogue control to avoid data collisions."
+    },
+    {
+      "type": "point",
+      "text": "Inserts synchronization checkpoints to support recovery from failures."
+    },
+    {
+      "type": "point",
+      "text": "Ensures data integrity by minimizing duplication or message loss."
+    },
+    {
+      "type": "point",
+      "text": "Gracefully terminates sessions after confirming all data has been exchanged."
+    },
+    {
+      "type": "subheading",
+      "text": "Session Layer Protocols"
+    },
+    {
+      "type": "point",
+      "text": "AppleTalk Data Stream Protocol (ADSP): Developed by Apple for LAN communication with self-configuration support."
+    },
+    {
+      "type": "point",
+      "text": "Real-time Transport Control Protocol (RTCP): Provides quality-of-service feedback for RTP-based multimedia sessions."
+    },
+    {
+      "type": "point",
+      "text": "Point-to-Point Tunneling Protocol (PPTP): Enables Virtual Private Networks (VPNs) over TCP/IP."
+    },
+    {
+      "type": "point",
+      "text": "Password Authentication Protocol (PAP): Provides password-based authentication in PPP connections."
+    },
+    {
+      "type": "point",
+      "text": "Remote Procedure Call Protocol (RPCP): Allows programs to execute procedures on remote systems."
+    },
+    {
+      "type": "point",
+      "text": "Sockets Direct Protocol (SDP): Supports socket communication over RDMA-enabled networks."
+    },
+    {
+      "type": "subheading",
+      "text": "Devices Associated with the Session Layer"
+    },
+    {
+      "type": "point",
+      "text": "Firewalls: Monitor and control sessions to enhance security."
+    },
+    {
+      "type": "point",
+      "text": "Proxy Servers: Act as intermediaries and manage sessions between clients and servers."
+    },
+    {
+      "type": "point",
+      "text": "Session Border Controllers (SBCs): Secure and manage VoIP sessions."
+    },
+    {
+      "type": "point",
+      "text": "Application Servers: Create and maintain user sessions for applications."
+    }
+  ]
+}

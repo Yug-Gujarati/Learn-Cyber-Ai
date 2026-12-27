@@ -1,0 +1,208 @@
+{
+  "title": "Introduction to Kali Linux",
+  "image": "",
+  "key": "kaliLinuxIntroduction",
+  "order": 0,
+  "content": [
+    {
+      "type": "paragraph",
+      "text": "Kali Linux is an open-source, Debian-based Linux distribution developed and maintained by OffSec (formerly Offensive Security). Engineered specifically for information security tasks—including Penetration Testing, Security Research, Computer Forensics, and Reverse Engineering—it is the most widely adopted security auditing platform in the world."
+    },
+    {
+      "type": "image",
+      "path": "introduction/132.png"
+    },
+    {
+      "type": "heading",
+      "text": "What is Kali Linux?"
+    },
+    {
+      "type": "paragraph",
+      "text": "Unlike general-purpose operating systems such as Ubuntu, Fedora, or Windows, Kali Linux is purpose-built for security assessments. It adheres strictly to the Filesystem Hierarchy Standard (FHS), uses a Debian Testing rolling-release base, ships with a custom-patched Linux kernel, and gives practitioners curated access to over 600 security tools organized into official metapackages."
+    },
+    {
+      "type": "paragraph",
+      "text": "Important Official Philosophy: OffSec explicitly recommends that complete Linux beginners learn basic Linux administration first before adopting Kali as a daily driver. Because Kali is designed to run security tooling with elevated control, it should primarily be used inside isolated labs or on authorized engagements—never as an unhardened everyday desktop for casual browsing."
+    },
+    {
+      "type": "image",
+      "path": "introduction/133.png"
+    },
+    {
+      "type": "heading",
+      "text": "Evolution & Release History"
+    },
+    {
+      "type": "subheading",
+      "text": "From BackTrack to Kali Linux (2013)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Kali Linux is the complete ground-up rewrite of BackTrack Linux (which was based on Ubuntu). Released on March 13, 2013 (Kali 1.0 on Debian Wheezy), it solved BackTrack's packaging, dependency, and architecture limitations by adopting Debian standards and automated upstream package tracking."
+    },
+    {
+      "type": "subheading",
+      "text": "Key Milestones in Modern Kali"
+    },
+    {
+      "type": "point",
+      "text": "2016 (Kali Rolling): Transitioned to a continuous rolling-release model, delivering the latest tool versions and kernel patches without disruptive OS reinstalls."
+    },
+    {
+      "type": "point",
+      "text": "2019.4 (Kali Undercover & XFCE Default): Adopted lightweight XFCE as the default desktop environment and added Kali Undercover mode to make the UI resemble Windows 10 for discreet onsite audits."
+    },
+    {
+      "type": "point",
+      "text": "2020.1 (Default Non-Root User): Replaced the legacy default root login with a standard unprivileged user (kali / kali) using sudo, aligning with least-privilege security best practices."
+    },
+    {
+      "type": "point",
+      "text": "2020.3 (ZSH Default Shell & Win-KeX): Switched default interactive shell to ZSH with syntax highlighting and autosuggestions, and introduced Win-KeX for seamless GUI access under WSL2."
+    },
+    {
+      "type": "point",
+      "text": "2023.1+ (Kali Purple): Introduced Kali Purple, a dedicated defensive security / SOC-in-a-Box flavor combining blue-team tools like Elastic, Arkime, Suricata, Zeek, and TheHive."
+    },
+    {
+      "type": "heading",
+      "text": "Core Features & Architecture"
+    },
+    {
+      "type": "point",
+      "text": "600+ Curated Security Tools: Managed through Debian APT and modular metapackages (kali-linux-default, kali-linux-large, kali-linux-everything, kali-tools-*)."
+    },
+    {
+      "type": "point",
+      "text": "Free & Open Source (GitLab): Every package recipe and build script is publicly hosted on GitLab (gitlab.com/kalilinux) under transparent development."
+    },
+    {
+      "type": "point",
+      "text": "FHS Compliant: Libraries, binaries, and wordlists live in predictable Linux paths (e.g., /usr/share/wordlists) making scripting and automation reliable."
+    },
+    {
+      "type": "point",
+      "text": "Custom Patched Kernel: Includes patches required for wireless monitor mode, packet injection, and broad chipset driver compatibility."
+    },
+    {
+      "type": "point",
+      "text": "Multi-Platform Support: Official images for Bare Metal, VMware/VirtualBox/Hyper-V/QEMU, WSL2, Docker/Podman, Cloud (AWS/Azure/GCP/Linode), ARM (Raspberry Pi), and Android (NetHunter)."
+    },
+    {
+      "type": "point",
+      "text": "Dedicated Boot Modes: Supports Live Boot, Encrypted USB Persistence, and Forensics Mode (disables auto-mounting of internal drives and swap to preserve evidence integrity)."
+    },
+    {
+      "type": "point",
+      "text": "Kali Release Branches: Supports kali-rolling (default, latest tested packages), kali-last-snapshot (stable point release), kali-dev (development), and kali-bleeding-edge (daily git builds)."
+    },
+    {
+      "type": "heading",
+      "text": "Kali Linux Tool Categories (Official Menu)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Official Kali Linux groups tools logically around real-world security assessment workflows and the phases of a penetration test:"
+    },
+    {
+      "type": "point",
+      "text": "01 - Information Gathering: Passive and active reconnaissance tools (Nmap, Recon-ng, theHarvester, Maltego, SpiderFoot, Amass, dnsrecon)."
+    },
+    {
+      "type": "point",
+      "text": "02 - Vulnerability Analysis: Scanners and auditing utilities (OpenVAS/Greenbone, Nikto, Lynis, Nmap NSE)."
+    },
+    {
+      "type": "point",
+      "text": "03 - Web Application Analysis: Proxies and scanners (Burp Suite, OWASP ZAP, Gobuster, ffuf, WhatWeb, WPScan)."
+    },
+    {
+      "type": "point",
+      "text": "04 - Database Assessment: Database configuration and security auditing tools."
+    },
+    {
+      "type": "point",
+      "text": "05 - Password Attacks: Credential auditing and hash analysis (John the Ripper, Hashcat, Hydra, SecLists)."
+    },
+    {
+      "type": "point",
+      "text": "06 - Wireless Attacks: 802.11 and Bluetooth auditing suites (Aircrack-ng, Kismet, Wireshark)."
+    },
+    {
+      "type": "point",
+      "text": "07 - Reverse Engineering: Disassemblers and decompilers (Ghidra, radare2, GDB, objdump)."
+    },
+    {
+      "type": "point",
+      "text": "08 - Exploitation Tools: Security validation frameworks (Metasploit Framework, SearchSploit)."
+    },
+    {
+      "type": "point",
+      "text": "09 - Sniffing & Spoofing: Packet capture and traffic inspection (Wireshark, Tshark, Tcpdump)."
+    },
+    {
+      "type": "point",
+      "text": "10 - Post Exploitation & Forensics: Evidence preservation, disk/memory analysis, and reporting (Autopsy, Sleuth Kit, Volatility, Binwalk, ExifTool, dc3dd)."
+    },
+    {
+      "type": "image",
+      "path": "introduction/156.png"
+    },
+    {
+      "type": "heading",
+      "text": "Who Uses Kali Linux?"
+    },
+    {
+      "type": "point",
+      "text": "Penetration Testers & Red Teamers: Conduct authorized assessments to uncover and document vulnerabilities before adversaries do."
+    },
+    {
+      "type": "point",
+      "text": "SOC Analysts & Blue Teamers: Use Kali Purple, Wireshark, Zeek, Suricata, and Volatility for threat hunting, detection engineering, and incident response."
+    },
+    {
+      "type": "point",
+      "text": "Digital Forensics Investigators: Boot Kali in Forensics Mode to acquire verifiable disk images and analyze artifacts without modifying source media."
+    },
+    {
+      "type": "point",
+      "text": "Security Students & CTF Players: Practice safely on Hack The Box, TryHackMe, PortSwigger Web Security Academy, and VulnHub."
+    },
+    {
+      "type": "heading",
+      "text": "Kali Linux vs Other Security Distributions"
+    },
+    {
+      "type": "point",
+      "text": "Ubuntu / Debian: General-purpose everyday OS with long-term stability; ideal for learning Linux fundamentals or running servers."
+    },
+    {
+      "type": "point",
+      "text": "Parrot OS: Debian-based security distro emphasizing privacy, sandboxing, and lightweight everyday usability (MATE/KDE)."
+    },
+    {
+      "type": "point",
+      "text": "BlackArch: Arch-based distribution containing 2,800+ tools; rolling and ultra-flexible, but best suited for experienced Arch Linux users."
+    },
+    {
+      "type": "point",
+      "text": "Kali Purple: OffSec's defensive counterpart focused on NIST CSF functions (Identify, Protect, Detect, Respond, Recover)."
+    },
+    {
+      "type": "heading",
+      "text": "Legal & Ethical Responsibility"
+    },
+    {
+      "type": "paragraph",
+      "text": "Kali Linux is built strictly for authorized, legal security testing, education, and defensive research. Scanning, probing, or accessing any system, network, or application without explicit written permission (a signed Rules of Engagement / Scope of Work) violates laws such as the CFAA (US), Computer Misuse Act (UK), IT Act (India), and equivalent statutes worldwide. Always test only systems you own or have written authorization to assess."
+    },
+    {
+      "type": "heading",
+      "text": "Summary & Official References"
+    },
+    {
+      "type": "paragraph",
+      "text": "Always refer to official OffSec documentation at kali.org/docs/ and tool manuals at kali.org/tools/. In the next module, you will learn how to choose the right Kali image, verify its cryptographic integrity, and install it safely."
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "quizTitle": "Digital Forensics, IR & Reverse Engineering — Quiz",
+  "questions": [
+    {
+      "question": "According to RFC 3227 Order of Volatility, which evidence should be collected FIRST?",
+      "options": ["Archival backups", "CPU registers, cache, and RAM", "Hard disk unallocated space", "Printed logs"],
+      "answer": "CPU registers, cache, and RAM"
+    },
+    {
+      "question": "What is the purpose of a hardware write blocker during forensic disk acquisition?",
+      "options": ["To speed up drive formatting", "To prevent any write operations from altering original suspect media", "To decrypt BitLocker automatically", "To compress files"],
+      "answer": "To prevent any write operations from altering original suspect media"
+    },
+    {
+      "question": "Why do forensic investigators compute SHA-256 hashes immediately after imaging a drive?",
+      "options": ["To shrink the image size", "To prove cryptographic integrity and detect any tampering", "To speed up indexing", "To recover deleted photos"],
+      "answer": "To prove cryptographic integrity and detect any tampering"
+    },
+    {
+      "question": "What does a Chain of Custody document record?",
+      "options": ["Firewall rules", "Who collected, transferred, stored, and examined evidence with timestamps and hashes", "User web passwords", "Software licensing fees"],
+      "answer": "Who collected, transferred, stored, and examined evidence with timestamps and hashes"
+    },
+    {
+      "question": "Which tool suite provides GUI timeline analysis, deleted file recovery, and artifact indexing?",
+      "options": ["Autopsy / The Sleuth Kit", "Nmap / Masscan", "Burp Suite / ZAP", "Hydra / Medusa"],
+      "answer": "Autopsy / The Sleuth Kit"
+    },
+    {
+      "question": "Which framework is the industry standard for open-source RAM / memory dump forensics?",
+      "options": ["Volatility 3", "Nikto", "Gobuster", "Aircrack-ng"],
+      "answer": "Volatility 3"
+    },
+    {
+      "question": "What technique do Foremost and Scalpel use to recover deleted files?",
+      "options": ["Password spraying", "File carving using magic byte headers and footers", "DNS zone transfers", "ARP requests"],
+      "answer": "File carving using magic byte headers and footers"
+    },
+    {
+      "question": "Which Linux command identifies a file's true format regardless of its filename extension?",
+      "options": ["file", "touch", "mkdir", "chmod"],
+      "answer": "file"
+    },
+    {
+      "question": "What is Binwalk primarily used for?",
+      "options": ["Cracking Wi-Fi passwords", "Inspecting firmware binaries for embedded filesystems and signatures", "Sending HTTP POST requests", "Managing systemd services"],
+      "answer": "Inspecting firmware binaries for embedded filesystems and signatures"
+    },
+    {
+      "question": "Which free NSA-developed tool provides both disassembly and a C-like decompiler?",
+      "options": ["Ghidra", "Lynis", "Tcpdump", "theHarvester"],
+      "answer": "Ghidra"
+    },
+    {
+      "question": "What distinguishes static malware analysis from dynamic malware analysis?",
+      "options": ["Static analysis inspects the binary without executing it; dynamic observes behavior during sandbox execution", "Static requires internet access", "Dynamic never uses VMs", "They are identical"],
+      "answer": "Static analysis inspects the binary without executing it; dynamic observes behavior during sandbox execution"
+    },
+    {
+      "question": "What are YARA rules used for in DFIR and threat hunting?",
+      "options": ["Blocking IP addresses on routers", "Pattern-matching rules to identify and classify suspicious files or memory artifacts", "Encrypting disk partitions", "Generating SSH keys"],
+      "answer": "Pattern-matching rules to identify and classify suspicious files or memory artifacts"
+    },
+    {
+      "question": "What is steganography?",
+      "options": ["Encrypting emails with RSA", "Hiding secret data inside ordinary carrier files like images or audio", "Scanning open ports", "Backing up logs"],
+      "answer": "Hiding secret data inside ordinary carrier files like images or audio"
+    },
+    {
+      "question": "Which acquisition tool extends dd with inline forensic hashing and audit logging?",
+      "options": ["dc3dd", "curl", "dig", "tmux"],
+      "answer": "dc3dd"
+    },
+    {
+      "question": "Why should unknown binaries always be analyzed inside an isolated, snapshot-backed VM?",
+      "options": ["To prevent accidental host infection and allow clean rollbacks", "To bypass CPU limits", "To share files publicly", "To improve graphics quality"],
+      "answer": "To prevent accidental host infection and allow clean rollbacks"
+    }
+  ]
+}

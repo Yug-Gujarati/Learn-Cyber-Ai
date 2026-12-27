@@ -1,0 +1,80 @@
+{
+  "quizTitle": "Introduction to Kali Linux — Quiz",
+  "questions": [
+    {
+      "question": "Which organization develops and maintains Kali Linux?",
+      "options": ["Red Hat", "OffSec (Offensive Security)", "Canonical", "EC-Council"],
+      "answer": "OffSec (Offensive Security)"
+    },
+    {
+      "question": "Which Linux distribution is Kali Linux directly based on?",
+      "options": ["Fedora", "Arch Linux", "Debian", "Slackware"],
+      "answer": "Debian"
+    },
+    {
+      "question": "Which earlier security distribution was completely rebuilt to create Kali Linux in 2013?",
+      "options": ["BackTrack Linux", "Tails OS", "Alpine Linux", "CentOS"],
+      "answer": "BackTrack Linux"
+    },
+    {
+      "question": "What release model did Kali Linux adopt in 2016?",
+      "options": ["Fixed annual release", "Long-Term Support (LTS) only", "Rolling release", "Quarterly full reinstall"],
+      "answer": "Rolling release"
+    },
+    {
+      "question": "What changed in Kali Linux 2020.1 regarding the default user account?",
+      "options": ["Root login became passwordless", "Default user switched from root to non-root user 'kali'", "Guest login became mandatory", "All users were removed"],
+      "answer": "Default user switched from root to non-root user 'kali'"
+    },
+    {
+      "question": "Which desktop environment is the default on modern Kali Linux images?",
+      "options": ["XFCE", "Cinnamon", "Unity", "Pantheon"],
+      "answer": "XFCE"
+    },
+    {
+      "question": "What is the purpose of Kali Purple?",
+      "options": ["Gaming optimization", "Defensive security / SOC-in-a-Box tooling", "Embedded IoT printing", "Lightweight Android emulator"],
+      "answer": "Defensive security / SOC-in-a-Box tooling"
+    },
+    {
+      "question": "What does Kali Linux's Forensics Mode do at boot?",
+      "options": ["Overwrites internal hard drives", "Prevents auto-mounting of internal drives and swap to protect evidence", "Installs all metapackages automatically", "Enables public Wi-Fi sharing"],
+      "answer": "Prevents auto-mounting of internal drives and swap to protect evidence"
+    },
+    {
+      "question": "What is Kali Undercover mode designed for?",
+      "options": ["Encrypting network traffic via Tor", "Temporarily styling the desktop to resemble Windows for discreet onsite audits", "Hiding the system from BIOS", "Running Docker inside Android"],
+      "answer": "Temporarily styling the desktop to resemble Windows for discreet onsite audits"
+    },
+    {
+      "question": "Which standard does Kali Linux follow for directory layout?",
+      "options": ["Filesystem Hierarchy Standard (FHS)", "Windows Registry Standard", "POSIX Audio Standard", "SNMP MIB Standard"],
+      "answer": "Filesystem Hierarchy Standard (FHS)"
+    },
+    {
+      "question": "Which default interactive shell does modern Kali Linux use?",
+      "options": ["PowerShell", "Fish", "ZSH", "tcsh"],
+      "answer": "ZSH"
+    },
+    {
+      "question": "Why does Kali Linux ship with a custom-patched Linux kernel?",
+      "options": ["To run macOS binaries natively", "To support wireless monitor mode, packet injection, and hardware drivers", "To disable TCP networking", "To remove systemd"],
+      "answer": "To support wireless monitor mode, packet injection, and hardware drivers"
+    },
+    {
+      "question": "Which Kali release branch is the default for standard users?",
+      "options": ["kali-dev", "kali-bleeding-edge", "kali-rolling", "kali-experimental"],
+      "answer": "kali-rolling"
+    },
+    {
+      "question": "Which security distribution is Arch-based and offers 2,800+ tools?",
+      "options": ["BackBox", "BlackArch", "Parrot OS", "Tails"],
+      "answer": "BlackArch"
+    },
+    {
+      "question": "What is required before using Kali Linux to assess a system you do not own?",
+      "options": ["A VPN subscription", "Explicit written authorization / Rules of Engagement", "Running as root", "Disabling logging"],
+      "answer": "Explicit written authorization / Rules of Engagement"
+    }
+  ]
+}

@@ -1,0 +1,208 @@
+{
+  "title": "Wireless Network Security Auditing",
+  "image": "",
+  "key": "kaliLinuxWirelessHacking",
+  "order": 8,
+  "content": [
+    {
+      "type": "paragraph",
+      "text": "Wireless networks broadcast radio frames beyond physical walls, making proper encryption, authentication, and monitoring essential. Kali Linux ships with a custom-patched Linux kernel and specialized auditing tools to evaluate 802.11 Wi-Fi security in authorized labs and corporate assessments."
+    },
+    {
+      "type": "image",
+      "path": "introduction/158.png"
+    },
+    {
+      "type": "heading",
+      "text": "802.11 Wireless Security Protocols Compared"
+    },
+    {
+      "type": "point",
+      "text": "WEP (Wired Equivalent Privacy — Obsolete): Uses weak RC4 with tiny 24-bit IVs; completely broken and must never be deployed."
+    },
+    {
+      "type": "point",
+      "text": "WPA (TKIP — Deprecated): Temporary patch over WEP with known weaknesses; replaced by WPA2."
+    },
+    {
+      "type": "point",
+      "text": "WPA2 (AES-CCMP): Widely deployed standard using a 4-way handshake to derive session keys from a Pre-Shared Key (Personal) or 802.1X/RADIUS (Enterprise). Vulnerable to weak PSKs if offline handshakes are captured."
+    },
+    {
+      "type": "point",
+      "text": "WPA3 (SAE / Dragonfly — Current Standard): Replaces PSK handshake with Simultaneous Authentication of Equals, resisting offline dictionary guessing and adding forward secrecy plus mandatory Protected Management Frames (PMF)."
+    },
+    {
+      "type": "point",
+      "text": "WPS (Wi-Fi Protected Setup): Convenience 8-digit PIN feature that can dramatically shrink the authentication search space if left enabled—disable on all enterprise and home routers."
+    },
+    {
+      "type": "heading",
+      "text": "Wireless Interface Modes & Hardware Prerequisites"
+    },
+    {
+      "type": "point",
+      "text": "Managed Mode (Default): Wireless card processes only frames addressed directly to its MAC address."
+    },
+    {
+      "type": "point",
+      "text": "Monitor Mode: Allows passive observation of all nearby 802.11 management, control, and data frames on a channel without associating to an access point."
+    },
+    {
+      "type": "point",
+      "text": "Adapter Compatibility: VirtualBox/VMware NAT adapters cannot enter monitor mode. Wireless auditing requires a dedicated USB Wi-Fi adapter with Linux kernel driver support passed directly to the VM (e.g., chipsets based on Atheros AR9271, Ralink RT3070, or supported Realtek/MediaTek drivers)."
+    },
+    {
+      "type": "point",
+      "text": "Basic Inspection Commands: iw dev  |  ip link show  |  sudo airmon-ng"
+    },
+    {
+      "type": "heading",
+      "text": "Core Wireless Auditing Tools in Kali Linux"
+    },
+    {
+      "type": "subheading",
+      "text": "Aircrack-ng Suite (Overview)"
+    },
+    {
+      "type": "paragraph",
+      "text": "A modular suite for evaluating Wi-Fi security in authorized environments. It separates tasks across monitoring (airmon-ng), passive discovery (airodump-ng), capture cleanup (wpaclean), and offline PSK strength evaluation (aircrack-ng)."
+    },
+    {
+      "type": "image",
+      "path": "introduction/148.png"
+    },
+    {
+      "type": "point",
+      "text": "airmon-ng: Inspects wireless adapters and manages switching an interface between managed and monitor mode."
+    },
+    {
+      "type": "point",
+      "text": "airodump-ng: Passively lists visible BSSIDs (AP MACs), ESSIDs (network names), channels, encryption type (WEP/WPA2/WPA3), signal strength (PWR), and connected client stations."
+    },
+    {
+      "type": "point",
+      "text": "wpaclean / tcpdump: Strips noisy frames from a lab capture file so only essential beacon and EAPOL handshake records remain for inspection."
+    },
+    {
+      "type": "image",
+      "path": "introduction/149.png"
+    },
+    {
+      "type": "subheading",
+      "text": "Kismet"
+    },
+    {
+      "type": "paragraph",
+      "text": "A passive wireless detector, sniffer, and WIDS (Wireless Intrusion Detection System) covering Wi-Fi, Bluetooth, and certain SDR/RF sensors. Ideal for blue teams mapping rogue access points or unauthorized devices."
+    },
+    {
+      "type": "subheading",
+      "text": "Wireshark for 802.11 Analysis"
+    },
+    {
+      "type": "paragraph",
+      "text": "Wireshark decodes 802.11 management frames cleanly using filters like wlan.fc.type_subtype == 0x08 (beacons), wlan.fc.type_subtype == 0x04 (probe requests), and eapol (4-way handshake messages)."
+    },
+    {
+      "type": "heading",
+      "text": "Common Wireless Threat Concepts"
+    },
+    {
+      "type": "point",
+      "text": "Rogue Access Point / Evil Twin: An unauthorized AP impersonating a legitimate corporate or public SSID to lure clients onto an untrusted network."
+    },
+    {
+      "type": "point",
+      "text": "Management Frame Spoofing (Deauthentication): On networks without 802.11w Protected Management Frames (PMF), legacy management frames lack cryptographic authentication."
+    },
+    {
+      "type": "point",
+      "text": "KRACK (Key Reinstallation Attacks): Historic protocol flaw affecting WPA2 handshake handling—mitigated via OS/AP firmware patching."
+    },
+    {
+      "type": "point",
+      "text": "Weak Passphrases: Short or dictionary-based WPA2 PSKs allow offline auditing against captured EAPOL handshakes."
+    },
+    {
+      "type": "heading",
+      "text": "Wireless Defense & Hardening Checklist"
+    },
+    {
+      "type": "point",
+      "text": "Upgrade to WPA3-Personal (SAE) or WPA3-Enterprise where hardware supports it."
+    },
+    {
+      "type": "point",
+      "text": "For organizations, deploy WPA2/WPA3-Enterprise with 802.1X + RADIUS and client certificates instead of a single shared Wi-Fi password."
+    },
+    {
+      "type": "point",
+      "text": "Enable Protected Management Frames (802.11w / PMF) and keep router/AP firmware updated."
+    },
+    {
+      "type": "point",
+      "text": "Disable WPS completely and isolate guest/IoT devices onto separate VLANs with client isolation."
+    },
+    {
+      "type": "point",
+      "text": "Deploy Wireless IDS/IPS (WIDS/WIPS) to alert on rogue APs and unexpected signal anomalies."
+    },
+    {
+      "type": "heading",
+      "text": "Wireless Diagnostics & Lab Inspection Command Cheat Sheet"
+    },
+    {
+      "type": "point",
+      "text": "lsusb  — Confirm your USB Wi-Fi adapter chipset is detected by the VM or host."
+    },
+    {
+      "type": "point",
+      "text": "rfkill list  — Verify wireless radios are not soft-blocked or hard-blocked."
+    },
+    {
+      "type": "point",
+      "text": "iw dev  |  iw dev wlan0 info  — Show wireless interfaces, mode (managed/monitor), channel, and TX power."
+    },
+    {
+      "type": "point",
+      "text": "iw list | grep -A 8 'Supported interface modes'  — Confirm whether your adapter driver supports monitor mode."
+    },
+    {
+      "type": "point",
+      "text": "iw reg get  — Check regulatory domain settings governing legal Wi-Fi channels and power limits."
+    },
+    {
+      "type": "point",
+      "text": "nmcli dev wifi list  — List nearby SSIDs, BSSIDs, channels, signal strength, and security (WPA2/WPA3)."
+    },
+    {
+      "type": "point",
+      "text": "sudo airmon-ng  — Detect wireless interfaces and conflicting network managers."
+    },
+    {
+      "type": "point",
+      "text": "sudo airodump-ng wlan0mon  — Passively observe nearby 802.11 access points and stations in an authorized lab."
+    },
+    {
+      "type": "point",
+      "text": "wpaclean cleaned.cap capture.cap  — Strip noisy packets, preserving essential beacon and EAPOL frames."
+    },
+    {
+      "type": "point",
+      "text": "tshark -r cleaned.cap -Y 'eapol'  — Verify EAPOL 4-way handshake frames present in a lab capture file."
+    },
+    {
+      "type": "point",
+      "text": "kismet  — Launch Kismet passive wireless detector and WIDS monitoring server."
+    },
+    {
+      "type": "heading",
+      "text": "Legal Reminder & Conclusion"
+    },
+    {
+      "type": "paragraph",
+      "text": "Active wireless testing must ONLY target Wi-Fi networks you physically own or hold explicit written authorization to assess, because radio interference can affect unintended neighboring devices and emergency communications. Strong encryption (WPA3), 802.1X, PMF, and disabling WPS eliminate the vast majority of wireless risks."
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "quizTitle": "Security Validation with Metasploit Framework — Quiz",
+  "questions": [
+    {
+      "question": "Which organization maintains the open-source Metasploit Framework?",
+      "options": ["Rapid7", "Cisco", "Oracle", "Mozilla"],
+      "answer": "Rapid7"
+    },
+    {
+      "question": "What is the primary interactive command-line interface of Metasploit?",
+      "options": ["msfconsole", "msfeditor", "kali-shell", "netconsole"],
+      "answer": "msfconsole"
+    },
+    {
+      "question": "Which type of Metasploit module performs non-exploitative scanning, fuzzing, and verification checks?",
+      "options": ["Auxiliary", "Payload", "NOP", "Encoder"],
+      "answer": "Auxiliary"
+    },
+    {
+      "question": "Which backend database does Metasploit use to store hosts, services, and notes?",
+      "options": ["SQLite", "PostgreSQL", "Oracle DB", "Redis"],
+      "answer": "PostgreSQL"
+    },
+    {
+      "question": "Which command initializes the Metasploit database backend before launching the console?",
+      "options": ["sudo msfdb init", "sudo db-start msf", "msf --sql", "apt init msf"],
+      "answer": "sudo msfdb init"
+    },
+    {
+      "question": "Why should penetration testers create separate workspaces in Metasploit?",
+      "options": ["To increase CPU speed", "To keep scan results and evidence isolated per engagement or lab", "To bypass firewalls", "To encrypt hard disks"],
+      "answer": "To keep scan results and evidence isolated per engagement or lab"
+    },
+    {
+      "question": "What is SearchSploit in Kali Linux?",
+      "options": ["A wireless scanner", "An offline CLI tool for searching Exploit-DB advisories and research entries", "A password manager", "A disk imaging tool"],
+      "answer": "An offline CLI tool for searching Exploit-DB advisories and research entries"
+    },
+    {
+      "question": "Which Metasploit command displays required parameters and settings for a selected module?",
+      "options": ["show options", "list vars", "cat config", "print env"],
+      "answer": "show options"
+    },
+    {
+      "question": "Which command checks whether Metasploit's database connection is active inside msfconsole?",
+      "options": ["db_status", "sql_check", "pg_ping", "status_db"],
+      "answer": "db_status"
+    },
+    {
+      "question": "What is the purpose of non-intrusive 'check' mode before validation activity?",
+      "options": ["To erase server logs", "To determine whether a target appears vulnerable without full exploitation", "To install updates", "To reboot the host"],
+      "answer": "To determine whether a target appears vulnerable without full exploitation"
+    },
+    {
+      "question": "Which command shows detailed descriptions, CVE references, and affected versions for a module?",
+      "options": ["info <module>", "help <module>", "man <module>", "desc <module>"],
+      "answer": "info <module>"
+    },
+    {
+      "question": "Which defensive control eliminates the majority of risk from known framework modules?",
+      "options": ["Changing desktop wallpapers", "Prompt patch management within SLAs", "Using HTTP instead of HTTPS", "Sharing admin accounts"],
+      "answer": "Prompt patch management within SLAs"
+    },
+    {
+      "question": "Where are Exploit-DB files mirrored offline in Kali Linux for SearchSploit?",
+      "options": ["/usr/share/exploitdb", "/var/log/exploits", "/tmp/edb", "/etc/exploitdb"],
+      "answer": "/usr/share/exploitdb"
+    },
+    {
+      "question": "Which command imports authorized Nmap XML scan results into a Metasploit workspace?",
+      "options": ["db_import", "nmap_load", "xml_read", "import_hosts"],
+      "answer": "db_import"
+    },
+    {
+      "question": "Where is it legal and ethical to run Metasploit?",
+      "options": ["Any public IP found on Shodan", "Isolated personal labs or explicitly authorized engagements with written scope", "Competitors' staging servers", "School Wi-Fi without notice"],
+      "answer": "Isolated personal labs or explicitly authorized engagements with written scope"
+    }
+  ]
+}

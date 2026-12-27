@@ -1,0 +1,80 @@
+{
+  "quizTitle": "Information Gathering & Reconnaissance — Quiz",
+  "questions": [
+    {
+      "question": "What distinguishes passive reconnaissance from active reconnaissance?",
+      "options": ["Passive recon sends aggressive port scans", "Passive recon gathers public third-party data without directly touching the target", "Passive recon requires physical access", "Passive recon exploits servers directly"],
+      "answer": "Passive recon gathers public third-party data without directly touching the target"
+    },
+    {
+      "question": "Which of the following is a classic passive OSINT source?",
+      "options": ["Full TCP SYN port scan", "Certificate Transparency (CT) logs", "Authenticated SSH audit", "Active directory brute forcing"],
+      "answer": "Certificate Transparency (CT) logs"
+    },
+    {
+      "question": "What does Certificate Transparency (e.g., crt.sh) help security teams uncover?",
+      "options": ["User plaintext passwords", "Publicly logged subdomains from issued TLS certificates", "Encrypted VPN traffic", "RAM memory dumps"],
+      "answer": "Publicly logged subdomains from issued TLS certificates"
+    },
+    {
+      "question": "Which DNS record type stores sender policy framework (SPF) and verification metadata?",
+      "options": ["A", "AAAA", "TXT", "PTR"],
+      "answer": "TXT"
+    },
+    {
+      "question": "Which tool visualizes relationships between domains, IPs, emails, and ASNs using Transforms?",
+      "options": ["Maltego", "Hashcat", "dc3dd", "Aircrack-ng"],
+      "answer": "Maltego"
+    },
+    {
+      "question": "What is OWASP Amass primarily used for?",
+      "options": ["Disk imaging", "External Attack Surface Management and subdomain discovery", "Password cracking", "Wi-Fi packet decryption"],
+      "answer": "External Attack Surface Management and subdomain discovery"
+    },
+    {
+      "question": "What does theHarvester collect during authorized OSINT assessments?",
+      "options": ["Public emails, subdomains, and hostnames from search engines and APIs", "Kernel crash dumps", "WPA2 handshakes", "Firewall admin passwords"],
+      "answer": "Public emails, subdomains, and hostnames from search engines and APIs"
+    },
+    {
+      "question": "Which modular Python OSINT framework uses workspaces similar to Metasploit?",
+      "options": ["Recon-ng", "Nikto", "Lynis", "Tcpdump"],
+      "answer": "Recon-ng"
+    },
+    {
+      "question": "What is WhatWeb used to identify?",
+      "options": ["Open UDP ports", "CMS platforms, web servers, frameworks, and plugins from HTTP responses", "Hidden files in PNG images", "Encrypted disk partitions"],
+      "answer": "CMS platforms, web servers, frameworks, and plugins from HTTP responses"
+    },
+    {
+      "question": "Which tool inspects metadata embedded in public PDFs and images?",
+      "options": ["ExifTool", "Netdiscover", "Masscan", "tmux"],
+      "answer": "ExifTool"
+    },
+    {
+      "question": "How do defensive teams use Shodan and Censys?",
+      "options": ["To create phishing emails", "To discover accidentally internet-exposed services and banners", "To crack bcrypt hashes", "To compile C binaries"],
+      "answer": "To discover accidentally internet-exposed services and banners"
+    },
+    {
+      "question": "What does the Google search operator 'site:example.com' do?",
+      "options": ["Downloads the entire website", "Restricts search results to the specified domain", "Bypasses TLS encryption", "Lists open TCP ports"],
+      "answer": "Restricts search results to the specified domain"
+    },
+    {
+      "question": "Which DNS misconfiguration allows unauthorized replication of a domain's zone records?",
+      "options": ["Unrestricted AXFR zone transfer", "Enabled HTTPS", "Configured DMARC", "Short TTL value"],
+      "answer": "Unrestricted AXFR zone transfer"
+    },
+    {
+      "question": "What does EASM stand for in modern cybersecurity?",
+      "options": ["Encrypted Access Storage Module", "External Attack Surface Management", "Enterprise Antivirus System Monitor", "Email Authentication Security Model"],
+      "answer": "External Attack Surface Management"
+    },
+    {
+      "question": "Which defensive measure reduces unintended information disclosure on web servers?",
+      "options": ["Enabling directory listings", "Stripping verbose Server / X-Powered-By version headers", "Publishing internal PDFs with full author metadata", "Allowing zone transfers to all IPs"],
+      "answer": "Stripping verbose Server / X-Powered-By version headers"
+    }
+  ]
+}

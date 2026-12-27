@@ -1,0 +1,196 @@
+{
+  "title": "Types of Data Encryption",
+  "image": "",
+  "key": "typesOfDataEncryption",
+  "order": 0,
+  "lastUpdated": "23 Jul, 2025",
+  "content": [
+    {
+      "type": "paragraph",
+      "text": "There are several encryption techniques used to protect sensitive data from unauthorized access. Each method is designed with specific security needs in mind. Among the many encryption methods, the two most widely recognized types are Symmetric Encryption and Asymmetric Encryption. Both aim to secure data, but they operate differently in terms of how encryption and decryption keys are managed."
+    },
+
+    {
+      "type": "heading",
+      "text": "1. Symmetric Key Encryption"
+    },
+    {
+      "type": "paragraph",
+      "text": "In symmetric encryption, the same secret key is used for both encrypting and decrypting data. This means that the sender and receiver must both have access to the same key and must keep it secure. If the key is compromised, anyone with access to it can decrypt the information. Symmetric encryption is fast and efficient, which makes it suitable for encrypting large volumes of data such as files, databases, or entire drives."
+    },
+    {
+      "type": "paragraph",
+      "text": "This type of encryption is often used in local data storage or within closed systems where secure key exchange can be ensured. However, the biggest challenge lies in securely sharing the key between the parties — if someone intercepts the key, the encrypted data becomes vulnerable."
+    },
+    {
+      "type": "image",
+      "path": "introduction/6.png"
+    },
+    {
+      "type": "subheading",
+      "text": "Common Symmetric Encryption Algorithms"
+    },
+    {
+      "type": "point",
+      "text": "AES (Advanced Encryption Standard): A widely used encryption algorithm that provides strong security and high performance. It is commonly used by governments, businesses, and cloud platforms."
+    },
+    {
+      "type": "point",
+      "text": "DES (Data Encryption Standard): One of the earliest symmetric encryption methods. Although now outdated and less secure, it paved the way for more advanced algorithms like AES."
+    },
+    {
+      "type": "point",
+      "text": "3DES (Triple DES): An improved version of DES that applies encryption three times for stronger protection, though it is slower compared to AES."
+    },
+    {
+      "type": "point",
+      "text": "Blowfish: A fast, compact encryption algorithm often used in applications where quick encryption and decryption are required."
+    },
+    {
+      "type": "point",
+      "text": "RC4 and RC5: Stream cipher algorithms used for encrypting data in real-time applications such as secure communications and wireless networks."
+    },
+
+    {
+      "type": "subheading",
+      "text": "Advantages of Symmetric Encryption"
+    },
+    {
+      "type": "point",
+      "text": "Faster encryption and decryption speeds compared to asymmetric encryption."
+    },
+    {
+      "type": "point",
+      "text": "Efficient for encrypting large amounts of data."
+    },
+    {
+      "type": "point",
+      "text": "Requires less computational power, making it ideal for low-resource environments."
+    },
+
+    {
+      "type": "subheading",
+      "text": "Disadvantages of Symmetric Encryption"
+    },
+    {
+      "type": "point",
+      "text": "The same key must be securely shared between parties, which can be difficult in open networks."
+    },
+    {
+      "type": "point",
+      "text": "If the key is intercepted, the encrypted data becomes accessible to attackers."
+    },
+    {
+      "type": "point",
+      "text": "Not ideal for systems that require secure communication between many users."
+    },
+
+    {
+      "type": "heading",
+      "text": "2. Asymmetric Key Encryption"
+    },
+    {
+      "type": "paragraph",
+      "text": "Asymmetric encryption, also known as public-key encryption, uses two separate but mathematically related keys — a public key and a private key. The public key is used for encryption and can be shared with anyone, while the private key is kept secret and is used for decryption. This ensures that even if someone intercepts the public key, they cannot decrypt the data without the private key."
+    },
+    {
+      "type": "image",
+      "path": "introduction/7.png"
+    },
+    {
+      "type": "paragraph",
+      "text": "This approach is commonly used in online communication, digital signatures, and secure web connections (HTTPS). It is slower than symmetric encryption but offers higher security during key exchange, since the private key never has to be shared."
+    },
+
+    {
+      "type": "subheading",
+      "text": "Common Asymmetric Encryption Algorithms"
+    },
+    {
+      "type": "point",
+      "text": "RSA (Rivest–Shamir–Adleman): One of the most popular public-key encryption systems, used for secure data transmission and digital signatures."
+    },
+    {
+      "type": "point",
+      "text": "ECC (Elliptic Curve Cryptography): A modern encryption method that provides strong security with smaller key sizes, making it faster and more efficient."
+    },
+    {
+      "type": "point",
+      "text": "DSA (Digital Signature Algorithm): Primarily used for verifying digital signatures rather than encrypting data."
+    },
+    {
+      "type": "point",
+      "text": "PGP (Pretty Good Privacy): Commonly used for securing emails and files through encryption and authentication mechanisms."
+    },
+
+    {
+      "type": "subheading",
+      "text": "Advantages of Asymmetric Encryption"
+    },
+    {
+      "type": "point",
+      "text": "No need to share private keys, reducing the risk of interception."
+    },
+    {
+      "type": "point",
+      "text": "Provides authentication and digital signature functionality."
+    },
+    {
+      "type": "point",
+      "text": "Ideal for securing communications over public networks, such as the internet."
+    },
+
+    {
+      "type": "subheading",
+      "text": "Disadvantages of Asymmetric Encryption"
+    },
+    {
+      "type": "point",
+      "text": "Slower than symmetric encryption due to complex mathematical operations."
+    },
+    {
+      "type": "point",
+      "text": "Requires more computational resources, making it less suitable for encrypting large data sets."
+    },
+    {
+      "type": "point",
+      "text": "More complex key management compared to symmetric methods."
+    },
+
+
+
+    {
+      "type": "heading",
+      "text": "Real-World Applications of Data Encryption"
+    },
+    {
+      "type": "point",
+      "text": "Banking and Finance: Encryption protects online transactions and sensitive customer data from fraud and theft."
+    },
+    {
+      "type": "point",
+      "text": "Healthcare: Patient records and medical data are encrypted to comply with privacy laws and prevent data leaks."
+    },
+    {
+      "type": "point",
+      "text": "Email Security: Asymmetric encryption ensures that only intended recipients can read confidential messages."
+    },
+    {
+      "type": "point",
+      "text": "Cloud Storage: Encrypted files remain secure even if cloud servers are breached."
+    },
+    {
+      "type": "point",
+      "text": "Messaging Apps: End-to-end encryption ensures that conversations remain private between users."
+    },
+
+    {
+      "type": "heading",
+      "text": "Conclusion"
+    },
+    {
+      "type": "paragraph",
+      "text": "Both symmetric and asymmetric encryption play vital roles in protecting data. While symmetric encryption offers speed and efficiency, asymmetric encryption ensures security during data exchange and authentication. In most modern systems, a combination of both is used — symmetric encryption for securing data and asymmetric encryption for safely exchanging the symmetric key. Understanding these encryption types helps individuals and organizations strengthen their digital security and protect sensitive information in a connected world."
+    }
+  ]
+}

@@ -1,319 +1,337 @@
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
+import 'package:lottie/lottie.dart';
 import 'package:provider/provider.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
+import '../ads/ads_init_utils.dart';
+import '../ads/analytics_service.dart';
+import '../l10n/app_localizations.dart';
 import '../model/bookmark_data_model.dart';
+import '../utils/custome_buttom.dart';
 import '../view_model/bookmark_provider.dart';
 import '../view_model/fetch_data_provider.dart';
 import '../utils/app_colors.dart';
 import '../utils/custom_text.dart';
+import '../utils/custom_appbar.dart';
+import '../utils/navigation.dart';
 import 'content_screen.dart';
 
-class BookmarksScreen extends StatelessWidget {
-  const BookmarksScreen({Key? key}) : super(key: key);
+class BookmarksScreen extends StatefulWidget {
+  const BookmarksScreen({super.key});
+
+  @override
+  State<BookmarksScreen> createState() => _BookmarksScreenState();
+}
+
+class _BookmarksScreenState extends State<BookmarksScreen> {
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    FirebaseAnalyticsService.logEvent(eventName: "CS_BOOKMARK_SCREEN");
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: AppColors.backgroundColor,
-        title: const Text(
-          'Bookmarks',
-          style: TextStyle(color: Colors.white),
-        ),
-        iconTheme: const IconThemeData(color: Colors.white),
-        actions: [
-          Consumer<BookmarkProvider>(
-            builder: (context, bookmarkProvider, child) {
-              if (bookmarkProvider.bookmarksCount > 0) {
-                return IconButton(
-                  icon: const Icon(Icons.delete_sweep),
-                  tooltip: 'Clear all bookmarks',
-                  onPressed: () {
-                    showDialog(
-                      context: context,
-                      builder: (context) => AlertDialog(
-                        backgroundColor: Color(0xFF2D2D2D),
-                        title: const Text(
-                          'Clear All Bookmarks?',
-                          style: TextStyle(color: Colors.white),
-                        ),
-                        content: const Text(
-                          'This will remove all bookmarks. This action cannot be undone.',
-                          style: TextStyle(color: Colors.white70),
-                        ),
-                        actions: [
-                          TextButton(
-                            onPressed: () => Navigator.pop(context),
-                            child: const Text('Cancel'),
-                          ),
-                          TextButton(
-                            onPressed: () {
-                              bookmarkProvider.clearAllBookmarks();
-                              Navigator.pop(context);
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(
-                                  content: Text('All bookmarks cleared'),
-                                  backgroundColor: Colors.grey,
-                                ),
-                              );
-                            },
-                            child: const Text(
-                              'Clear All',
-                              style: TextStyle(color: Colors.red),
-                            ),
-                          ),
-                        ],
-                      ),
-                    );
-                  },
-                );
-              }
-              return const SizedBox.shrink();
-            },
-          ),
-        ],
-      ),
-      body: Consumer<BookmarkProvider>(
-        builder: (context, bookmarkProvider, child) {
-          if (bookmarkProvider.isLoading) {
-            return const Center(
-              child: CircularProgressIndicator(color: Colors.blue),
-            );
-          }
+      backgroundColor: AppColors.backgroundColor,
+      body: Stack(
+        children: [
+          Padding(
+            padding: EdgeInsets.only(
+              left: 50.w,
+              right: 50.w,
+              top: 0.h,
+            ),
+            child: Consumer<BookmarkProvider>(
+              builder: (context, bookmarkProvider, child) {
+                if (bookmarkProvider.isLoading) {
+                  return _LoadingWidget();
+                }
 
-          if (bookmarkProvider.bookmarks.isEmpty) {
-            return Center(
-              child: Padding(
-                padding: const EdgeInsets.all(24.0),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
+                if (bookmarkProvider.bookmarks.isEmpty) {
+                  return _EmptyStateWidget();
+                }
+
+                // Sort bookmarks by date (newest first)
+                final sortedBookmarks = bookmarkProvider.bookmarks.toList()
+                  ..sort((a, b) => b.bookmarkedAt.compareTo(a.bookmarkedAt));
+
+                return Column(
                   children: [
-                    Icon(
-                      Icons.bookmark_border,
-                      size: 80,
-                      color: Colors.grey[600],
-                    ),
-                    const SizedBox(height: 16),
-                    const Text(
-                      'No Bookmarks Yet',
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 20,
-                        fontWeight: FontWeight.bold,
+
+                    Expanded(
+                      child: ListView.builder(
+                        padding: EdgeInsets.only(top: 270.w),
+                        itemCount: sortedBookmarks.length,
+                        itemBuilder: (context, index) {
+                          final bookmark = sortedBookmarks[index];
+                          return BookmarkCard(bookmark: bookmark);
+                        },
                       ),
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      'Bookmark documents to access them quickly',
-                      style: TextStyle(
-                        color: Colors.grey[400],
-                        fontSize: 14,
-                      ),
-                      textAlign: TextAlign.center,
                     ),
                   ],
-                ),
-              ),
-            );
-          }
+                );
+              },
+            ),
+          ),
 
-          // Sort bookmarks by date (newest first)
-          final sortedBookmarks = bookmarkProvider.bookmarks.toList()
-            ..sort((a, b) => b.bookmarkedAt.compareTo(a.bookmarkedAt));
-
-          return ListView.builder(
-            padding: const EdgeInsets.all(16),
-            itemCount: sortedBookmarks.length,
-            itemBuilder: (context, index) {
-              final bookmark = sortedBookmarks[index];
-              return BookmarkCard(bookmark: bookmark);
+          // Custom AppBar
+          CustomAppbar(
+            onTap: () {
+    AdsSplashUtils.onShowAds(context, () {
+      AppNavigation.NavigationBack(context);
+    });
             },
-          );
-        },
+            name: AppLocalizations.of(context)?.bookmarks ??'Bookmarks',
+          ),
+        ],
       ),
     );
   }
 }
 
+// Loading Widget
+class _LoadingWidget extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Lottie.asset(
+            "assets/home/lodder2.json",
+            height: 200.h,
+          ),
+          SizedBox(height: 30.h),
+          CustomText(
+            text: 'Loading Bookmarks...',
+            fontSize: 45,
+            textColor: AppColors.primaryText,
+            fontFamily: 'sregular',
+            width: 500,
+            maxline: 1,
+            align: TextAlign.center,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+// Empty State Widget
+class _EmptyStateWidget extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(
+            Icons.bookmark_border,
+            size: 100,
+            color: Colors.grey[700],
+          ),
+          SizedBox(height: 30.h),
+          CustomText(
+            text: AppLocalizations.of(context)?.nobookmarkyet ?? 'No Bookmarks Yet',
+            fontSize: 50,
+            textColor: AppColors.primaryText,
+            fontFamily: 'obold',
+            width: 600,
+            maxline: 2,
+            align: TextAlign.center,
+          ),
+          SizedBox(height: 15.h),
+          CustomText(
+            text: AppLocalizations.of(context)?.bookmarkdocuments ??'Bookmark documents to access them quickly',
+            fontSize: 38,
+            textColor: AppColors.secondaryText,
+            fontFamily: 'sregular',
+            width: 800,
+            maxline: 2,
+            align: TextAlign.center,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+
+// Bookmark Card Widget
 class BookmarkCard extends StatelessWidget {
   final BookmarkDataModel bookmark;
 
-  const BookmarkCard({Key? key, required this.bookmark}) : super(key: key);
+  const BookmarkCard({super.key, required this.bookmark});
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      color: const Color(0xFF2D2D2D),
-      margin: const EdgeInsets.only(bottom: 12),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(12),
-        onTap: () async {
-          // Fetch the document and navigate to ContentScreen
-          final fetchProvider = Provider.of<FetchDataProvider>(
-            context,
-            listen: false,
-          );
+    return GestureDetector(
+      onTap: () async {
+        // Fetch the document and navigate to ContentScreen
+        final fetchProvider = Provider.of<FetchDataProvider>(
+          context,
+          listen: false,
+        );
 
-          // Show loading indicator
-          showDialog(
-            context: context,
-            barrierDismissible: false,
-            builder: (context) => Center(
-              child: Container(
-                padding: EdgeInsets.all(20),
-                decoration: BoxDecoration(
-                  color: Color(0xFF2D2D2D),
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    CircularProgressIndicator(color: Colors.blue),
-                    SizedBox(height: 16),
-                    Text(
-                      'Loading content...',
-                      style: TextStyle(color: Colors.white),
-                    ),
-                  ],
-                ),
+        // Show loading indicator
+        showDialog(
+          context: context,
+          barrierDismissible: false,
+          builder: (context) => Center(
+            child: Container(
+              padding: EdgeInsets.all(40.h),
+              margin: EdgeInsets.symmetric(horizontal: 100.w),
+
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Lottie.asset(
+                    "assets/home/lodder2.json",
+                    height: 200.h,
+                  ),
+                  SizedBox(height: 30.h),
+                  CustomText(
+                    text: AppLocalizations.of(context)?.loadingContent ??'Loading content...',
+                    fontSize: 40,
+                    textColor: AppColors.primaryText,
+                    fontFamily: 'sregular',
+                    width: 400,
+                    maxline: 1,
+                    align: TextAlign.center,
+                  ),
+                ],
               ),
             ),
+          ),
+        );
+
+        try {
+          final document = await fetchProvider.fetchDocument(
+            bookmark.collectionName,
+            bookmark.documentId,
           );
 
-          try {
-            final document = await fetchProvider.fetchDocument(
-              bookmark.collectionName,
-              bookmark.documentId,
-            );
+          Navigator.pop(context); // Close loading dialog
 
-            Navigator.pop(context); // Close loading dialog
+          if (document != null) {
+            AppNavigation.NavigationPush(context, ContentScreen(
+              collectionName: bookmark.collectionName,
+              subtopic: document,
+            ),);
 
-            if (document != null) {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => ContentScreen(
-                    collectionName: bookmark.collectionName,
-                    subtopic: document,
-                  ),
-                ),
-              );
-            } else {
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(
-                  content: Text('Document not found'),
-                  backgroundColor: Colors.red,
-                ),
-              );
-            }
-          } catch (e) {
-            Navigator.pop(context); // Close loading dialog
+          } else {
+            Fluttertoast.showToast(msg: "Document not found");
 
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text('Error loading document: $e'),
-                backgroundColor: Colors.red,
-              ),
-            );
           }
-        },
-        child: Padding(
-          padding: const EdgeInsets.all(12),
-          child: Row(
-            children: [
-              // Icon
-              Container(
-                width: 48,
-                height: 48,
-                decoration: BoxDecoration(
-                  color: Colors.blue.withOpacity(0.2),
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: const Icon(
-                  Icons.description,
-                  color: Colors.blue,
-                  size: 24,
-                ),
-              ),
-              const SizedBox(width: 12),
+        } catch (e) {
+          Navigator.pop(context); // Close loading dialog
+          Fluttertoast.showToast(msg: "Something went wrong");
+        }
+      },
+      child: Container(
+        margin: EdgeInsets.only(bottom: 20.h),
+        padding: EdgeInsets.all(25.h),
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [
+              Colors.white.withOpacity(0.12),
+              Colors.white.withOpacity(0.05),
+            ],
+          ),
+          borderRadius: BorderRadius.circular(20.r),
+          border: Border.all(
+            width: 1,
+            color: Colors.white.withOpacity(0.15),
+          ),
+        ),
+        child: Row(
+          children: [
 
-              // Content
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      bookmark.title,
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 16,
-                        fontWeight: FontWeight.w600,
+            // Content
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  CustomText(
+                    text: bookmark.title,
+                    fontSize: 40,
+                    textColor: AppColors.primaryText,
+                    fontFamily: 'osemibold',
+                    width: 700,
+                    maxline: 2,
+                    align: TextAlign.start,
+                  ),
+                  SizedBox(height: 8.h),
+                  Row(
+                    children: [
+                      Icon(
+                        Icons.folder_outlined,
+                        size: 16,
+                        color: AppColors.secondaryText,
                       ),
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    const SizedBox(height: 4),
-                    Row(
-                      children: [
-                        Icon(
-                          Icons.folder_outlined,
-                          size: 14,
-                          color: Colors.grey[500],
-                        ),
-                        const SizedBox(width: 4),
-                        Expanded(
-                          child: Text(
-                            bookmark.collectionName,
-                            style: TextStyle(
-                              color: Colors.grey[500],
-                              fontSize: 12,
-                            ),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ),
-                      ],
-                    ),
-                    if (bookmark.contentCount != null) ...[
-                      const SizedBox(height: 2),
-                      Text(
-                        '${bookmark.contentCount} items',
-                        style: TextStyle(
-                          color: Colors.grey[600],
-                          fontSize: 11,
+                      SizedBox(width: 8.w),
+                      Expanded(
+                        child: CustomText(
+                          text: bookmark.collectionName,
+                          fontSize: 32,
+                          textColor: AppColors.secondaryText,
+                          fontFamily: 'sregular',
+                          width: 600,
+                          maxline: 1,
+                          align: TextAlign.start,
                         ),
                       ),
                     ],
-                  ],
-                ),
-              ),
+                  ),
 
-              // Remove button
-              Consumer<BookmarkProvider>(
-                builder: (context, bookmarkProvider, child) {
-                  return IconButton(
-                    icon: const Icon(Icons.bookmark),
-                    color: Colors.blue,
-                    onPressed: () {
-                      bookmarkProvider.removeBookmark(
-                        bookmark.collectionName,
-                        bookmark.documentId,
-                      );
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text('Removed from bookmarks'),
-                          duration: Duration(seconds: 2),
-                          backgroundColor: Colors.grey,
-                        ),
-                      );
-                    },
-                    tooltip: 'Remove bookmark',
-                  );
-                },
+                ],
               ),
-            ],
-          ),
+            ),
+
+            // Remove button
+            Consumer<BookmarkProvider>(
+              builder: (context, bookmarkProvider, child) {
+                return  CustomeButtomTrasperant(
+                  height: 90.w,
+                  width: 90.w,
+                  padding: EdgeInsets.all(10.h),
+                  child: Image.asset("assets/home/bookmark_filled.png"),
+                  onTap: () {
+                    bookmarkProvider.removeBookmark(
+                      bookmark.collectionName,
+                      bookmark.documentId,
+                    );
+                    Fluttertoast.showToast(msg: 'Removed from bookmarks');
+                  },
+                );
+
+                //   GestureDetector(
+                //   onTap: () {
+                //     bookmarkProvider.removeBookmark(
+                //       bookmark.collectionName,
+                //       bookmark.documentId,
+                //     );
+                //     Fluttertoast.showToast(msg: 'Removed from bookmarks');
+                //
+                //   },
+                //   child: Container(
+                //     width: 80.w,
+                //     height: 80.w,
+                //     decoration: BoxDecoration(
+                //       color: Colors.blue.withOpacity(0.2),
+                //       shape: BoxShape.circle,
+                //     ),
+                //     child: Image.asset(bookmarkProvider. ? "assets/home/bookmark_filled.png" :"assets/home/bookmark.png"),
+                //   ),
+                // );
+              },
+            ),
+          ],
         ),
       ),
     );

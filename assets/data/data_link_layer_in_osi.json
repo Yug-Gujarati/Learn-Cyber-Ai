@@ -1,0 +1,247 @@
+{
+  "title": "Data Link Layer in OSI Model",
+  "image": "",
+  "key": "dataLinkLayerOSI",
+  "content": [
+    {
+      "type": "heading",
+      "text": "Data Link Layer in OSI Model"
+    },
+    {
+      "type": "paragraph",
+      "text": "The data link layer is the second layer from the bottom in the OSI (Open System Interconnection) network architecture model."
+    },
+    {
+      "type": "point",
+      "text": "Responsible for the node-to-node delivery of data within the same local network."
+    },
+    {
+      "type": "point",
+      "text": "Major role is to ensure error-free transmission of information."
+    },
+    {
+      "type": "point",
+      "text": "Also responsible for encoding, decoding, and organizing the outgoing and incoming data."
+    },
+    {
+      "type": "point",
+      "text": "Considered as the most complex layer of the OSI model as it hides all the underlying complexities of the hardware from the other above layers."
+    },
+
+    {
+      "type": "image",
+      "path": "introduction/23.png"
+    },
+
+    {
+      "type": "heading",
+      "text": "Sub-Layers of the Data Link Layer"
+    },
+    {
+      "type": "paragraph",
+      "text": "The data link layer is further divided into two sub-layers, which are as follows:"
+    },
+    {
+      "type": "point",
+      "text": "Logical Link Control (LLC): Manages multiplexing, data flow among applications, and provides error messages and acknowledgments."
+    },
+    {
+      "type": "point",
+      "text": "Media Access Control (MAC): Manages device interactions, addresses frames, and controls access to the physical media. It converts packets from the Network layer into frames and sends them to the physical layer."
+    },
+
+    {
+      "type": "heading",
+      "text": "Functions of the Data Link Layer"
+    },
+    {
+      "type": "image",
+      "path": "introduction/24.png"
+    },
+    {
+      "type": "image",
+      "path": "introduction/25.png"
+    },
+    {
+      "type": "image",
+      "path": "introduction/26.png"
+    },
+    {
+      "type": "image",
+      "path": "introduction/27.png"
+    },
+    {
+      "type": "image",
+      "path": "introduction/28.png"
+    },
+    {
+      "type": "image",
+      "path": "introduction/29.png"
+    },
+    {
+      "type": "image",
+      "path": "introduction/30.png"
+    },
+    {
+      "type": "image",
+      "path": "introduction/31.png"
+    },
+
+    {
+      "type": "heading",
+      "text": "Protocols in the Data Link Layer"
+    },
+    {
+      "type": "point",
+      "text": "Synchronous Data Link Control (SDLC)"
+    },
+    {
+      "type": "point",
+      "text": "High-Level Data Link Control (HDLC)"
+    },
+    {
+      "type": "point",
+      "text": "Serial Line Internet Protocol (SLIP)"
+    },
+    {
+      "type": "point",
+      "text": "Point-to-Point Protocol (PPP)"
+    },
+    {
+      "type": "point",
+      "text": "Link Access Procedure (LAP)"
+    },
+    {
+      "type": "point",
+      "text": "Link Control Protocol (LCP)"
+    },
+    {
+      "type": "point",
+      "text": "Network Control Protocol (NCP)"
+    },
+
+    {
+      "type": "heading",
+      "text": "Devices Operating at the Data Link Layer"
+    },
+    {
+      "type": "image",
+      "path": "introduction/31.png"
+    },
+    {
+      "type": "subheading",
+      "text": "1. Switch"
+    },
+    {
+      "type": "point",
+      "text": "Uses MAC addresses to forward data frames to the correct device."
+    },
+    {
+      "type": "point",
+      "text": "Operates in LANs and connects multiple devices."
+    },
+
+    {
+      "type": "subheading",
+      "text": "2. Bridge"
+    },
+    {
+      "type": "point",
+      "text": "Connects two or more LANs to form a single network."
+    },
+    {
+      "type": "point",
+      "text": "Forwards frames based on MAC addresses to reduce traffic."
+    },
+
+    {
+      "type": "subheading",
+      "text": "3. Network Interface Card (NIC)"
+    },
+    {
+      "type": "point",
+      "text": "Hardware component that adds MAC addresses to frames."
+    },
+    {
+      "type": "point",
+      "text": "Sends and receives frames over the physical medium."
+    },
+
+    {
+      "type": "subheading",
+      "text": "4. Wireless Access Point (WAP)"
+    },
+    {
+      "type": "point",
+      "text": "Allows wireless devices to connect to a wired network."
+    },
+    {
+      "type": "point",
+      "text": "Manages wireless MAC addresses and uses Wi-Fi protocols (IEEE 802.11)."
+    },
+
+    {
+      "type": "subheading",
+      "text": "5. Layer 2 Switches"
+    },
+    {
+      "type": "point",
+      "text": "Operate only at Layer 2 of OSI model."
+    },
+    {
+      "type": "point",
+      "text": "Forward frames using MAC address tables."
+    },
+
+    {
+      "type": "paragraph",
+      "text": "Note: The Data Link Layer can be targeted by attacks such as MAC spoofing or ARP poisoning. Understanding how devices and frames operate at this layer helps in detecting and mitigating such threats."
+    },
+
+    {
+      "type": "heading",
+      "text": "Limitations of the Data Link Layer"
+    },
+    {
+      "type": "point",
+      "text": "Limited Scope: Works only within a local network and cannot manage end-to-end communication across multiple networks."
+    },
+    {
+      "type": "point",
+      "text": "Increased Overhead: Headers, trailers, and redundant data increase transmission size."
+    },
+    {
+      "type": "point",
+      "text": "Error Handling Dependency: Can detect or correct basic errors but relies on upper layers for advanced error management."
+    },
+    {
+      "type": "point",
+      "text": "No Routing Capability: Cannot make routing decisions; only handles local delivery."
+    },
+    {
+      "type": "point",
+      "text": "Resource Usage: Flow control and error correction consume extra processing power and memory."
+    },
+
+    {
+      "type": "heading",
+      "text": "Applications of the Data Link Layer"
+    },
+    {
+      "type": "point",
+      "text": "Local Area Networks (LANs): Ensures reliable communication using protocols like Ethernet (IEEE 802.3)."
+    },
+    {
+      "type": "point",
+      "text": "Wireless Networks (Wi-Fi): Manages communication in wireless environments via IEEE 802.11 protocols."
+    },
+    {
+      "type": "point",
+      "text": "Switches and MAC Addressing: Enables switches to use MAC addresses for accurate frame forwarding."
+    },
+    {
+      "type": "point",
+      "text": "Point-to-Point Connections: Used in PPP to establish and manage direct links between two devices."
+    }
+  ]
+}

@@ -18,6 +18,7 @@ class LevelQuizProvider extends ChangeNotifier {
   bool _showResults = false;
   int _correctAnswers = 0;
   bool _isSubmitting = false;
+  bool _isNewBest = false;
 
   LevelQuizProvider() {
     fetchLevelQuizzes();
@@ -37,6 +38,7 @@ class LevelQuizProvider extends ChangeNotifier {
   bool get showResults => _showResults;
   int get correctAnswers => _correctAnswers;
   bool get isSubmitting => _isSubmitting;
+  bool get isNewBest => _isNewBest;
 
   QuestionData? get currentQuestion =>
       currentLevel != null ? currentLevel!.questions[_currentQuestionIndex] : null;
@@ -111,6 +113,7 @@ class LevelQuizProvider extends ChangeNotifier {
     _userAnswers.clear();
     _showResults = false;
     _correctAnswers = 0;
+    _isNewBest = false;
     notifyListeners();
   }
 
@@ -153,7 +156,10 @@ class LevelQuizProvider extends ChangeNotifier {
   }
 
   // Submit the quiz
-  void submitQuiz() {
+  void submitQuiz({
+    void Function(LevelQuizLevel level, int score, int totalQuestions)?
+        onCompleted,
+  }) {
     if (currentLevel == null || !canSubmit) {
       print('⚠️ Cannot submit: Not all questions answered');
       return;
@@ -171,6 +177,7 @@ class LevelQuizProvider extends ChangeNotifier {
 
     _showResults = true;
     _isSubmitting = false;
+    onCompleted?.call(currentLevel!, _correctAnswers, totalQuestions);
 
     print('📊 Quiz completed!');
     print('✅ Correct answers: $_correctAnswers/$totalQuestions');
@@ -180,6 +187,13 @@ class LevelQuizProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  void setNewBest(bool value) {
+    if (_isNewBest != value) {
+      _isNewBest = value;
+      notifyListeners();
+    }
+  }
+
   // Retake quiz
   void retakeQuiz() {
     _currentQuestionIndex = 0;
@@ -187,6 +201,7 @@ class LevelQuizProvider extends ChangeNotifier {
     _showResults = false;
     _correctAnswers = 0;
     _isSubmitting = false;
+    _isNewBest = false;
 
     print('🔄 Quiz reset - Ready to retake');
     notifyListeners();

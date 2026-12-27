@@ -1,0 +1,80 @@
+{
+  "quizTitle": "Kali Linux Installation — Quiz",
+  "questions": [
+    {
+      "question": "Where should official Kali Linux images always be downloaded from?",
+      "options": ["Random torrent mirrors", "Third-party blog links", "https://www.kali.org/get-kali/", "Social media attachments"],
+      "answer": "https://www.kali.org/get-kali/"
+    },
+    {
+      "question": "Why should you verify SHA256SUMS and SHA256SUMS.gpg after downloading an ISO?",
+      "options": ["To compress the ISO further", "To verify file integrity and cryptographic authenticity", "To skip creating a password", "To enable Wi-Fi drivers automatically"],
+      "answer": "To verify file integrity and cryptographic authenticity"
+    },
+    {
+      "question": "Which Windows PowerShell cmdlet computes the SHA-256 hash of a downloaded Kali ISO?",
+      "options": ["Get-IsoHash", "Get-FileHash -Algorithm SHA256", "Test-Checksum", "CertUtil -Sign"],
+      "answer": "Get-FileHash -Algorithm SHA256"
+    },
+    {
+      "question": "Which installation method is officially recommended as safest and easiest for beginners?",
+      "options": ["Replacing your main OS immediately", "Pre-built Virtual Machine (VirtualBox/VMware)", "Building from scratch on bare metal", "Flashing firmware directly"],
+      "answer": "Pre-built Virtual Machine (VirtualBox/VMware)"
+    },
+    {
+      "question": "What are the default credentials on official pre-built Kali Linux VM images?",
+      "options": ["root / toor", "admin / admin", "kali / kali", "user / password"],
+      "answer": "kali / kali"
+    },
+    {
+      "question": "Approximately how much disk space should you plan if installing kali-linux-everything?",
+      "options": ["2 GB", "5 GB", "10 GB", "35 GB or more"],
+      "answer": "35 GB or more"
+    },
+    {
+      "question": "Which VM network mode isolates Kali and vulnerable lab VMs from the public network?",
+      "options": ["Bridged mode to public Wi-Fi", "Host-Only or Internal Network", "DMZ passthrough", "Public NAT forwarding"],
+      "answer": "Host-Only or Internal Network"
+    },
+    {
+      "question": "Which partition label and config line enable standard Live USB Persistence on Kali?",
+      "options": ["Label 'kali' and '/home'", "Label 'persistence' and '/ union' inside persistence.conf", "Label 'live' and 'save=all'", "Label 'boot' and 'persist=true'"],
+      "answer": "Label 'persistence' and '/ union' inside persistence.conf"
+    },
+    {
+      "question": "Which command installs Kali Linux on Windows Subsystem for Linux (WSL2)?",
+      "options": ["wsl --install -d kali-linux", "apt install wsl-kali", "kali --setup-windows", "winget build kali-wsl"],
+      "answer": "wsl --install -d kali-linux"
+    },
+    {
+      "question": "What is Win-KeX used for in Kali Linux?",
+      "options": ["Flashing USB drives", "Providing a desktop GUI experience for Kali on WSL2", "Scanning wireless channels", "Managing cloud billing"],
+      "answer": "Providing a desktop GUI experience for Kali on WSL2"
+    },
+    {
+      "question": "Which APT command is recommended for upgrading a Kali Rolling installation safely?",
+      "options": ["sudo apt upgrade-only", "sudo apt full-upgrade -y", "sudo apt downgrade", "sudo apt clean-all"],
+      "answer": "sudo apt full-upgrade -y"
+    },
+    {
+      "question": "What should you do immediately after first booting a pre-built Kali VM?",
+      "options": ["Add random Ubuntu PPAs", "Change the default password using passwd", "Disable sudo", "Delete /etc/apt/sources.list"],
+      "answer": "Change the default password using passwd"
+    },
+    {
+      "question": "Which official interactive utility helps configure metapackages, prompts, and VM settings in Kali?",
+      "options": ["kali-tweaks", "msfconfig", "kali-paint", "sysprep"],
+      "answer": "kali-tweaks"
+    },
+    {
+      "question": "Why should you avoid adding Ubuntu PPAs to /etc/apt/sources.list on Kali Linux?",
+      "options": ["They slow down the mouse", "They cause dependency conflicts and can break Kali packages", "They remove your desktop wallpaper", "They automatically encrypt your drive"],
+      "answer": "They cause dependency conflicts and can break Kali packages"
+    },
+    {
+      "question": "Which Windows feature should be suspended or backed up before resizing partitions for Dual Boot?",
+      "options": ["Notepad", "BitLocker disk encryption", "Windows Calculator", "Dark Mode"],
+      "answer": "BitLocker disk encryption"
+    }
+  ]
+}

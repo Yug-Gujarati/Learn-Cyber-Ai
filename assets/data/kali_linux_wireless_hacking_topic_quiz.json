@@ -1,0 +1,80 @@
+{
+  "quizTitle": "Wireless Network Security Auditing — Quiz",
+  "questions": [
+    {
+      "question": "Which legacy Wi-Fi encryption protocol used weak RC4 and a 24-bit IV and is completely broken?",
+      "options": ["WEP", "WPA2-AES", "WPA3-SAE", "802.1X"],
+      "answer": "WEP"
+    },
+    {
+      "question": "Which authentication handshake replaced PSK in WPA3-Personal to resist offline dictionary guessing?",
+      "options": ["TKIP", "SAE (Simultaneous Authentication of Equals / Dragonfly)", "MD5-CHAP", "WEP-Shared"],
+      "answer": "SAE (Simultaneous Authentication of Equals / Dragonfly)"
+    },
+    {
+      "question": "What is the key difference between Managed mode and Monitor mode on a Wi-Fi adapter?",
+      "options": ["Monitor mode encrypts packets twice", "Monitor mode passively observes nearby 802.11 frames without associating to an AP", "Managed mode boosts antenna wattage", "Monitor mode works on Ethernet cables"],
+      "answer": "Monitor mode passively observes nearby 802.11 frames without associating to an AP"
+    },
+    {
+      "question": "Why can't a VirtualBox/VMware NAT virtual adapter perform Wi-Fi monitor mode directly?",
+      "options": ["It simulates a wired Ethernet interface rather than a physical 802.11 radio", "It blocks UDP traffic", "It runs too fast", "It lacks IPv6 support"],
+      "answer": "It simulates a wired Ethernet interface rather than a physical 802.11 radio"
+    },
+    {
+      "question": "Which component of the Aircrack-ng suite passively lists nearby BSSIDs, channels, encryption, and stations?",
+      "options": ["airodump-ng", "aircrack-ng", "wpaclean", "airmon-ng"],
+      "answer": "airodump-ng"
+    },
+    {
+      "question": "What does the tool wpaclean do?",
+      "options": ["Installs Wi-Fi drivers", "Strips noisy frames from a capture, keeping essential beacon and EAPOL handshake records", "Disables router WPS", "Encrypts PCAP files"],
+      "answer": "Strips noisy frames from a capture, keeping essential beacon and EAPOL handshake records"
+    },
+    {
+      "question": "What is Kismet primarily used for in wireless security?",
+      "options": ["Password hash cracking", "Passive wireless detection, sniffing, and WIDS monitoring", "SQL injection scanning", "Disk imaging"],
+      "answer": "Passive wireless detection, sniffing, and WIDS monitoring"
+    },
+    {
+      "question": "Which Wireshark display filter isolates WPA2 4-way handshake messages?",
+      "options": ["eapol", "http.handshake", "tcp.flags.wpa", "dns.eap"],
+      "answer": "eapol"
+    },
+    {
+      "question": "What is a Rogue Access Point / Evil Twin threat?",
+      "options": ["A misconfigured DNS server", "An unauthorized AP impersonating a legitimate SSID to lure clients", "A broken Ethernet cable", "An expired TLS certificate"],
+      "answer": "An unauthorized AP impersonating a legitimate SSID to lure clients"
+    },
+    {
+      "question": "Which 802.11 standard protects management frames against spoofing and deauthentication?",
+      "options": ["802.11b", "802.11w (Protected Management Frames / PMF)", "802.3", "802.15"],
+      "answer": "802.11w (Protected Management Frames / PMF)"
+    },
+    {
+      "question": "Why should WPS (Wi-Fi Protected Setup) be disabled on routers?",
+      "options": ["It slows down Ethernet ports", "Its 8-digit PIN feature dramatically reduces authentication search space", "It forces WPA3 downgrade", "It exposes DNS records"],
+      "answer": "Its 8-digit PIN feature dramatically reduces authentication search space"
+    },
+    {
+      "question": "What is the recommended corporate wireless authentication architecture instead of a shared PSK?",
+      "options": ["Open Wi-Fi with MAC filtering", "WPA2/WPA3-Enterprise with 802.1X + RADIUS and certificates", "WEP with hidden SSID", "Static IP addressing only"],
+      "answer": "WPA2/WPA3-Enterprise with 802.1X + RADIUS and certificates"
+    },
+    {
+      "question": "Does hiding the SSID provide strong wireless security?",
+      "options": ["Yes, it encrypts traffic", "No, SSIDs remain visible in probe requests and passive monitoring", "Yes, it blocks WPA3 attacks", "Yes, it prevents Evil Twins"],
+      "answer": "No, SSIDs remain visible in probe requests and passive monitoring"
+    },
+    {
+      "question": "What modern Linux command replaces deprecated iwconfig for inspecting wireless interfaces?",
+      "options": ["iw dev", "lsusb -wifi", "ss -w", "dig -wlan"],
+      "answer": "iw dev"
+    },
+    {
+      "question": "What was the KRACK vulnerability?",
+      "options": ["A Key Reinstallation Attack against WPA2 handshake handling", "A SQL injection bug in routers", "An Android rootkit", "A Bluetooth pairing crash"],
+      "answer": "A Key Reinstallation Attack against WPA2 handshake handling"
+    }
+  ]
+}

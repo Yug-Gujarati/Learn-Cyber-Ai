@@ -83,6 +83,14 @@ class AppLocalizationsAr extends AppLocalizations {
   String get continuee => 'متابعة';
 
   @override
+  String get autoRenewWeekly =>
+      'يتجدد تلقائياً بعد أسبوع واحد. إلغاء في أي وقت.';
+
+  @override
+  String get autoRenewMonthly =>
+      'يتجدد تلقائياً بعد شهر واحد. إلغاء في أي وقت.';
+
+  @override
   String get termsofuse => 'شروط الاستخدام';
 
   @override

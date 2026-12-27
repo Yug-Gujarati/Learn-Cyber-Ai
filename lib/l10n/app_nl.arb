@@ -22,6 +22,8 @@
   "payforweek": "Betaal voor 1 Week",
   "payforyear": "Betaal voor 1 Jaar",
   "continuee": "Doorgaan",
+  "autoRenewWeekly": "Wordt automatisch verlengd na 1 week. Annuleer op elk moment.",
+  "autoRenewMonthly": "Wordt automatisch verlengd na 1 maand. Annuleer op elk moment.",
   "termsofuse": "Gebruiksvoorwaarden",
   "restore": "Herstellen",
   "privacypolicy": "Privacybeleid",

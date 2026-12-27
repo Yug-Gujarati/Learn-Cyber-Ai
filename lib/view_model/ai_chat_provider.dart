@@ -30,7 +30,7 @@ class AIChatProvider with ChangeNotifier {
 
     try {
       final url = Uri.parse(
-        "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent?key=$geminiApiKey",
+        "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent?key=$geminiApiKey",
       );
 
       final response = await http.post(

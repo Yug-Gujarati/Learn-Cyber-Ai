@@ -82,6 +82,14 @@ class AppLocalizationsRu extends AppLocalizations {
   String get continuee => 'Продолжить';
 
   @override
+  String get autoRenewWeekly =>
+      'Автопродление через 1 неделю. Отмените в любое время.';
+
+  @override
+  String get autoRenewMonthly =>
+      'Автопродление через 1 месяц. Отмените в любое время.';
+
+  @override
   String get termsofuse => 'Условия использования';
 
   @override

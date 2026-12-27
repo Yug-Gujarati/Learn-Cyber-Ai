@@ -22,6 +22,8 @@
   "payforweek": "1週間分を支払う",
   "payforyear": "1年分を支払う",
   "continuee": "続ける",
+  "autoRenewWeekly": "1週間後に自動更新されます。いつでもキャンセルできます。",
+  "autoRenewMonthly": "1ヶ月後に自動更新されます。いつでもキャンセルできます。",
   "termsofuse": "利用規約",
   "restore": "復元",
   "privacypolicy": "プライバシーポリシー",

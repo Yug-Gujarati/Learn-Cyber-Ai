@@ -84,6 +84,14 @@ class AppLocalizationsTr extends AppLocalizations {
   String get continuee => 'Devam Et';
 
   @override
+  String get autoRenewWeekly =>
+      '1 hafta sonra otomatik olarak yenilenir. İstediğiniz zaman iptal edin.';
+
+  @override
+  String get autoRenewMonthly =>
+      '1 ay sonra otomatik olarak yenilenir. İstediğiniz zaman iptal edin.';
+
+  @override
   String get termsofuse => 'Kullanım Şartları';
 
   @override

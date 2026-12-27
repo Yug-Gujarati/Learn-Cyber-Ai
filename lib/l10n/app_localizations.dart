@@ -268,6 +268,18 @@ abstract class AppLocalizations {
   /// **'Continue'**
   String get continuee;
 
+  /// No description provided for @autoRenewWeekly.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-renews after 1 week. Cancel anytime.'**
+  String get autoRenewWeekly;
+
+  /// No description provided for @autoRenewMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-renews after 1 month. Cancel anytime.'**
+  String get autoRenewMonthly;
+
   /// No description provided for @termsofuse.
   ///
   /// In en, this message translates to:

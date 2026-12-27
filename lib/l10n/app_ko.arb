@@ -22,6 +22,8 @@
   "payforweek": "1주 결제",
   "payforyear": "1년 결제",
   "continuee": "계속",
+  "autoRenewWeekly": "1주일 후 자동으로 갱신됩니다. 언제든지 취소하세요.",
+  "autoRenewMonthly": "1개월 후 자동으로 갱신됩니다. 언제든지 취소하세요.",
   "termsofuse": "이용 약관",
   "restore": "복원",
   "privacypolicy": "개인정보 처리방침",

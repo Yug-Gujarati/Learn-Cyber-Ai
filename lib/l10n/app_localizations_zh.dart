@@ -79,6 +79,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get continuee => '继续';
 
   @override
+  String get autoRenewWeekly => '1周后自动续订。随时可取消。';
+
+  @override
+  String get autoRenewMonthly => '1个月后自动续订。随时可取消。';
+
+  @override
   String get termsofuse => '使用条款';
 
   @override

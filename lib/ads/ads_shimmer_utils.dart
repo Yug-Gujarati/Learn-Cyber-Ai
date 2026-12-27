@@ -19,7 +19,7 @@ class ShimmerSmallNative extends StatelessWidget {
       enabled: true,
       direction: ShimmerDirection.fromLTRB(),
       child: Container(
-        height: 150,
+        height: 210,
         decoration: BoxDecoration(
             color: Colors.white38, borderRadius: BorderRadius.circular(15)),
         width: Get.width,

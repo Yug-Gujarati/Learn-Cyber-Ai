@@ -467,51 +467,21 @@ class _PremiumScreenState extends State<PremiumScreen> {
               "Pay for 1 week",
             ),
           ],
-          SizedBox(height: 50.h),
-
-          // Visibility(
-          //   visible: selectedPackage != null,
-          //   child: Container(
-          //     height: 80.h,
-          //     width: 600.w,
-          //     child: FutureBuilder(
-          //       future: isFreeTrialOnPackage(selectedPackage!),
-          //       // Replace with your actual future
-          //       builder: (context, outerSnapshot) {
-          //         if (outerSnapshot.connectionState ==
-          //             ConnectionState.waiting) {
-          //           return Container(height: 80.h);
-          //         } else if (outerSnapshot.hasError) {
-          //           return Container(height: 80.h);
-          //         } else if (!outerSnapshot.hasData ||
-          //             outerSnapshot.data == false) {
-          //           return Container(height: 80.h);
-          //         }
-          //
-          //         return Padding(
-          //           padding: EdgeInsets.symmetric(horizontal: 50.w),
-          //           child: Center(
-          //             child: Text(
-          //               (outerSnapshot.hasData &&
-          //                       (outerSnapshot.data ?? false) &&
-          //                       selectedPackage!
-          //                               .storeProduct
-          //                               .introductoryPrice !=
-          //                           null)
-          //                   ? "${selectedPackage!.storeProduct.introductoryPrice!.priceString} for auto renewal. cancel anytime"
-          //                   : '',
-          //               style: TextStyle(
-          //                 color: Colors.black,
-          //                 fontFamily: 'regular',
-          //                 fontSize: 24.sp,
-          //               ),
-          //             ),
-          //           ),
-          //         );
-          //       },
-          //     ),
-          //   ),
-          // ),
+          SizedBox(height: 30.h),
+          CustomText(
+            text: (index == 0 || selectedPackage == weeklyPackage)
+                ? (AppLocalizations.of(context)?.autoRenewWeekly ??
+                    "Auto-renews after 1 week. Cancel anytime.")
+                : (AppLocalizations.of(context)?.autoRenewMonthly ??
+                    "Auto-renews after 1 month. Cancel anytime."),
+            fontSize: 35,
+            fontFamily: 'sregular',
+            textColor: Colors.grey,
+            width: 900,
+            maxline: 2,
+            align: TextAlign.center,
+          ),
+          SizedBox(height: 30.h),
           CustomeButtomWithImage(
             width: 950.w,
             height: 150.h,

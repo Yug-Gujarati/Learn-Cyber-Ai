@@ -376,7 +376,7 @@ class _InputArea extends StatelessWidget {
             width: 150.w, height: 150.w,
             padding: EdgeInsets.all(25.w),
             onTap: onSendPressed,
-            child: Image.asset("assets/ai chat/send.png", height: 30.h),
+            child: Image.asset("assets/ai_chat/send.png", height: 30.h),
           ),
         ],
       ),

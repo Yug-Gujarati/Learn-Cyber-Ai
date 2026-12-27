@@ -22,6 +22,8 @@
   "payforweek": "Pagar por 1 semana",
   "payforyear": "Pagar por 1 ano",
   "continuee": "Continuar",
+  "autoRenewWeekly": "Renova automaticamente após 1 semana. Cancele a qualquer momento.",
+  "autoRenewMonthly": "Renova automaticamente após 1 mês. Cancele a qualquer momento.",
   "termsofuse": "Termos de Uso",
   "restore": "Restaurar",
   "privacypolicy": "Política de Privacidade",

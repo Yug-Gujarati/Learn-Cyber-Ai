@@ -86,7 +86,7 @@ class _IntroScreenState extends State<IntroScreen> {
                 Intro(
                   title:AppLocalizations.of(context)?.mastercybersecuritywithai ?? "Master Cybersecurity with AI Intelligence",
                   description: AppLocalizations.of(context)?.stepintoasmarterwayoflearning ??"Step into a smarter way of learning. AI Cyber Learn adapts to your skill level, helping you explore digital defense through interactive lessons, real attacks, and smart AI insights.",
-                  image: "assets/intro/intro_4.png",
+                  image: "assets/intro/intro_1.png",
                   button: "assets/intro/button.png",
                   indicator: 'assets/intro/intro1.png',
                   pageController: _pageController,
@@ -97,7 +97,7 @@ class _IntroScreenState extends State<IntroScreen> {
                   title:AppLocalizations.of(context)?.dailyintelligencere ??"Daily Intelligence, Real-Time Awareness",
                   description: AppLocalizations.of(context)?.dayDailyUpdatesOn ??"Get daily updates on new vulnerabilities, hacks, and trends — so you stay one step ahead in a fast-evolving digital world.",
 
-                 image: "assets/intro/intro_1.png",
+                 image: "assets/intro/intro_3.png",
                   button: "assets/intro/button.png",
                   indicator: 'assets/intro/intro2.png',
 
@@ -105,12 +105,12 @@ class _IntroScreenState extends State<IntroScreen> {
                   currentPage: _currentPage,
                   isNativeloaded: _isNativeAdLoaded,
                 ),
-                if (AdsLoadUtil.isNativeIntroAdLoaded.value)
-                  NativeIntroAdsWidget(showNativeAd: AdsVariable.introFullAd!),
+                // if (AdsLoadUtil.isNativeIntroAdLoaded.value)
+                //   NativeIntroAdsWidget(showNativeAd: AdsVariable.introFullAd!),
                 Intro(
                   title: AppLocalizations.of(context)?.simulateDetectDefend ??"Simulate. Detect. Defend.",
                   description:AppLocalizations.of(context)?.startyoujourney ??"Start your journey into cybersecurity — guided by AI, fueled by curiosity, and built for the future of digital protection.",
-                  image: "assets/intro/intro_3.png",
+                  image: "assets/intro/intro_4.png",
                   button: "assets/intro/button.png",
                   indicator: 'assets/intro/intro3.png',
                   pageController: _pageController,

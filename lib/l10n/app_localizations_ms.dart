@@ -83,6 +83,14 @@ class AppLocalizationsMs extends AppLocalizations {
   String get continuee => 'Teruskan';
 
   @override
+  String get autoRenewWeekly =>
+      'Diperbaharui secara automatik selepas 1 minggu. Batal pada bila-bila masa.';
+
+  @override
+  String get autoRenewMonthly =>
+      'Diperbaharui secara automatik selepas 1 bulan. Batal pada bila-bila masa.';
+
+  @override
   String get termsofuse => 'Terma Penggunaan';
 
   @override

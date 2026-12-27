@@ -113,7 +113,7 @@ class _DailyUpdateScreenState extends State<DailyUpdateScreen> {
           textColor: AppColors.primaryText,
           fontFamily: 'osemibold',
           width: 1080,
-          maxline: 2)
+          maxline: 3)
 
 
     );

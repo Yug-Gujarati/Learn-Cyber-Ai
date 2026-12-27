@@ -22,6 +22,8 @@
   "payforweek": "Bayar untuk 1 Minggu",
   "payforyear": "Bayar untuk 1 Tahun",
   "continuee": "Teruskan",
+  "autoRenewWeekly": "Diperbaharui secara automatik selepas 1 minggu. Batal pada bila-bila masa.",
+  "autoRenewMonthly": "Diperbaharui secara automatik selepas 1 bulan. Batal pada bila-bila masa.",
   "termsofuse": "Terma Penggunaan",
   "restore": "Pulihkan",
   "privacypolicy": "Dasar Privasi",

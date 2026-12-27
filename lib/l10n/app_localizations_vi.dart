@@ -83,6 +83,14 @@ class AppLocalizationsVi extends AppLocalizations {
   String get continuee => 'Tiếp tục';
 
   @override
+  String get autoRenewWeekly =>
+      'Tự động gia hạn sau 1 tuần. Hủy bất kỳ lúc nào.';
+
+  @override
+  String get autoRenewMonthly =>
+      'Tự động gia hạn sau 1 tháng. Hủy bất kỳ lúc nào.';
+
+  @override
   String get termsofuse => 'Điều khoản sử dụng';
 
   @override

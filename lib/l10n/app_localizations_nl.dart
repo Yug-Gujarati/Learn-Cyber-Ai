@@ -84,6 +84,14 @@ class AppLocalizationsNl extends AppLocalizations {
   String get continuee => 'Doorgaan';
 
   @override
+  String get autoRenewWeekly =>
+      'Wordt automatisch verlengd na 1 week. Annuleer op elk moment.';
+
+  @override
+  String get autoRenewMonthly =>
+      'Wordt automatisch verlengd na 1 maand. Annuleer op elk moment.';
+
+  @override
   String get termsofuse => 'Gebruiksvoorwaarden';
 
   @override

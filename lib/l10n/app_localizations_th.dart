@@ -82,6 +82,14 @@ class AppLocalizationsTh extends AppLocalizations {
   String get continuee => 'ดำเนินการต่อ';
 
   @override
+  String get autoRenewWeekly =>
+      'ต่ออายุอัตโนมัติหลังจาก 1 สัปดาห์ ยกเลิกได้ตลอดเวลา';
+
+  @override
+  String get autoRenewMonthly =>
+      'ต่ออายุอัตโนมัติหลังจาก 1 เดือน ยกเลิกได้ตลอดเวลา';
+
+  @override
   String get termsofuse => 'ข้อกำหนดการใช้งาน';
 
   @override

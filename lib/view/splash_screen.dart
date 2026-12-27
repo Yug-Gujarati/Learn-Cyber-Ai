@@ -128,7 +128,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
     if (isFirstLaunch) {
       AdsVariable.languageAd = await AdsLoadUtil().loadNative(AdsVariable.cs_language_nativeAd, false);
       showLog("AdsVariable.nativeAdLanguage ---> ${AdsVariable.languageAd}");
-      AdsVariable.introFullAd = await AdsLoadUtil().loadIntroNative(AdsVariable.cs_full_nativeAd, false);
+     // AdsVariable.introFullAd = await AdsLoadUtil().loadIntroNative(AdsVariable.cs_full_nativeAd, false);
       showLog("AdsVariable.full_nativead ---> ${AdsVariable.languageAd}");
     } else {
       showLog("Pre-load another native ad if available");

@@ -970,6 +970,7 @@ class _StatCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Container(
                 padding: EdgeInsets.all(14.w),
@@ -979,17 +980,14 @@ class _StatCard extends StatelessWidget {
                 ),
                 child: Icon(icon, color: color, size: 46.sp),
               ),
-              const Spacer(),
-              Flexible(
-                child: Text(
-                  value,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 48.sp,
-                    fontFamily: 'obold',
-                  ),
+              Text(
+                value,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  color: Colors.white,
+                  fontSize: 48.sp,
+                  fontFamily: 'obold',
                 ),
               ),
             ],

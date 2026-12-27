@@ -53,7 +53,7 @@ class _HomeScreenState extends State<HomeScreen> {
       if (AdsVariable.homeNativeAd == null) {
         print("home ad is null");
         AdsVariable.homeNativeAd =
-        await AdsLoadUtil().loadHomeNative(AdsVariable.cs_home_nativeAd, false);
+        await AdsLoadUtil().loadHomeNative(AdsVariable.cs_home_nativeAd, true);
         print("first home ad is null after");
       } else {
         print("home ad is not null");
@@ -481,10 +481,16 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
         bottomNavigationBar:
         (AdsVariable.cs_home_nativeAd != "11")
-            ? HomeNativeAdsWidget(
-          showHomeNativeAd: AdsVariable.homeNativeAd,
-          isHomeSmallNative: false,
-        )
+            ? SafeArea(
+          top: false,
+          bottom: true,
+          left: false,
+          right: false,
+          child: HomeNativeAdsWidget(
+                        showHomeNativeAd: AdsVariable.homeNativeAd,
+                        isHomeSmallNative: true,
+                      ),
+            )
             : Container(
           height: 0,
         ),

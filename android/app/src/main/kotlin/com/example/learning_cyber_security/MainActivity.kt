@@ -238,11 +238,9 @@ class NativeAdFactoryBig : NativeAdFactory {
             adView.iconView?.visibility = View.VISIBLE
         }
 
-        if (nativeAd?.starRating == null) {
-            adView.starRatingView?.visibility = View.INVISIBLE
-        } else {
-            (adView.starRatingView as RatingBar).rating = nativeAd.starRating!!.toFloat()
+        if (adView.starRatingView != null) {
             adView.starRatingView?.visibility = View.VISIBLE
+            (adView.starRatingView as? RatingBar)?.rating = nativeAd?.starRating?.toFloat() ?: 5.0f
         }
 
         if (nativeAd != null) {
@@ -279,14 +277,6 @@ class NativeAdFactorySmall : NativeAdFactory {
     ): NativeAdView {
         val adView = layoutInflater.inflate(R.layout.small_template, null) as NativeAdView
 
-//        val startColor = "#FFEB3B"
-//        val endColor = "#FF5722"
-//        val backgroundColor = "#2196F3"
-//
-//        val headLineTextColor = "#9C27B0"
-//        val bodyTextColor = "#9C27B0"
-//        val buttonTextColor = "#9C27B0"
-
         // Background color
         val circularLayoutBackground: LinearLayout = adView.findViewById(R.id.circular_layout_background)
         val cornerRadius = 20f * adView.context.resources.displayMetrics.density
@@ -298,7 +288,7 @@ class NativeAdFactorySmall : NativeAdFactory {
         circularLayoutBackground.background = backgroundGradientDrawable
 
         // Set the media view.
-        /*adView.mediaView = adView.findViewById(R.id.ad_media)*/
+        adView.mediaView = adView.findViewById(R.id.native_ad_media)
 
         // Set other ad assets.
         adView.headlineView = adView.findViewById(R.id.ad_headline)
@@ -336,18 +326,11 @@ class NativeAdFactorySmall : NativeAdFactory {
         (adView.priceView as? TextView)?.setTextColor(Color.parseColor(buttonTextColor))
 
         adView.starRatingView = adView.findViewById(R.id.ad_stars)
-//        val color = Color.parseColor("#E6736B")
-//        adView.starRatingView.progressTintList = ColorStateList.valueOf(color)
 
-        /*adView.storeView = adView.findViewById(R.id.ad_store)*/
-        /*adView.advertiserView = adView.findViewById(R.id.ad_advertiser)*/
-
-        // The headline and mediaContent are guaranteed to be in every NativeAd.
+        // Populate ad view
         (adView.headlineView as TextView).text = nativeAd?.headline
-        /*adView.mediaView?.mediaContent = nativeAd?.mediaContent*/
+        adView.mediaView?.mediaContent = nativeAd?.mediaContent
 
-        // These assets aren't guaranteed to be in every NativeAd, so it's important to
-        // check before trying to display them.
         if (nativeAd?.body == null) {
             adView.bodyView?.visibility = View.INVISIBLE
         } else {
@@ -369,33 +352,10 @@ class NativeAdFactorySmall : NativeAdFactory {
             adView.iconView?.visibility = View.VISIBLE
         }
 
-        /* if (nativeAd?.price == null) {
-             adView.priceView?.visibility = View.INVISIBLE
-         } else {
-             adView.priceView?.visibility = View.VISIBLE
-             (adView.priceView as TextView).text = nativeAd.price
-         }*/
-
-        /*   if (nativeAd?.store == null) {
-               adView.storeView?.visibility = View.INVISIBLE
-           } else {
-               adView.storeView?.visibility = View.VISIBLE
-               (adView.storeView as TextView).text = nativeAd.store
-           }*/
-
-        if (nativeAd?.starRating == null) {
-            adView.starRatingView?.visibility = View.INVISIBLE
-        } else {
-            (adView.starRatingView as RatingBar).rating = nativeAd.starRating!!.toFloat()
+        if (adView.starRatingView != null) {
             adView.starRatingView?.visibility = View.VISIBLE
+            (adView.starRatingView as? RatingBar)?.rating = nativeAd?.starRating?.toFloat() ?: 5.0f
         }
-
-        /* if (nativeAd?.advertiser == null) {
-             adView.advertiserView?.visibility = View.INVISIBLE
-         } else {
-             adView.advertiserView?.visibility = View.VISIBLE
-             (adView.advertiserView as TextView).text = nativeAd.advertiser
-         }*/
 
         // This method tells the Google Mobile Ads SDK that you have finished populating your
         // native ad view with this native ad.
@@ -512,11 +472,9 @@ class NativeAdFactoryFull : NativeAdFactory {
             adView.iconView?.visibility = View.VISIBLE
         }
 
-        if (nativeAd?.starRating == null) {
-            adView.starRatingView?.visibility = View.INVISIBLE
-        } else {
-            (adView.starRatingView as RatingBar).rating = nativeAd.starRating!!.toFloat()
+        if (adView.starRatingView != null) {
             adView.starRatingView?.visibility = View.VISIBLE
+            (adView.starRatingView as? RatingBar)?.rating = nativeAd?.starRating?.toFloat() ?: 5.0f
         }
 
         if (nativeAd != null) {

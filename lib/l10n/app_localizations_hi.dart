@@ -84,6 +84,14 @@ class AppLocalizationsHi extends AppLocalizations {
   String get continuee => 'जारी रखें';
 
   @override
+  String get autoRenewWeekly =>
+      '1 सप्ताह के बाद स्वतः नवीनीकृत होता है। कभी भी रद्द करें।';
+
+  @override
+  String get autoRenewMonthly =>
+      '1 महीने के बाद स्वतः नवीनीकृत होता है। कभी भी रद्द करें।';
+
+  @override
   String get termsofuse => 'उपयोग की शर्तें';
 
   @override

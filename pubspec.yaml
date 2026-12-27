@@ -96,7 +96,7 @@ flutter:
     - assets/langauge/
     - assets/premium/
     - assets/setting/
-    - assets/ai chat/
+    - assets/ai_chat/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

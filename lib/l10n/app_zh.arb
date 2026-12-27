@@ -22,6 +22,8 @@
   "payforweek": "支付1周",
   "payforyear": "支付1年",
   "continuee": "继续",
+  "autoRenewWeekly": "1周后自动续订。随时可取消。",
+  "autoRenewMonthly": "1个月后自动续订。随时可取消。",
   "termsofuse": "使用条款",
   "restore": "恢复",
   "privacypolicy": "隐私政策",

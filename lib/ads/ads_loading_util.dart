@@ -723,7 +723,7 @@ class _NativeAdsWidgetState extends State<NativeAdsWidget> {
               ),
               padding: EdgeInsets.only(bottom: 10.w, top: 0.w),
               width: 1080.w,
-              height: widget.isSmallNative ? 150 : 380,
+              height: widget.isSmallNative ? 210 : 380,
               child: AdWidget(ad: widget.showNativeAd!),
             );
           })
@@ -911,7 +911,7 @@ class _HomeNativeAdsWidgetState extends State<HomeNativeAdsWidget> {
         ),
         padding: EdgeInsets.only(bottom: 10.w, top: 0.w),
         width: 1080.w,
-        height: widget.isHomeSmallNative ? 150 : 380,
+        height: widget.isHomeSmallNative ? 210 : 380,
         child: AdWidget(ad: widget.showHomeNativeAd!),
       );
     })

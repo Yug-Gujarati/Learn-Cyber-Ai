@@ -22,6 +22,8 @@
   "payforweek": "1 Hafta Öde",
   "payforyear": "1 Yıl Öde",
   "continuee": "Devam Et",
+  "autoRenewWeekly": "1 hafta sonra otomatik olarak yenilenir. İstediğiniz zaman iptal edin.",
+  "autoRenewMonthly": "1 ay sonra otomatik olarak yenilenir. İstediğiniz zaman iptal edin.",
   "termsofuse": "Kullanım Şartları",
   "restore": "Geri Yükle",
   "privacypolicy": "Gizlilik Politikası",

@@ -80,6 +80,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get continuee => '続ける';
 
   @override
+  String get autoRenewWeekly => '1週間後に自動更新されます。いつでもキャンセルできます。';
+
+  @override
+  String get autoRenewMonthly => '1ヶ月後に自動更新されます。いつでもキャンセルできます。';
+
+  @override
   String get termsofuse => '利用規約';
 
   @override

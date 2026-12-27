@@ -22,6 +22,8 @@
   "payforweek": "ادفع لأسبوع واحد",
   "payforyear": "ادفع لسنة واحدة",
   "continuee": "متابعة",
+  "autoRenewWeekly": "يتجدد تلقائياً بعد أسبوع واحد. إلغاء في أي وقت.",
+  "autoRenewMonthly": "يتجدد تلقائياً بعد شهر واحد. إلغاء في أي وقت.",
   "termsofuse": "شروط الاستخدام",
   "restore": "استعادة",
   "privacypolicy": "سياسة الخصوصية",

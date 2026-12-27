@@ -83,6 +83,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get continuee => 'Continue';
 
   @override
+  String get autoRenewWeekly => 'Auto-renews after 1 week. Cancel anytime.';
+
+  @override
+  String get autoRenewMonthly => 'Auto-renews after 1 month. Cancel anytime.';
+
+  @override
   String get termsofuse => 'Terms of use';
 
   @override

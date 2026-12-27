@@ -81,6 +81,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get continuee => '계속';
 
   @override
+  String get autoRenewWeekly => '1주일 후 자동으로 갱신됩니다. 언제든지 취소하세요.';
+
+  @override
+  String get autoRenewMonthly => '1개월 후 자동으로 갱신됩니다. 언제든지 취소하세요.';
+
+  @override
   String get termsofuse => '이용 약관';
 
   @override

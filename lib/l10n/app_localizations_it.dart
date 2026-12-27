@@ -84,6 +84,14 @@ class AppLocalizationsIt extends AppLocalizations {
   String get continuee => 'Continua';
 
   @override
+  String get autoRenewWeekly =>
+      'Si rinnova automaticamente dopo 1 settimana. Annulla in qualsiasi momento.';
+
+  @override
+  String get autoRenewMonthly =>
+      'Si rinnova automaticamente dopo 1 mese. Annulla in qualsiasi momento.';
+
+  @override
   String get termsofuse => 'Termini d\'uso';
 
   @override

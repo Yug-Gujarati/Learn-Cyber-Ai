@@ -22,6 +22,8 @@
   "payforweek": "Thanh toán 1 tuần",
   "payforyear": "Thanh toán 1 năm",
   "continuee": "Tiếp tục",
+  "autoRenewWeekly": "Tự động gia hạn sau 1 tuần. Hủy bất kỳ lúc nào.",
+  "autoRenewMonthly": "Tự động gia hạn sau 1 tháng. Hủy bất kỳ lúc nào.",
   "termsofuse": "Điều khoản sử dụng",
   "restore": "Khôi phục",
   "privacypolicy": "Chính sách riêng tư",

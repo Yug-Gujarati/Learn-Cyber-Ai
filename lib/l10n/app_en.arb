@@ -22,6 +22,8 @@
   "payforweek": "Pay For 1 Week",
   "payforyear": "Pay For 1 Year",
   "continuee": "Continue",
+  "autoRenewWeekly": "Auto-renews after 1 week. Cancel anytime.",
+  "autoRenewMonthly": "Auto-renews after 1 month. Cancel anytime.",
   "termsofuse": "Terms of use",
   "restore": "Restore",
   "privacypolicy": "Privacy Policy",
